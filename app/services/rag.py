@@ -1,4 +1,23 @@
+from pathlib import Path
+
+import chromadb
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+
 from db import db
+
+load_dotenv()  # .env 파일의 GEMINI_API_KEY를 환경 변수로 읽어 옵니다.
+
+EMBEDDING_MODEL = "gemini-embedding-2"
+
+# 벡터를 프로젝트 폴더의 chroma_db에 저장합니다. 지워도 python app/index.py로 다시 만들 수 있습니다.
+CHROMA_PATH = Path(__file__).parents[2] / "chroma_db"
+collection = chromadb.PersistentClient(path=CHROMA_PATH).get_or_create_collection(
+    "posts",
+    embedding_function=None,  # Chroma의 기본 모델 대신 Gemini로 만든 벡터를 직접 넣습니다.
+    configuration={"hnsw": {"space": "cosine"}},  # 벡터의 방향이 비슷할수록 가까운 글로 봅니다.
+)
 
 
 def make_document(post):
@@ -14,3 +33,26 @@ def make_document(post):
         lines.append("댓글:")
         lines.extend(f"- {comment['content']}" for comment in comments)
     return "\n".join(lines)
+
+
+def embed(texts):
+    # 문자열마다 벡터를 하나씩 만듭니다. Content로 감싸지 않으면 전체가 벡터 하나로 합쳐집니다.
+    client = genai.Client(http_options={"timeout": 30_000})  # 최대 30초 기다립니다.
+    result = client.models.embed_content(
+        model=EMBEDDING_MODEL,
+        contents=[types.Content(parts=[types.Part(text=text)]) for text in texts],
+    )
+    return [embedding.values for embedding in result.embeddings]
+
+
+def index_posts(posts):
+    # 글을 임베딩해서 Chroma에 저장합니다. 같은 id가 이미 있으면 덮어씁니다.
+    documents = [make_document(post) for post in posts]
+    # "title: ... | text: ..."는 이 모델이 검색될 문서에 권장하는 형식입니다.
+    texts = [f"title: {post['title']} | text: {document}" for post, document in zip(posts, documents)]
+    collection.upsert(
+        ids=[str(post["_id"]) for post in posts],
+        embeddings=embed(texts),
+        documents=documents,
+        metadatas=[{"title": post["title"]} for post in posts],
+    )

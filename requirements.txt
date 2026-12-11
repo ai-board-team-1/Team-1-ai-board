@@ -2,3 +2,4 @@ flask
 pymongo
 google-genai
 python-dotenv
+chromadb

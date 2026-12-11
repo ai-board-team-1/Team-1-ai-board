@@ -35,6 +35,7 @@ app/
   app.py         # Flask 앱 진입점
   db.py          # MongoDB 연결
   seed.py        # 더미 게시글 추가 스크립트
+  index.py       # 게시글을 Chroma에 저장하는 스크립트
   services/      # 순수 로직 (게시글 CRUD, 검색, AI 질문 등)
   routes/        # JSON API 입구
   static/        # HTML, CSS, JS (화면)
@@ -54,6 +55,7 @@ app/
 ```bash
 pip install -r requirements.txt
 python app/seed.py   # 더미 게시글 추가 (MongoDB가 켜져 있어야 합니다)
+python app/index.py  # 게시글을 임베딩해서 Chroma에 저장 (.env에 GEMINI_API_KEY가 있어야 합니다)
 python app/app.py
 ```
 

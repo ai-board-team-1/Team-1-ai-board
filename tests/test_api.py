@@ -10,37 +10,38 @@ def client(monkeypatch):
     test_db = posts.db.client["mini_board_test"]
     monkeypatch.setattr(posts, "db", test_db)
     test_db.posts.insert_one({
-        "_id": "post-001", "title": "첫 글", "body": "본문", "author": "student01",
+        "_id": 1, "title": "첫 글", "body": "본문", "author": "student01",
         "tags": ["test"], "comments": [], "created_at": "2026-08-05T09:30:00",
     })
+    test_db.counters.insert_one({"_id": "posts", "seq": 1})
     yield app.test_client()
     test_db.client.drop_database("mini_board_test")
 
 
 def test_list_posts(client):
     res = client.get("/api/posts").get_json()
-    assert [p["id"] for p in res] == ["post-001"]
+    assert [p["id"] for p in res] == [1]
     assert set(res[0]) == {"id", "title", "author", "tags", "created_at"}
 
 
 def test_get_post(client):
-    assert client.get("/api/posts/post-001").get_json()["body"] == "본문"
-    assert client.get("/api/posts/post-999").status_code == 404
+    assert client.get("/api/posts/1").get_json()["body"] == "본문"
+    assert client.get("/api/posts/999").status_code == 404
 
 
 def test_create_post_gets_next_id(client):
     res = client.post("/api/posts", json={"title": "새 글", "body": "내용", "author": "a", "tags": ["x"]})
     assert res.status_code == 201
-    assert res.get_json()["id"] == "post-002"
-    assert client.get("/api/posts/post-002").get_json()["title"] == "새 글"
+    assert res.get_json()["id"] == 2
+    assert client.get("/api/posts/2").get_json()["title"] == "새 글"
 
 
 def test_add_comment(client):
-    res = client.post("/api/posts/post-001/comments", json={"author": "b", "body": "댓글"})
+    res = client.post("/api/posts/1/comments", json={"author": "b", "body": "댓글"})
     assert res.status_code == 201
-    comments = client.get("/api/posts/post-001").get_json()["comments"]
+    comments = client.get("/api/posts/1").get_json()["comments"]
     assert [c["body"] for c in comments] == ["댓글"]
-    assert client.post("/api/posts/post-999/comments", json={"author": "b", "body": "x"}).status_code == 404
+    assert client.post("/api/posts/999/comments", json={"author": "b", "body": "x"}).status_code == 404
 
 
 def test_ai_ask(client, monkeypatch):

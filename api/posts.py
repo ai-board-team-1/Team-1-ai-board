@@ -2,6 +2,7 @@
 from datetime import datetime
 
 from flask import Blueprint, jsonify, request
+from pymongo import ReturnDocument
 
 from db import db
 
@@ -23,7 +24,7 @@ def list_posts():
     return jsonify([to_json(p) for p in posts])
 
 
-@bp.get("/<post_id>")
+@bp.get("/<int:post_id>")
 def get_post(post_id):
     post = db.posts.find_one({"_id": post_id})
     if post is None:
@@ -34,10 +35,12 @@ def get_post(post_id):
 @bp.post("")
 def create_post():
     data = request.get_json()
-    last = db.posts.find_one(sort=[("_id", -1)])
-    next_num = int(last["_id"].split("-")[1]) + 1 if last else 1
+    # 다음 번호는 counters 문서에서 $inc로 받는다. 가장 큰 번호 + 1로 고르면 동시에 쓸 때 번호가 겹친다
+    counter = db.counters.find_one_and_update(
+        {"_id": "posts"}, {"$inc": {"seq": 1}}, upsert=True, return_document=ReturnDocument.AFTER
+    )
     post = {
-        "_id": f"post-{next_num:03d}",
+        "_id": counter["seq"],
         "title": data["title"],
         "body": data["body"],
         "author": data["author"],
@@ -49,7 +52,7 @@ def create_post():
     return jsonify(to_json(post)), 201
 
 
-@bp.post("/<post_id>/comments")
+@bp.post("/<int:post_id>/comments")
 def add_comment(post_id):
     data = request.get_json()
     comment = {"author": data["author"], "body": data["body"], "created_at": now()}

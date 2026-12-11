@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 304" role="img" aria-label="빈 줄이 없는 글의 순위 분포. 문장 단위 300자가 1위 22개로 가장 좋습니다" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="304" rx="8" fill="#fff"/>
+<text x="24.0" y="36" font-size="19" fill="#222" text-anchor="start" font-weight="700">빈 줄이 없는 글이라면</text>
+<text x="24.0" y="60" font-size="14" fill="#5f6665" text-anchor="start" font-weight="400">같은 두 글에서 줄바꿈을 모두 없앤 뒤 검색. 긴 글 질문 24개</text>
+<rect x="190" y="80" width="14" height="14" rx="3" fill="#00766f"/>
+<text x="211.0" y="92" font-size="14" fill="#222" text-anchor="start" font-weight="400">1위</text>
+<rect x="280" y="80" width="14" height="14" rx="3" fill="#7cc0ba"/>
+<text x="301.0" y="92" font-size="14" fill="#222" text-anchor="start" font-weight="400">2~3위</text>
+<rect x="380" y="80" width="14" height="14" rx="3" fill="#d9dedd"/>
+<text x="401.0" y="92" font-size="14" fill="#222" text-anchor="start" font-weight="400">4위 이하 또는 못 찾음</text>
+<text x="176.0" y="133" font-size="15" fill="#222" text-anchor="end" font-weight="400">나누지 않음</text>
+<rect x="190.0" y="112" width="384.8" height="30" rx="4" fill="#00766f"/>
+<text x="382.4" y="132" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">17</text>
+<rect x="576.8" y="112" width="157.2" height="30" rx="4" fill="#7cc0ba"/>
+<text x="655.4" y="132" font-size="15" fill="#222" text-anchor="middle" font-weight="700">7</text>
+<text x="176.0" y="179" font-size="15" fill="#222" text-anchor="end" font-weight="400">500자씩 자름</text>
+<rect x="190.0" y="158" width="453.0" height="30" rx="4" fill="#00766f"/>
+<text x="416.5" y="178" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">20</text>
+<rect x="645.0" y="158" width="54.9" height="30" rx="4" fill="#7cc0ba"/>
+<text x="672.4" y="178" font-size="15" fill="#222" text-anchor="middle" font-weight="700">2.5</text>
+<rect x="701.9" y="158" width="32.1" height="30" rx="4" fill="#d9dedd"/>
+<text x="717.9" y="178" font-size="15" fill="#222" text-anchor="middle" font-weight="700">1.5</text>
+<text x="176.0" y="225" font-size="15" fill="#222" text-anchor="end" font-weight="400">문장 단위 500자</text>
+<rect x="190.0" y="204" width="407.5" height="30" rx="4" fill="#00766f"/>
+<text x="393.8" y="224" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">18</text>
+<rect x="599.5" y="204" width="134.5" height="30" rx="4" fill="#7cc0ba"/>
+<text x="666.8" y="224" font-size="15" fill="#222" text-anchor="middle" font-weight="700">6</text>
+<text x="176.0" y="271" font-size="15" fill="#222" text-anchor="end" font-weight="400">문장 단위 300자</text>
+<rect x="190.0" y="250" width="498.5" height="30" rx="4" fill="#00766f"/>
+<text x="439.2" y="270" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">22</text>
+<rect x="690.5" y="250" width="43.5" height="30" rx="4" fill="#7cc0ba"/>
+<text x="712.2" y="270" font-size="15" fill="#222" text-anchor="middle" font-weight="700">2</text>
+</svg>

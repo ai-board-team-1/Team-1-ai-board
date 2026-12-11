@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 382" role="img" aria-label="겹침 전후 1위 수. 문단별은 23에서 20으로 줄고, 1000자는 13.25에서 15로 늘었습니다" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="382" rx="8" fill="#fff"/>
+<text x="24.0" y="36" font-size="19" fill="#222" text-anchor="start" font-weight="700">자르는 위치는 그대로 두고 겹침만 넣으면</text>
+<text x="24.0" y="60" font-size="14" fill="#5f6665" text-anchor="start" font-weight="400">긴 글 질문 24개 중 답이 든 청크가 1위인 수. 가로축은 8개부터</text>
+<rect x="230" y="80" width="14" height="14" rx="3" fill="#009085"/>
+<text x="251.0" y="92" font-size="14" fill="#222" text-anchor="start" font-weight="400">겹침 없음</text>
+<rect x="340" y="80" width="14" height="14" rx="3" fill="#c2571a"/>
+<text x="361.0" y="92" font-size="14" fill="#222" text-anchor="start" font-weight="400">겹침 있음</text>
+<line x1="230.0" y1="112" x2="230.0" y2="342" stroke="#e6eae9"/>
+<text x="230.0" y="364" font-size="13" fill="#5f6665" text-anchor="middle" font-weight="400">8개</text>
+<line x1="347.5" y1="112" x2="347.5" y2="342" stroke="#e6eae9"/>
+<text x="347.5" y="364" font-size="13" fill="#5f6665" text-anchor="middle" font-weight="400">12개</text>
+<line x1="465.0" y1="112" x2="465.0" y2="342" stroke="#e6eae9"/>
+<text x="465.0" y="364" font-size="13" fill="#5f6665" text-anchor="middle" font-weight="400">16개</text>
+<line x1="582.5" y1="112" x2="582.5" y2="342" stroke="#e6eae9"/>
+<text x="582.5" y="364" font-size="13" fill="#5f6665" text-anchor="middle" font-weight="400">20개</text>
+<line x1="700.0" y1="112" x2="700.0" y2="342" stroke="#e6eae9"/>
+<text x="700.0" y="364" font-size="13" fill="#5f6665" text-anchor="middle" font-weight="400">24개</text>
+<text x="212.0" y="141" font-size="15" fill="#222" text-anchor="end" font-weight="400">문단별</text>
+<line x1="670.6" y1="136" x2="582.5" y2="136" stroke="#b9c2c0" stroke-width="3"/>
+<circle cx="670.6" cy="136" r="8" fill="#009085" stroke="#fff" stroke-width="2"/>
+<text x="684.6" y="141" font-size="14" fill="#222" text-anchor="start" font-weight="700">23</text>
+<circle cx="582.5" cy="136" r="8" fill="#c2571a" stroke="#fff" stroke-width="2"/>
+<text x="568.5" y="141" font-size="14" fill="#222" text-anchor="end" font-weight="700">20</text>
+<text x="212.0" y="187" font-size="15" fill="#222" text-anchor="end" font-weight="400">1000자 (위치 4곳 평균)</text>
+<line x1="384.2" y1="182" x2="435.6" y2="182" stroke="#b9c2c0" stroke-width="3"/>
+<circle cx="384.2" cy="182" r="8" fill="#009085" stroke="#fff" stroke-width="2"/>
+<text x="370.2" y="187" font-size="14" fill="#222" text-anchor="end" font-weight="700">13.25</text>
+<circle cx="435.6" cy="182" r="8" fill="#c2571a" stroke="#fff" stroke-width="2"/>
+<text x="449.6" y="187" font-size="14" fill="#222" text-anchor="start" font-weight="700">15</text>
+<text x="212.0" y="233" font-size="15" fill="#222" text-anchor="end" font-weight="400">500자 (위치 2곳 평균)</text>
+<line x1="582.5" y1="228" x2="567.8" y2="228" stroke="#b9c2c0" stroke-width="3"/>
+<circle cx="582.5" cy="228" r="8" fill="#009085" stroke="#fff" stroke-width="2"/>
+<text x="596.5" y="233" font-size="14" fill="#222" text-anchor="start" font-weight="700">20</text>
+<circle cx="567.8" cy="228" r="8" fill="#c2571a" stroke="#fff" stroke-width="2"/>
+<text x="553.8" y="233" font-size="14" fill="#222" text-anchor="end" font-weight="700">19.5</text>
+<text x="212.0" y="279" font-size="15" fill="#222" text-anchor="end" font-weight="400">문장 단위 500자</text>
+<line x1="523.8" y1="274" x2="582.5" y2="274" stroke="#b9c2c0" stroke-width="3"/>
+<circle cx="523.8" cy="274" r="8" fill="#009085" stroke="#fff" stroke-width="2"/>
+<text x="509.8" y="279" font-size="14" fill="#222" text-anchor="end" font-weight="700">18</text>
+<circle cx="582.5" cy="274" r="8" fill="#c2571a" stroke="#fff" stroke-width="2"/>
+<text x="596.5" y="279" font-size="14" fill="#222" text-anchor="start" font-weight="700">20</text>
+<text x="212.0" y="325" font-size="15" fill="#222" text-anchor="end" font-weight="400">문장 단위 300자</text>
+<line x1="641.2" y1="320" x2="611.9" y2="320" stroke="#b9c2c0" stroke-width="3"/>
+<circle cx="641.2" cy="320" r="8" fill="#009085" stroke="#fff" stroke-width="2"/>
+<text x="655.2" y="325" font-size="14" fill="#222" text-anchor="start" font-weight="700">22</text>
+<circle cx="611.9" cy="320" r="8" fill="#c2571a" stroke="#fff" stroke-width="2"/>
+<text x="597.9" y="325" font-size="14" fill="#222" text-anchor="end" font-weight="700">21</text>
+</svg>

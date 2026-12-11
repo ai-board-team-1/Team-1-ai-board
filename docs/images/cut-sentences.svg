@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 318" role="img" aria-label="잘린 문장 비율. 500자 7.1%에서 100자 겹침 0%, 1000자 3.6%에서 100자 겹침 0%" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="318" rx="8" fill="#fff"/>
+<text x="24.0" y="36" font-size="19" fill="#222" text-anchor="start" font-weight="700">겹치면 문장이 잘리지 않습니다</text>
+<text x="24.0" y="60" font-size="14" fill="#5f6665" text-anchor="start" font-weight="400">잘려서 어느 청크에도 온전히 남지 않은 문장의 비율. 가능한 모든 위치에서 잘라 본 평균</text>
+<text x="176.0" y="101" font-size="15" fill="#222" text-anchor="end" font-weight="400">500자, 겹침 없음</text>
+<rect x="190" y="82" width="440.0" height="26" rx="4" fill="#009085"/>
+<text x="640.0" y="101" font-size="15" fill="#222" text-anchor="start" font-weight="700">7.1%</text>
+<text x="176.0" y="143" font-size="15" fill="#222" text-anchor="end" font-weight="400">500자, 50자 겹침</text>
+<rect x="190" y="124" width="26.5" height="26" rx="4" fill="#c2571a"/>
+<text x="226.5" y="143" font-size="15" fill="#222" text-anchor="start" font-weight="700">0.4%</text>
+<text x="176.0" y="185" font-size="15" fill="#222" text-anchor="end" font-weight="400">500자, 100자 겹침</text>
+<text x="190.0" y="185" font-size="15" fill="#222" text-anchor="start" font-weight="700">0.0%</text>
+<text x="176.0" y="241" font-size="15" fill="#222" text-anchor="end" font-weight="400">1000자, 겹침 없음</text>
+<rect x="190" y="222" width="219.7" height="26" rx="4" fill="#009085"/>
+<text x="419.7" y="241" font-size="15" fill="#222" text-anchor="start" font-weight="700">3.6%</text>
+<text x="176.0" y="283" font-size="15" fill="#222" text-anchor="end" font-weight="400">1000자, 100자 겹침</text>
+<text x="190.0" y="283" font-size="15" fill="#222" text-anchor="start" font-weight="700">0.0%</text>
+</svg>

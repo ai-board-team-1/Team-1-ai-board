@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import chromadb
@@ -10,6 +11,10 @@ from db import db
 load_dotenv()  # .env 파일의 GEMINI_API_KEY를 환경 변수로 읽어 옵니다.
 
 EMBEDDING_MODEL = "gemini-embedding-2"
+# 아래 값은 docs/chunking-experiment.md의 실험으로 정했습니다.
+MAX_CHUNK = 1000  # 이 글자 수를 넘는 글이나 문단만 나눕니다.
+SENTENCE_CHUNK = 300  # 긴 문단은 문장을 이 글자 수까지 묶습니다.
+OVERLAP = 100  # 긴 문장을 글자 수로 자를 때만 앞 조각과 겹칩니다.
 
 # 벡터를 프로젝트 폴더의 chroma_db에 저장합니다. 지워도 python app/index.py로 다시 만들 수 있습니다.
 CHROMA_PATH = Path(__file__).parents[2] / "chroma_db"
@@ -45,28 +50,63 @@ def embed(texts):
     return [embedding.values for embedding in result.embeddings]
 
 
+def split_paragraph(paragraph):
+    # 빈 줄 없이 긴 문단을 문장 단위로 묶습니다. 문장은 마침표, 물음표, 느낌표나 줄바꿈에서 끝난다고 봅니다.
+    chunks = [""]
+    for sentence in re.split(r"(?<=[.?!])\s+|\n+", paragraph):
+        # 문장 하나가 너무 길면 글자 수로 자르고 조금씩 겹칩니다. 짧은 문장은 그대로 조각 하나입니다.
+        for start in range(0, max(len(sentence) - OVERLAP, 1), SENTENCE_CHUNK - OVERLAP):
+            piece = sentence[start:start + SENTENCE_CHUNK]
+            if len(chunks[-1]) + 1 + len(piece) > SENTENCE_CHUNK:
+                chunks.append(piece)
+            else:
+                chunks[-1] = f"{chunks[-1]} {piece}".strip()
+    return chunks
+
+
+def split_document(title, document):
+    # 짧은 글은 그대로 청크 하나로 씁니다.
+    if len(document) <= MAX_CHUNK:
+        return [document]
+
+    # 긴 글은 빈 줄을 기준으로 문단마다 나눕니다. 그래도 긴 문단은 문장 단위로 나눕니다.
+    chunks = []
+    for paragraph in document.split("\n\n"):
+        chunks += [paragraph] if len(paragraph) <= MAX_CHUNK else split_paragraph(paragraph)
+    chunks = [chunk.strip() for chunk in chunks if chunk.strip()]
+
+    # 첫 청크에는 제목이 이미 있습니다. 나머지에도 제목을 붙여 어느 글의 내용인지 알 수 있게 합니다.
+    return [chunks[0]] + [f"제목: {title}\n{chunk}" for chunk in chunks[1:]]
+
+
 def index_posts(posts):
-    # 글을 임베딩해서 Chroma에 저장합니다. 같은 id가 이미 있으면 덮어씁니다.
-    documents = [make_document(post) for post in posts]
-    # "title: ... | text: ..."는 이 모델이 검색될 문서에 권장하는 형식입니다.
-    texts = [f"title: {post['title']} | text: {document}" for post, document in zip(posts, documents)]
-    collection.upsert(
-        ids=[str(post["_id"]) for post in posts],
-        embeddings=embed(texts),
-        documents=documents,
-        metadatas=[{"title": post["title"]} for post in posts],
-    )
+    # 글을 청크로 나누고 임베딩해서 Chroma에 저장합니다.
+    ids, texts, documents, metadatas = [], [], [], []
+    for post in posts:
+        post_id = str(post["_id"])
+        for number, chunk in enumerate(split_document(post["title"], make_document(post))):
+            ids.append(f"{post_id}-{number}")
+            # "title: ... | text: ..."는 이 모델이 검색될 문서에 권장하는 형식입니다.
+            texts.append(f"title: {post['title']} | text: {chunk}")
+            documents.append(chunk)
+            metadatas.append({"post_id": post_id, "title": post["title"]})
+    embeddings = embed(texts)
+
+    # 글이 짧아져 청크가 줄어들 수 있으니 예전 청크를 먼저 지웁니다. 임베딩이 실패하면 여기까지 오지 않습니다.
+    collection.delete(where={"post_id": {"$in": [str(post["_id"]) for post in posts]}})
+    collection.add(ids=ids, embeddings=embeddings, documents=documents, metadatas=metadatas)
 
 
 def search_posts(question, count=3):
-    # 질문과 뜻이 가까운 글을 가까운 순서대로 찾습니다. 관련 글이 없어도 항상 count개를 돌려줍니다.
+    # 질문과 뜻이 가까운 청크를 가까운 순서대로 찾습니다. 관련 글이 없어도 항상 count개를 돌려줍니다.
+    # 긴 글은 청크가 여러 개라 같은 글이 두 번 이상 나올 수 있습니다.
     # "task: ... | query: ..."는 이 모델이 검색 질문에 권장하는 형식입니다.
     vectors = embed([f"task: search result | query: {question}"])
     result = collection.query(query_embeddings=vectors, n_results=count)
     # Chroma는 질문 여러 개를 한 번에 받을 수 있어서, 첫 번째 질문의 결과([0])만 꺼냅니다.
     return [
-        {"id": post_id, "title": metadata["title"], "document": document, "distance": distance}
-        for post_id, metadata, document, distance in zip(
-            result["ids"][0], result["metadatas"][0], result["documents"][0], result["distances"][0]
+        {**metadata, "document": document, "distance": distance}  # metadata에는 post_id와 title이 있습니다.
+        for metadata, document, distance in zip(
+            result["metadatas"][0], result["documents"][0], result["distances"][0]
         )
     ]

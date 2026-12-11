@@ -8,10 +8,14 @@ posts = list(db.posts.find())
 for start in range(0, len(posts), BATCH_SIZE):
     index_posts(posts[start:start + BATCH_SIZE])
 
-# MongoDB에서 지워진 글은 Chroma에서도 지웁니다.
+# MongoDB에서 지워진 글의 청크는 Chroma에서도 지웁니다.
 post_ids = {str(post["_id"]) for post in posts}
-deleted_ids = [post_id for post_id in collection.get(include=[])["ids"] if post_id not in post_ids]
+saved = collection.get(include=["metadatas"])
+deleted_ids = [
+    chunk_id for chunk_id, metadata in zip(saved["ids"], saved["metadatas"])
+    if metadata.get("post_id") not in post_ids
+]
 if deleted_ids:
     collection.delete(ids=deleted_ids)
 
-print(f"Chroma에 게시글 {collection.count()}개가 저장되어 있습니다.")
+print(f"게시글 {len(posts)}개를 청크 {collection.count()}개로 저장했습니다.")

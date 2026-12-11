@@ -1,12 +1,17 @@
 import os
+from datetime import datetime
+# MongoDB 컬렉션 가져오기
+from database import posts_collection
 from dotenv import load_dotenv
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
+from bson import ObjectId
+from bson.errors import InvalidId
 from google import genai
+
 # api 호출 관리하기 위한 환경변수를 사용하겠다. 
 load_dotenv()
 # flask 앱 객체를 생성한다.
 app = Flask(__name__)
-
 # google 공식 python sdk인 Google-genai를 사용해서 gemeni api와 통신한다. 
 # sdk가 Http 요청 구성, 전송 및 응답 처리를 대신 수행한다. 
 client = genai.Client(
@@ -29,6 +34,34 @@ def ai_hello():
         "answer": response.text,
         "total_tokens": response.usage_metadata.total_token_count,
     })
+
+# 게시글 목록 조회
+@app.route("/api/posts", methods=["GET"])
+def get_posts():
+    posts = list(
+        posts_collection.find().sort("created_at", -1)
+    )
+    for post in posts:
+        post["id"] = str(post.pop("_id"))
+        post.pop("_seed_key", None)
+
+        if isinstance(post.get("created_at"), datetime):
+            post["created_at"] = post["created_at"].isoformat()
+    return jsonify({"posts": posts}), 200
+
+# 게시글 작성
+@app.route("/api/posts", methods=["POST"])
+def create_post():
+    pass
+# 게시글 상세 조회
+@app.route("/api/posts/<post_id>", methods=["GET"])
+def get_post(post_id):
+    pass
+
+# comments 댓글 작성
+@app.route("/api/posts/<post_id>/comments", methods=["POST"])
+def create_comments(post_id):
+    pass
 
 # flask 앱 객체를 생성한다. 
 if __name__ == "__main__":

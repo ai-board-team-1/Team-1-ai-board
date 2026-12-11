@@ -13,21 +13,21 @@ def make_post(seed_key, title, body, author, tags, comment_author, comment_body,
     created_at = datetime.now(timezone.utc) - timedelta(days=days_ago)
 
     return {
-        "_seed_key": seed_key,
-        "title": title,
-        "body": body,
-        "author": author,
-        "tags": tags,
+        "_seed_key": seed_key, # str 또는 int
+        "title": title, #str
+        "body": body, #str
+        "author": author, #str  
+        "tags": tags,  # list[str]
+        # list[dict]
         "comments": [
             {
-                "author": comment_author,
-                "body": comment_body,
-                "created_at": created_at + timedelta(minutes=30)
+                "author": comment_author, #str
+                "body": comment_body, #str
+                "created_at": created_at + timedelta(minutes=30) #datetime
             }
         ],
-        "created_at": created_at
+        "created_at": created_at #datetime
     }
-
 
 # 게시글 30개 정의
 posts = [

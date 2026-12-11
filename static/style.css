@@ -1,0 +1,154 @@
+/* 전체 기본 설정 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f5f6f8;
+    color: #222;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* 상단 헤더 */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #263449;
+    color: white;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+header nav {
+    display: flex;
+    gap: 20px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
+
+/* 메인 영역 */
+main {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+/* 게시글 및 댓글 */
+#post-container,
+.comments-section,
+.form-section,
+#posts-container article {
+    margin-bottom: 20px;
+    padding: 24px;
+    background-color: white;
+    border: 1px solid #e2e5e9;
+    border-radius: 8px;
+}
+
+#post-container h2 {
+    margin-top: 0;
+}
+
+.post-body {
+    min-height: 120px;
+    white-space: pre-wrap;
+}
+
+/* 댓글 */
+.comments-section h2 {
+    margin-top: 0;
+}
+
+.comment {
+    margin: 12px 0;
+    padding: 16px;
+    background-color: #f5f6f8;
+    border-radius: 6px;
+}
+
+.comment p {
+    margin-bottom: 0;
+}
+
+/* 입력 폼 */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd1d8;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+/* 버튼 */
+button {
+    margin-top: 15px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #315b9a;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #244779;
+}
+
+/* 게시글 목록 */
+#posts-container article h3 {
+    margin-top: 0;
+}
+
+#posts-container article a {
+    color: #263449;
+    text-decoration: none;
+}
+
+#posts-container article a:hover {
+    text-decoration: underline;
+}
+
+/* 화면 크기 대응 */
+@media (max-width: 600px) {
+    header {
+        padding: 16px 5%;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    main {
+        margin: 20px auto;
+    }
+}

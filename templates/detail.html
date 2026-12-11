@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시글 상세</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>정글 학습 게시판</h1>
+        <nav>
+            <a href="/">목록</a>
+            <a href="/create">게시글 작성</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="post-container">
+            게시글을 불러오는 중입니다.
+        </section>
+
+        <section class="comments-section">
+            <h2>댓글</h2>
+            <div id="comments-container"></div>
+
+            <form id="comment-form">
+                <label for="comment-author">작성자</label>
+                <input type="text" id="comment-author"
+                       placeholder="작성자" value="anonymous">
+
+                <label for="comment-body">댓글 내용</label>
+                <textarea id="comment-body" required
+                          placeholder="댓글을 입력하세요."></textarea>
+
+                <button type="submit">댓글 작성</button>
+            </form>
+            <p id="comment-message"></p>
+        </section>
+    </main>
+
+    <script>
+        // URL에서 게시글 ID 추출
+        const postId = window.location.pathname.split("/").pop();
+
+        // 게시글 상세 조회
+        async function loadPost() {
+            const response = await fetch(`/api/posts/${postId}`);
+            const data = await response.json();
+
+            const postContainer = document.getElementById("post-container");
+
+            if (!response.ok) {
+                postContainer.textContent = data.error;
+                return;
+            }
+
+            const post = data.post;
+
+            const title = document.createElement("h2");
+            title.textContent = post.title;
+
+            const author = document.createElement("p");
+            author.textContent = `작성자: ${post.author}`;
+
+            const body = document.createElement("p");
+            body.textContent = post.body;
+            body.className = "post-body";
+
+            const tags = document.createElement("p");
+            tags.textContent = `태그: ${(post.tags || []).join(", ")}`;
+
+            postContainer.replaceChildren(title, author, body, tags);
+
+            // 댓글 목록 표시
+            const commentsContainer =
+                document.getElementById("comments-container");
+
+            commentsContainer.replaceChildren();
+
+            (post.comments || []).forEach(comment => {
+                const article = document.createElement("article");
+                article.className = "comment";
+
+                const commentAuthor = document.createElement("strong");
+                commentAuthor.textContent = comment.author;
+
+                const commentBody = document.createElement("p");
+                commentBody.textContent = comment.body;
+
+                article.append(commentAuthor, commentBody);
+                commentsContainer.appendChild(article);
+            });
+        }
+
+        // 댓글 작성
+        document.getElementById("comment-form")
+            .addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                const author = document.getElementById("comment-author").value;
+                const body = document.getElementById("comment-body").value;
+
+                const response = await fetch(
+                    `/api/posts/${postId}/comments`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ author, body })
+                    }
+                );
+
+                const data = await response.json();
+                const message = document.getElementById("comment-message");
+
+                message.textContent = data.message || data.error;
+
+                if (response.ok) {
+                    document.getElementById("comment-body").value = "";
+                    await loadPost();
+                }
+            });
+
+        // 페이지가 로드되면 게시글 조회
+        loadPost();
+    </script>
+</body>
+</html>

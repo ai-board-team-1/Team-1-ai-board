@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시글 작성</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>정글 학습 게시판</h1>
+        <nav>
+            <a href="/">목록</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <h2>게시글 작성</h2>
+
+            <form id="post-form">
+                <label for="title">제목</label>
+                <input type="text" id="title" required
+                       placeholder="제목을 입력하세요.">
+
+                <label for="author">작성자</label>
+                <input type="text" id="author" value="anonymous"
+                       placeholder="작성자">
+
+                <label for="body">본문</label>
+                <textarea id="body" required
+                          placeholder="본문을 입력하세요."></textarea>
+
+                <label for="tags">태그</label>
+                <input type="text" id="tags"
+                       placeholder="예: Python, Flask, MongoDB">
+
+                <button type="submit">게시글 등록</button>
+            </form>
+
+            <p id="form-message"></p>
+        </section>
+    </main>
+
+    <script>
+        // 게시글 작성
+        document.getElementById("post-form")
+            .addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                const title = document.getElementById("title").value;
+                const author = document.getElementById("author").value;
+                const body = document.getElementById("body").value;
+
+                // 쉼표로 구분한 태그를 문자열 리스트로 변환
+                const tags = document.getElementById("tags").value
+                    .split(",")
+                    .map(tag => tag.trim())
+                    .filter(tag => tag);
+
+                const response = await fetch("/api/posts", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        title,
+                        author,
+                        body,
+                        tags
+                    })
+                });
+
+                const data = await response.json();
+                const message = document.getElementById("form-message");
+
+                message.textContent = data.message || data.error;
+
+                // 게시글 등록 성공 시 상세 화면으로 이동
+                if (response.ok) {
+                    window.location.href = `/posts/${data.id}`;
+                }
+            });
+    </script>
+</body>
+</html>

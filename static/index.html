@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>mini-board</title></head>
+<body>
+<h1>mini-board</h1>
+<p><a href="/">목록</a> | <a href="/write.html">글쓰기</a> | <a href="/ai.html">AI 도우미</a></p>
+<table border="1">
+  <thead><tr><th>제목</th><th>작성자</th><th>태그</th><th>작성일</th></tr></thead>
+  <tbody id="posts"></tbody>
+</table>
+<script>
+fetch("/api/posts").then(r => r.json()).then(posts => {
+  for (const p of posts) {
+    const tr = document.createElement("tr");
+    const a = document.createElement("a");
+    a.href = "/post.html?id=" + encodeURIComponent(p.id);
+    a.textContent = p.title;
+    for (const v of [a, p.author, p.tags.join(", "), p.created_at]) {
+      const td = document.createElement("td");
+      td.append(v);
+      tr.append(td);
+    }
+    document.getElementById("posts").append(tr);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>mini-board</title></head>
+<body>
+<p><a href="/">목록</a> | <a href="/write.html">글쓰기</a> | <a href="/ai.html">AI 도우미</a></p>
+<h1>AI 도우미</h1>
+<form id="ask-form">
+  <p>
+    <select name="provider">
+      <option value="openai">OpenAI</option>
+      <option value="gemini">Gemini</option>
+    </select>
+  </p>
+  <p><textarea name="prompt" rows="4" cols="60" required></textarea></p>
+  <button>질문</button>
+</form>
+<h2>답변</h2>
+<pre id="answer"></pre>
+<h2>참고 게시글</h2>
+<ul id="refs"><li>(Day 3 RAG를 붙이면 여기에 나온다)</li></ul>
+<script>
+document.getElementById("ask-form").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target;
+  const answer = document.getElementById("answer");
+  answer.textContent = "기다리는 중...";
+  const res = await fetch("/api/ai/ask", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({provider: f.provider.value, prompt: f.prompt.value}),
+  });
+  answer.textContent = (await res.json()).answer;
+};
+</script>
+</body>
+</html>

@@ -1,12 +1,7 @@
 """data/seed_posts.json을 MongoDB posts 컬렉션에 넣는다. 다시 실행하면 posts를 비우고 새로 넣는다."""
 import json
-import os
 
-from dotenv import load_dotenv
-from pymongo import MongoClient
-
-load_dotenv()
-db = MongoClient(os.environ["MONGO_URI"]).get_default_database()
+from db import db
 
 with open("data/seed_posts.json", encoding="utf-8") as f:
     posts = json.load(f)

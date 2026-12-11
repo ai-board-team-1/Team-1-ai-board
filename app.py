@@ -6,13 +6,14 @@ from google import genai
 load_dotenv()
 
 app = Flask(__name__)
-client = genai.Client()
 
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
+)
 
 @app.route("/")
 def home():
     return "안녕하세요! AI 게시판 서버가 살아 있어요 🌱"
-
 
 @app.route("/api/ai/hello")
 def ai_hello():

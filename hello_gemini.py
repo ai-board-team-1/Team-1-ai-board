@@ -5,10 +5,6 @@ from google import genai
 load_dotenv()
 client = genai.Client()
 
-client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
-
 response = client.models.generate_content(
     model=os.getenv("GEMINI_MODEL"),
     contents="게시판에 AI 도우미가 있으면 좋은 점을 한 문장으로 말해줘.",

@@ -14,7 +14,7 @@
 | API 호출 | fetch |
 | Backend | Flask (Python) |
 | Database | MongoDB (PyMongo) |
-| AI API | OpenAI API |
+| AI API | Gemini API (답변 생성, 임베딩) |
 | Vector Store | Chroma |
 | 구조 | `routes`(JSON API 입구)와 `services`(순수 로직) 분리 |
 
@@ -44,9 +44,9 @@ app/
 
 - **HTML + CSS + JavaScript (CSR)**: 빌드 도구 없이 바로 시작할 수 있습니다. API가 처음부터 생겨서 화면, 도구 호출, MCP가 같은 API와 로직을 함께 쓸 수 있고, AI 답변처럼 화면 일부만 바뀌는 기능을 만들기 쉽습니다.
 - **fetch**: 브라우저 내장 기능이라 별도 라이브러리가 필요 없습니다.
-- **Flask**: 구조가 단순하고 코드량이 적어서 작은 게시판을 빠르게 만들고 AI 부분에 시간을 쓸 수 있습니다. Python이라 OpenAI SDK와 Chroma를 바로 쓸 수 있습니다.
+- **Flask**: 구조가 단순하고 코드량이 적어서 작은 게시판을 빠르게 만들고 AI 부분에 시간을 쓸 수 있습니다. Python이라 Gemini SDK와 Chroma를 바로 쓸 수 있습니다.
 - **MongoDB**: 게시글을 JSON과 비슷한 문서로 그대로 저장하므로, API 응답이나 LLM에 넘길 데이터로 바꾸기 쉽습니다. 스키마를 미리 고정하지 않아도 돼서 필드를 추가하기 편합니다.
-- **OpenAI API**: 텍스트 생성과 임베딩을 한 API로 해결할 수 있고, 도구 호출을 지원합니다.
+- **Gemini API**: 무료 등급이 있고, 텍스트 생성과 임베딩을 한 API로 해결할 수 있으며, 도구 호출을 지원합니다.
 - **Chroma**: Python에서 설치만 하면 로컬에서 바로 쓸 수 있는 벡터 DB라, 게시글 임베딩을 저장하고 비슷한 글을 찾는 RAG 검색을 간단히 구현할 수 있습니다.
 
 ## 실행 방법

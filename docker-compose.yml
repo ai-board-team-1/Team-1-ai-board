@@ -1,0 +1,12 @@
+services:
+  mongo:
+    image: mongo:8
+    container_name: mini-board-mongo
+    ports:
+      - "127.0.0.1:27017:27017"  # 내 컴퓨터에서만 접속할 수 있게 연다
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
+    name: mini-board-mongo-data

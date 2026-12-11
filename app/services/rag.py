@@ -56,3 +56,17 @@ def index_posts(posts):
         documents=documents,
         metadatas=[{"title": post["title"]} for post in posts],
     )
+
+
+def search_posts(question, count=3):
+    # 질문과 뜻이 가까운 글을 가까운 순서대로 찾습니다. 관련 글이 없어도 항상 count개를 돌려줍니다.
+    # "task: ... | query: ..."는 이 모델이 검색 질문에 권장하는 형식입니다.
+    vectors = embed([f"task: search result | query: {question}"])
+    result = collection.query(query_embeddings=vectors, n_results=count)
+    # Chroma는 질문 여러 개를 한 번에 받을 수 있어서, 첫 번째 질문의 결과([0])만 꺼냅니다.
+    return [
+        {"id": post_id, "title": metadata["title"], "document": document, "distance": distance}
+        for post_id, metadata, document, distance in zip(
+            result["ids"][0], result["metadatas"][0], result["documents"][0], result["distances"][0]
+        )
+    ]

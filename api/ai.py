@@ -8,11 +8,11 @@ bp = Blueprint("ai", __name__, url_prefix="/api/ai")
 
 # Gemini도 OpenAI 호환 주소가 있어서 openai 패키지 하나로 둘 다 부른다.
 AI_PROVIDERS = {
-    "openai": {"api_key": "OPENAI_API_KEY", "base_url": None, "model": "gpt-4o-mini"},
+    "openai": {"api_key": "OPENAI_API_KEY", "base_url": None, "model": "gpt-6-luna"},
     "gemini": {
         "api_key": "GEMINI_API_KEY",
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-        "model": "gemini-flash-latest",
+        "model": "gemini-3.5-flash-lite",
     },
 }
 

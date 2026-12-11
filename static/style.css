@@ -1,0 +1,47 @@
+/* 옛 텍스트 게시판풍: 벽돌 바탕, 이중 테두리 상자(연두/회색), 빨간 제목, 초록 이름. 한글 가독성 때문에 맑은 고딕 */
+body {
+  background-color: #c9a891;
+  /* 벽돌: 가로 줄눈은 24px마다, 세로 줄눈은 conic 두 장을 반 칸 엇갈려 놓아 행마다 어긋나게 한다 */
+  background-image:
+    linear-gradient(#a8876f 2px, #dcc2ad 2px 3px, transparent 3px),
+    conic-gradient(at 2px 24px, transparent 270deg, #a8876f 0),
+    conic-gradient(at 2px 24px, transparent 270deg, #a8876f 0);
+  background-size: 48px 24px, 48px 48px, 48px 48px;
+  background-position: 0 0, 0 0, 24px 24px;
+  word-break: keep-all; overflow-wrap: break-word;
+  color: #000; font-family: "맑은 고딕", "Malgun Gothic", sans-serif; font-size: 15px; line-height: 1.6; max-width: 900px; margin: 14px auto; padding: 0 30px;
+}
+a { color: #0000ff; }
+a:visited { color: #660099; }
+
+.box { background: #efefef; border: 1px solid #888; box-shadow: 0 0 0 5px #efefef, 0 0 0 6px #888, 2px 2px 0 6px #0003; padding: 10px 14px; margin: 0 0 32px; }
+.green { background: #ccffcc; box-shadow: 0 0 0 5px #ccffcc, 0 0 0 6px #888, 2px 2px 0 6px #0003; }
+.board { font-size: 24px; }
+.nav { text-align: right; font-weight: bold; }
+.nav a { margin-left: 10px; }
+
+h1 { color: #ff0000; font-size: 24px; margin: 0 0 10px; }
+h1 #count { font-weight: normal; }
+h2 { font-size: 18px; margin: 0 0 10px; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 4px 10px 4px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #ccc; }
+th { font-weight: normal; border-bottom-color: #888; }
+td:nth-child(2), td:nth-child(4) { white-space: nowrap; }
+
+dt { margin-top: 12px; }
+dt b { margin-right: 12px; }
+dd { margin: 6px 0 16px 40px; white-space: pre-wrap; }
+.name { color: #008000; font-weight: bold; }
+
+form { margin-top: 20px; }
+form p { margin: 6px 0; }
+.label { display: inline-block; width: 3.5em; }
+textarea { margin-left: 3.5em; width: 32em; vertical-align: top; }
+input[name=title] { width: 28em; }
+pre { font-family: inherit; white-space: pre-wrap; min-height: 3em; margin: 0 0 20px; }
+
+/* 라벨과 같은 글자 크기여야 3.5em 들여쓰기가 맞는다 */
+input, textarea, select { font: inherit; border-radius: 0; border: 2px solid; border-color: #777 #bbb #bbb #777; background: #fff; }
+button { font-family: inherit; font-size: 13px; border-radius: 0; border: 2px outset #eee; background: #ddd; padding: 1px 8px; }
+button:disabled { color: #888; }

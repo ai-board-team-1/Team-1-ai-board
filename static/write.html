@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>mini-board</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="box green"><div class="board">mini-board</div></div>
+<div class="box green nav"><a href="/">목록</a> <a href="/write.html">글쓰기</a> <a href="/ai.html">AI 도우미</a></div>
+<div class="box green">
+<h2>글쓰기</h2>
+<form id="post-form">
+  <p><span class="label">이름:</span><input name="author" required></p>
+  <p><span class="label">제목:</span><input name="title" required> <button>저장</button></p>
+  <p><textarea name="body" rows="10" required></textarea></p>
+  <p><span class="label">태그:</span><input name="tags" size="40"> (쉼표로 구분)</p>
+</form>
+</div>
+<script>
+document.getElementById("post-form").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target;
+  const tags = f.tags.value.split(",").map(t => t.trim()).filter(t => t);
+  const res = await fetch("/api/posts", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({author: f.author.value, title: f.title.value, body: f.body.value, tags}),
+  });
+  const post = await res.json();
+  location.href = "/post.html?id=" + encodeURIComponent(post.id);
+};
+</script>
+</body>
+</html>

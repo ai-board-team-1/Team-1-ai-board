@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>mini-board</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="box green"><div class="board">mini-board</div></div>
+<div class="box green nav"><a href="/">목록</a> <a href="/write.html">글쓰기</a> <a href="/ai.html">AI 도우미</a></div>
+<div class="box">
+<h2>AI 도우미</h2>
+<form id="ask-form">
+  <p><span class="label">모델:</span><select name="provider">
+      <option value="openai">OpenAI</option>
+      <option value="gemini">Gemini</option>
+    </select> <button>질문</button></p>
+  <p><textarea name="prompt" rows="4" required></textarea></p>
+</form>
+<hr>
+<h2>답변</h2>
+<pre id="answer"></pre>
+<h2>참고 게시글</h2>
+<ul id="refs"><li>(Day 3 RAG를 붙이면 여기에 나온다)</li></ul>
+</div>
+<script>
+document.getElementById("ask-form").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target;
+  const answer = document.getElementById("answer");
+  answer.textContent = "기다리는 중...";
+  const res = await fetch("/api/ai/ask", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({provider: f.provider.value, prompt: f.prompt.value}),
+  });
+  answer.textContent = (await res.json()).answer;
+};
+</script>
+</body>
+</html>

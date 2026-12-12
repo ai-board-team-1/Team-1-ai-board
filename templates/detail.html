@@ -24,7 +24,7 @@
             <h2>AI 게시글 요약</h2>
             <button type="button" id="summary-button">
                 Gemini로 요약하기
-            </buttion>
+            </button>
             <div id="summary-container">
                 요약 버튼을 누르면 AI가 게시글을 요약합니다.
             </div>
@@ -108,25 +108,25 @@
         }
         // AI 게시글 요약
         async function summarizePost() {
-            const summaryContainer = 
+            const summaryContainer =
                 document.getElementById("summary-container");
             summaryContainer.textContent = "AI가 요약하고 있습니다.";
             try {
                 const response = await fetch(
                     `/api/posts/${postId}/summary`,
                     {
-                        method: "POST"  
+                        method: "POST"
                     }
                 );
-            const data = await response.json();
-            if (!response.ok) {
-                summaryContainer.textContent = data.error;
-                return;
-            }
-            summaryContainer.textContent = data.summary;
-        } catch (error) {
-            summaryContainer.textContent = 
-                "서버와 통신할 수 없습니다. 잠시 후 다시 시도해주세요.";
+                const data = await response.json();
+                if (!response.ok) {
+                    summaryContainer.textContent = data.error;
+                    return;
+                }
+                summaryContainer.textContent = data.summary;
+            } catch (error) {
+                summaryContainer.textContent =
+                    "서버와 통신할 수 없습니다. 잠시 후 다시 시도해주세요.";
             }
         }
         // 요약 버튼 클릭 이벤트

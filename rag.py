@@ -5,7 +5,7 @@ from openai import OpenAI
 from db import db  # import할 때 .env도 읽는다
 
 EMBED_MODEL = "text-embedding-3-large"  # 질문과 조각은 같은 모델로 embedding해야 비교할 수 있다
-CHUNK_SIZE = 500  # eval_chunks.py 결과로 정했다
+CHUNK_SIZE = 500
 OVERLAP = 50
 
 openai_client = OpenAI()

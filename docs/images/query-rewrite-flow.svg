@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1610 330" role="img" aria-label="질문 다듬기 흐름. 사용자 질문을 rewrite_query가 검색어로 바꾸고, search_posts가 그 검색어로 청크를 찾고, generate_answer가 원래 질문과 청크로 답변을 만든다" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#737373"/>
+  </marker>
+</defs>
+<rect width="1610" height="330" rx="8" fill="#fff"/>
+<text x="40" y="44" font-size="20" fill="#222" font-weight="700">질문 다듬기(쿼리 리라이팅) 흐름</text>
+
+<!-- 상자 -->
+<g font-size="15" fill="#222" text-anchor="middle">
+  <rect x="40" y="90" width="200" height="120" rx="12" fill="#f4f4f4" stroke="#d4d4d4"/>
+  <text x="140" y="138" font-weight="700">사용자 질문</text>
+  <text x="140" y="164" fill="#555">"크래프톤 정글 밥 뭐야"</text>
+
+  <rect x="320" y="90" width="220" height="120" rx="12" fill="#eef7f5" stroke="#00766f" stroke-width="1.5"/>
+  <text x="430" y="126" font-weight="700" fill="#00766f">rewrite_query</text>
+  <text x="430" y="152" fill="#555">Gemini</text>
+  <text x="430" y="172" fill="#555">+ REWRITE_INSTRUCTION</text>
+  <text x="430" y="192" fill="#555">temperature 0</text>
+
+  <rect x="730" y="90" width="220" height="120" rx="12" fill="#f4f4f4" stroke="#d4d4d4"/>
+  <text x="840" y="126" font-weight="700">search_posts(검색어)</text>
+  <text x="840" y="152" fill="#555">임베딩 → Chroma</text>
+  <text x="840" y="172" fill="#555">가까운 청크 top-N</text>
+
+  <rect x="1050" y="90" width="240" height="120" rx="12" fill="#f4f4f4" stroke="#d4d4d4"/>
+  <text x="1170" y="126" font-weight="700">generate_answer</text>
+  <text x="1170" y="152" fill="#555">(원래 질문, 청크)</text>
+  <text x="1170" y="172" fill="#555">Gemini가 답변 생성</text>
+
+  <rect x="1370" y="90" width="200" height="120" rx="12" fill="#f4f4f4" stroke="#d4d4d4"/>
+  <text x="1470" y="138" font-weight="700">답변 + 참고한 글</text>
+  <text x="1470" y="164" fill="#555">실험실: "검색한 문장" 표시</text>
+</g>
+
+<!-- 화살표 -->
+<g stroke="#737373" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+  <line x1="240" y1="150" x2="318" y2="150"/>
+  <line x1="540" y1="150" x2="728" y2="150"/>
+  <line x1="950" y1="150" x2="1048" y2="150"/>
+  <line x1="1290" y1="150" x2="1368" y2="150"/>
+  <path d="M140 210 V270 H1170 V212" stroke-dasharray="6 5"/>
+</g>
+
+<!-- 화살표 이름 -->
+<g font-size="13" fill="#737373" text-anchor="middle">
+  <text x="635" y="128">검색어</text>
+  <text x="635" y="176" fill="#00766f">"식사 점심 저녁 식당 메뉴"</text>
+  <text x="1000" y="138">청크</text>
+  <rect x="580" y="258" width="260" height="24" fill="#fff"/>
+  <text x="710" y="275">원래 질문은 검색에 쓰지 않고 답변에만 씀</text>
+</g>
+</svg>

@@ -3,6 +3,7 @@ from flask import Flask, jsonify, request
 
 from db import db
 from services.ai import ask_ai
+from services.rag import delete_post_chunks, index_posts
 
 # static_folder="static": app/static 폴더의 파일을 그대로 브라우저에 보냅니다.
 # static_url_path="": /index.html 처럼 주소 앞에 /static 없이 접근합니다.
@@ -70,6 +71,19 @@ def read_post_input():
     return post, None
 
 
+def update_index(post_id):
+    # 글이나 댓글이 바뀌면 MongoDB의 글을 다시 읽어 Chroma를 맞춥니다. 글이 없으면 청크를 지웁니다.
+    # 실패해도 게시판 기능은 성공으로 두고 서버 터미널에만 남깁니다. 빠진 글은 python app/index.py로 채웁니다.
+    try:
+        post = db.posts.find_one({"_id": post_id})
+        if post is None:
+            delete_post_chunks(post_id)
+        else:
+            index_posts([post])
+    except Exception:
+        app.logger.exception("검색 색인 갱신 실패")
+
+
 @app.route("/api/posts")
 def list_posts():
     # /api/posts?page=2 처럼 요청합니다. 최신 글부터 한 페이지만큼만 가져옵니다.
@@ -102,6 +116,7 @@ def create_post():
     if error:
         return jsonify({"error": error}), 400
     db.posts.insert_one(post)  # 저장하면 post에 _id가 추가됩니다.
+    update_index(post["_id"])
     return jsonify(to_json(post)), 201
 
 
@@ -113,6 +128,7 @@ def update_post(post_id):
     result = db.posts.update_one({"_id": to_object_id(post_id)}, {"$set": post})
     if result.matched_count == 0:
         return jsonify({"error": NOT_FOUND}), 404
+    update_index(to_object_id(post_id))
     return get_post(post_id)
 
 
@@ -122,6 +138,7 @@ def delete_post(post_id):
     if result.deleted_count == 0:
         return jsonify({"error": NOT_FOUND}), 404
     db.comments.delete_many({"post_id": to_object_id(post_id)})  # 글에 달린 댓글도 함께 지웁니다.
+    update_index(to_object_id(post_id))
     return "", 204  # 204: 성공했고 돌려줄 내용이 없다는 뜻입니다.
 
 
@@ -145,14 +162,17 @@ def create_comment(post_id):
         return jsonify({"error": NOT_FOUND}), 404
     comment["post_id"] = post["_id"]
     db.comments.insert_one(comment)
+    update_index(post["_id"])  # 댓글도 청크에 들어가므로 글을 다시 색인합니다.
     return jsonify(comment_to_json(comment)), 201
 
 
 @app.route("/api/comments/<comment_id>", methods=["DELETE"])
 def delete_comment(comment_id):
-    result = db.comments.delete_one({"_id": to_object_id(comment_id)})
-    if result.deleted_count == 0:
+    # 어느 글의 댓글인지 알아야 그 글을 다시 색인할 수 있어서, 지우면서 댓글 내용을 돌려받습니다.
+    comment = db.comments.find_one_and_delete({"_id": to_object_id(comment_id)})
+    if comment is None:
         return jsonify({"error": "댓글을 찾을 수 없습니다."}), 404
+    update_index(comment["post_id"])
     return "", 204
 
 

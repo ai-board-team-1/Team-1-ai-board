@@ -98,6 +98,11 @@ def index_posts(posts):
     collection.add(ids=ids, embeddings=embeddings, documents=documents, metadatas=metadatas)
 
 
+def delete_post_chunks(post_id):
+    # 글 하나의 청크를 모두 지웁니다. 임베딩은 부르지 않습니다.
+    collection.delete(where={"post_id": str(post_id)})
+
+
 def search_posts(question, count=3):
     # 질문과 뜻이 가까운 청크를 가까운 순서대로 찾습니다. 관련 글이 없어도 항상 count개를 돌려줍니다.
     # 긴 글은 청크가 여러 개라 같은 글이 두 번 이상 나올 수 있습니다.

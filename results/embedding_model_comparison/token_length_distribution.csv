@@ -1,0 +1,7 @@
+﻿model,record_type,count,avg_tokens,median_tokens,max_tokens,p90_tokens,p95_tokens
+gemini-embedding-001,comment,41,45.19512195121951,49.0,67,62.0,63.0
+gemini-embedding-001,post,33,73.63636363636364,78.0,97,86.8,91.8
+gemini-embedding-2,comment,41,45.19512195121951,49.0,67,62.0,63.0
+gemini-embedding-2,post,33,73.63636363636364,78.0,97,86.8,91.8
+kure-v3-20261016,comment,41,44.19512195121951,49.0,69,57.0,60.0
+kure-v3-20261016,post,33,65.87878787878788,70.0,87,77.8,81.4

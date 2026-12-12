@@ -1,0 +1,4 @@
+﻿record_type,count,raw_body_avg_chars,raw_body_median_chars,raw_body_max_chars,embedding_avg_chars,embedding_median_chars,embedding_max_chars,embedding_p90_chars,embedding_p95_chars
+comment,42,52.42857142857143,51.5,84,124.80952380952381,127.0,151,139.0,145.7
+post,20,845.65,840.0,1217,918.1,918.5,1284,1065.3000000000002,1155.75
+structure_unit,232,70.6896551724138,58.0,573,143.20258620689654,130.0,640,172.8,223.89999999999998

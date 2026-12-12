@@ -1,0 +1,4 @@
+﻿model,question_count,recall_at_5,mrr_at_5,ndcg_at_5
+gemini-embedding-001,20,0.9916666666666668,1.0,1.0
+gemini-embedding-2,20,0.9916666666666668,1.0,1.0
+kure-v3-20261016,20,0.9916666666666668,1.0,1.0

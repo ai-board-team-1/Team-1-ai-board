@@ -1,0 +1,4 @@
+﻿config,target_size,max_size,overlap,document_count,chunk_count,post_chunk_count,comment_chunk_count,avg_tokens,median_tokens,max_tokens,min_tokens
+A,128,192,0,143,195,111,84,86.54871794871795,69.0,189,34
+B,256,384,0,143,163,79,84,97.6319018404908,63.0,296,34
+C,384,512,0,143,149,65,84,104.08053691275168,60.0,416,34

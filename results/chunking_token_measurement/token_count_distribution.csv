@@ -1,0 +1,4 @@
+﻿record_type,count,avg_tokens,median_tokens,p90_tokens,p95_tokens,max_tokens
+comment,42,55.54761904761905,55.0,63.0,64.94999999999999,67
+post,20,406.15,382.0,495.7,503.8,538
+structure_unit,232,61.86206896551724,58.0,77.0,83.0,189

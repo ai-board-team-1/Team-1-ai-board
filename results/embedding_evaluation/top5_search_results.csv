@@ -1,0 +1,301 @@
+﻿model,question_id,question,rank,seed_key,post_id,title,matched_record_type,matched_record_index,similarity,is_relevant
+gemini-embedding-001,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,1,seed-004,6b1bd1cf6860c3fcc30f857c,Python 가변 객체와 불변 객체,post,0,0.7601677179336548,True
+gemini-embedding-001,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,2,seed-001,6b1bd1cf6860c3fcc30f8579,Python 리스트와 튜플의 차이,post,0,0.67131108045578,False
+gemini-embedding-001,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,3,chunking-001,6b1d0a4b0a6f7d62cebc21b2,Python의 얕은 복사와 깊은 복사 정리,post,0,0.6691568493843079,False
+gemini-embedding-001,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,4,seed-002,6b1bd1cf6860c3fcc30f857a,Python 얕은 복사와 깊은 복사,post,0,0.658387303352356,False
+gemini-embedding-001,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,5,chunking-003,6b1d0a4b0a6f7d62cebc21b4,이진 탐색의 동작 원리와 경계 조건,comment,0,0.6122250556945801,False
+gemini-embedding-001,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,1,seed-002,6b1bd1cf6860c3fcc30f857a,Python 얕은 복사와 깊은 복사,post,0,0.7450138926506042,True
+gemini-embedding-001,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,2,chunking-001,6b1d0a4b0a6f7d62cebc21b2,Python의 얕은 복사와 깊은 복사 정리,post,0,0.7376885414123535,False
+gemini-embedding-001,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,3,seed-004,6b1bd1cf6860c3fcc30f857c,Python 가변 객체와 불변 객체,comment,0,0.7033705711364746,False
+gemini-embedding-001,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,4,seed-001,6b1bd1cf6860c3fcc30f8579,Python 리스트와 튜플의 차이,comment,1,0.634053647518158,False
+gemini-embedding-001,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,5,chunking-018,6b1d0a4b0a6f7d62cebc21c3,Docker 개발 환경에서 의존성 재현하기,comment,1,0.5937066078186035,False
+gemini-embedding-001,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,1,seed-003,6b1bd1cf6860c3fcc30f857b,시간 복잡도 O(n log n)의 의미,post,0,0.7795953750610352,True
+gemini-embedding-001,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,2,seed-010,6b1bd1cf6860c3fcc30f8582,이진 탐색의 조건과 시간 복잡도,comment,0,0.6760237216949463,False
+gemini-embedding-001,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,3,chunking-003,6b1d0a4b0a6f7d62cebc21b4,이진 탐색의 동작 원리와 경계 조건,post,0,0.6017833948135376,False
+gemini-embedding-001,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,4,seed-009,6b1bd1cf6860c3fcc30f8581,동적 계획법과 메모이제이션,comment,0,0.5892449617385864,False
+gemini-embedding-001,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,5,seed-018,6b1bd1cf6860c3fcc30f858a,CPU 스케줄링 알고리즘 비교,post,0,0.5792205333709717,False
+gemini-embedding-001,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,1,seed-007,6b1bd1cf6860c3fcc30f857f,DFS와 BFS의 탐색 순서,comment,0,0.7609906196594238,True
+gemini-embedding-001,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,2,seed-008,6b1bd1cf6860c3fcc30f8580,다익스트라 알고리즘과 음수 가중치,post,0,0.7235222458839417,False
+gemini-embedding-001,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,3,seed-012,6b1bd1cf6860c3fcc30f8584,그리디 알고리즘은 항상 최적해를 보장할까?,post,0,0.6461411714553833,False
+gemini-embedding-001,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,4,seed-011,6b1bd1cf6860c3fcc30f8583,백트래킹과 DFS의 관계,post,0,0.6251299381256104,False
+gemini-embedding-001,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,5,seed-010,6b1bd1cf6860c3fcc30f8582,이진 탐색의 조건과 시간 복잡도,post,0,0.6018440127372742,False
+gemini-embedding-001,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,1,seed-008,6b1bd1cf6860c3fcc30f8580,다익스트라 알고리즘과 음수 가중치,post,0,0.80647873878479,True
+gemini-embedding-001,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,2,seed-012,6b1bd1cf6860c3fcc30f8584,그리디 알고리즘은 항상 최적해를 보장할까?,post,0,0.6370105743408203,False
+gemini-embedding-001,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,3,seed-007,6b1bd1cf6860c3fcc30f857f,DFS와 BFS의 탐색 순서,comment,0,0.6230932474136353,False
+gemini-embedding-001,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,4,seed-011,6b1bd1cf6860c3fcc30f8583,백트래킹과 DFS의 관계,post,0,0.5822064876556396,False
+gemini-embedding-001,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,5,seed-009,6b1bd1cf6860c3fcc30f8581,동적 계획법과 메모이제이션,post,0,0.5779728889465332,False
+gemini-embedding-001,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,1,seed-009,6b1bd1cf6860c3fcc30f8581,동적 계획법과 메모이제이션,post,0,0.7430011034011841,True
+gemini-embedding-001,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,2,seed-005,6b1bd1cf6860c3fcc30f857d,재귀 함수의 종료 조건과 호출 스택,comment,0,0.6835384368896484,False
+gemini-embedding-001,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,3,seed-011,6b1bd1cf6860c3fcc30f8583,백트래킹과 DFS의 관계,post,0,0.6255245804786682,False
+gemini-embedding-001,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,4,seed-002,6b1bd1cf6860c3fcc30f857a,Python 얕은 복사와 깊은 복사,post,0,0.6135758757591248,False
+gemini-embedding-001,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,5,chunking-006,6b1d0a4b0a6f7d62cebc21b7,RAG 검색에서 문서 청킹이 필요한 이유,comment,0,0.6115307211875916,False
+gemini-embedding-001,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,1,seed-015,6b1bd1cf6860c3fcc30f8587,스레드의 공유 자원과 경쟁 상태,post,0,0.7805473208427429,True
+gemini-embedding-001,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,2,seed-013,6b1bd1cf6860c3fcc30f8585,프로세스와 스레드의 차이,comment,0,0.6681812405586243,False
+gemini-embedding-001,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,3,seed-014,6b1bd1cf6860c3fcc30f8586,문맥 교환(Context Switching)이란?,post,0,0.6064000129699707,False
+gemini-embedding-001,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,4,seed-004,6b1bd1cf6860c3fcc30f857c,Python 가변 객체와 불변 객체,comment,0,0.5913735628128052,False
+gemini-embedding-001,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,5,seed-017,6b1bd1cf6860c3fcc30f8589,교착 상태가 발생하는 네 가지 조건,post,0,0.5905331373214722,False
+gemini-embedding-001,Q08,운영체제에서 Context Switching은 왜 발생하는가?,1,seed-014,6b1bd1cf6860c3fcc30f8586,문맥 교환(Context Switching)이란?,post,0,0.762214720249176,True
+gemini-embedding-001,Q08,운영체제에서 Context Switching은 왜 발생하는가?,2,seed-015,6b1bd1cf6860c3fcc30f8587,스레드의 공유 자원과 경쟁 상태,post,0,0.6449284553527832,False
+gemini-embedding-001,Q08,운영체제에서 Context Switching은 왜 발생하는가?,3,seed-013,6b1bd1cf6860c3fcc30f8585,프로세스와 스레드의 차이,post,0,0.6322214007377625,False
+gemini-embedding-001,Q08,운영체제에서 Context Switching은 왜 발생하는가?,4,seed-018,6b1bd1cf6860c3fcc30f858a,CPU 스케줄링 알고리즘 비교,post,0,0.622869610786438,False
+gemini-embedding-001,Q08,운영체제에서 Context Switching은 왜 발생하는가?,5,seed-017,6b1bd1cf6860c3fcc30f8589,교착 상태가 발생하는 네 가지 조건,post,0,0.6207010746002197,False
+gemini-embedding-001,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,1,seed-016,6b1bd1cf6860c3fcc30f8588,가상 메모리와 페이지 테이블,comment,0,0.7733367085456848,True
+gemini-embedding-001,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,2,chunking-004,6b1d0a4b0a6f7d62cebc21b5,데이터베이스 인덱스가 조회 속도에 미치는 영향,post,0,0.6107481122016907,False
+gemini-embedding-001,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,3,chunking-001,6b1d0a4b0a6f7d62cebc21b2,Python의 얕은 복사와 깊은 복사 정리,comment,1,0.6063621044158936,False
+gemini-embedding-001,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,4,seed-014,6b1bd1cf6860c3fcc30f8586,문맥 교환(Context Switching)이란?,post,0,0.6042041182518005,False
+gemini-embedding-001,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,5,seed-021,6b1bd1cf6860c3fcc30f858d,DNS는 도메인을 어떻게 IP 주소로 변환할까?,post,0,0.6040963530540466,False
+gemini-embedding-001,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,1,seed-019,6b1bd1cf6860c3fcc30f858b,HTTP와 HTTPS의 차이,comment,0,0.7564952969551086,True
+gemini-embedding-001,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,2,seed-039,6b1cfef3b3b6480199428625,HTTP와 HTTPS의 차이,comment,0,0.7525205612182617,True
+gemini-embedding-001,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,3,seed-024,6b1bd1cf6860c3fcc30f8590,브라우저에 URL을 입력하면 어떤 일이 일어날까?,comment,0,0.7207959294319153,False
+gemini-embedding-001,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,4,chunking-002,6b1d0a4b0a6f7d62cebc21b3,HTTP 요청에서 GET과 POST를 구분하는 기준,comment,1,0.674049973487854,False
+gemini-embedding-001,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,5,seed-022,6b1bd1cf6860c3fcc30f858e,쿠키와 세션의 차이,post,0,0.6013892292976379,False
+gemini-embedding-001,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,1,seed-023,6b1bd1cf6860c3fcc30f858f,REST API에서 GET과 POST의 차이,post,0,0.7412111163139343,True
+gemini-embedding-001,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,2,chunking-002,6b1d0a4b0a6f7d62cebc21b3,HTTP 요청에서 GET과 POST를 구분하는 기준,post,0,0.7384882569313049,False
+gemini-embedding-001,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,3,chunking-017,6b1d0a4b0a6f7d62cebc21c2,API 응답 상태 코드와 오류 계약 정리,post,0,0.6410806775093079,False
+gemini-embedding-001,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,4,seed-022,6b1bd1cf6860c3fcc30f858e,쿠키와 세션의 차이,post,0,0.6272249817848206,False
+gemini-embedding-001,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,5,seed-001,6b1bd1cf6860c3fcc30f8579,Python 리스트와 튜플의 차이,comment,1,0.6183919310569763,False
+gemini-embedding-001,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,1,seed-031,6b1cfef3b3b648019942861d,MongoDB Atlas 연결 오류 해결 방법,comment,0,0.7795702219009399,True
+gemini-embedding-001,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,2,seed-032,6b1cfef3b3b648019942861e,PyMongo와 MongoDB 연결 설정 확인,post,0,0.7533029913902283,True
+gemini-embedding-001,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,3,seed-030,6b1bd1cf6860c3fcc30f8596,AI 게시판 도우미 프로젝트 회고,post,0,0.5791497230529785,False
+gemini-embedding-001,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,4,seed-021,6b1bd1cf6860c3fcc30f858d,DNS는 도메인을 어떻게 IP 주소로 변환할까?,post,0,0.5757391452789307,False
+gemini-embedding-001,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,5,chunking-007,6b1d0a4b0a6f7d62cebc21b8,Flask 게시글 API의 요청 흐름 기록,post,0,0.5718908309936523,False
+gemini-embedding-001,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,1,seed-032,6b1cfef3b3b648019942861e,PyMongo와 MongoDB 연결 설정 확인,comment,0,0.7973676323890686,True
+gemini-embedding-001,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,2,seed-031,6b1cfef3b3b648019942861d,MongoDB Atlas 연결 오류 해결 방법,comment,0,0.7057341933250427,False
+gemini-embedding-001,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,3,chunking-010,6b1d0a4b0a6f7d62cebc21bb,MongoDB 게시글과 댓글을 저장하는 데이터 모델,comment,0,0.6180062890052795,False
+gemini-embedding-001,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,4,chunking-009,6b1d0a4b0a6f7d62cebc21ba,프로젝트에서 환경 변수와 비밀 정보 관리하기,post,0,0.6151664853096008,False
+gemini-embedding-001,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,5,chunking-007,6b1d0a4b0a6f7d62cebc21b8,Flask 게시글 API의 요청 흐름 기록,post,0,0.5996999740600586,False
+gemini-embedding-001,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,1,seed-033,6b1cfef3b3b648019942861f,RAG 문서를 적절한 크기로 분할하는 방법,post,0,0.8539059162139893,True
+gemini-embedding-001,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,2,chunking-006,6b1d0a4b0a6f7d62cebc21b7,RAG 검색에서 문서 청킹이 필요한 이유,post,0,0.84288090467453,False
+gemini-embedding-001,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,3,seed-025,6b1bd1cf6860c3fcc30f8591,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.8323474526405334,True
+gemini-embedding-001,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,4,seed-037,6b1cfef3b3b6480199428623,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.8323474526405334,True
+gemini-embedding-001,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,5,seed-034,6b1cfef3b3b6480199428620,문서 Chunking 크기와 검색 품질,post,0,0.8160150647163391,True
+gemini-embedding-001,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,1,seed-034,6b1cfef3b3b6480199428620,문서 Chunking 크기와 검색 품질,comment,0,0.8275779485702515,True
+gemini-embedding-001,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,2,seed-025,6b1bd1cf6860c3fcc30f8591,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.8110002875328064,True
+gemini-embedding-001,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,3,seed-037,6b1cfef3b3b6480199428623,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.8110002875328064,True
+gemini-embedding-001,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,4,seed-033,6b1cfef3b3b648019942861f,RAG 문서를 적절한 크기로 분할하는 방법,post,0,0.7861766815185547,False
+gemini-embedding-001,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,5,chunking-006,6b1d0a4b0a6f7d62cebc21b7,RAG 검색에서 문서 청킹이 필요한 이유,post,0,0.7781563997268677,False
+gemini-embedding-001,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,1,seed-035,6b1cfef3b3b6480199428621,Embedding 기반 유사도 검색의 원리,post,0,0.765727698802948,True
+gemini-embedding-001,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,2,seed-026,6b1bd1cf6860c3fcc30f8592,Embedding은 어떤 역할을 하나요?,comment,0,0.7538833022117615,True
+gemini-embedding-001,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,3,seed-036,6b1cfef3b3b6480199428622,벡터 검색에서 문장 간 의미 유사도 계산,post,0,0.7503988742828369,True
+gemini-embedding-001,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,4,seed-038,6b1cfef3b3b6480199428624,Embedding은 어떤 역할을 하나요?,comment,0,0.7368213534355164,True
+gemini-embedding-001,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,5,seed-034,6b1cfef3b3b6480199428620,문서 Chunking 크기와 검색 품질,post,0,0.6827958226203918,False
+gemini-embedding-001,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,1,seed-035,6b1cfef3b3b6480199428621,Embedding 기반 유사도 검색의 원리,comment,0,0.7962980270385742,True
+gemini-embedding-001,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,2,seed-036,6b1cfef3b3b6480199428622,벡터 검색에서 문장 간 의미 유사도 계산,comment,0,0.7699165344238281,True
+gemini-embedding-001,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,3,seed-038,6b1cfef3b3b6480199428624,Embedding은 어떤 역할을 하나요?,comment,0,0.7486351132392883,True
+gemini-embedding-001,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,4,seed-026,6b1bd1cf6860c3fcc30f8592,Embedding은 어떤 역할을 하나요?,comment,0,0.7335993647575378,True
+gemini-embedding-001,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,5,chunking-015,6b1d0a4b0a6f7d62cebc21c0,임베딩 모델 비교 실험의 평가 기준,post,0,0.7065970301628113,False
+gemini-embedding-001,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,1,seed-027,6b1bd1cf6860c3fcc30f8593,RAG와 파인튜닝의 차이,post,0,0.8309755921363831,True
+gemini-embedding-001,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,2,seed-033,6b1cfef3b3b648019942861f,RAG 문서를 적절한 크기로 분할하는 방법,post,0,0.7207633256912231,False
+gemini-embedding-001,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,3,seed-025,6b1bd1cf6860c3fcc30f8591,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.7184157967567444,False
+gemini-embedding-001,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,4,seed-037,6b1cfef3b3b6480199428623,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.7184157967567444,False
+gemini-embedding-001,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,5,seed-036,6b1cfef3b3b6480199428622,벡터 검색에서 문장 간 의미 유사도 계산,post,0,0.7111958265304565,False
+gemini-embedding-001,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,1,seed-028,6b1bd1cf6860c3fcc30f8594,MCP Client와 MCP Server의 역할,comment,0,0.8303807973861694,True
+gemini-embedding-001,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,2,seed-030,6b1bd1cf6860c3fcc30f8596,AI 게시판 도우미 프로젝트 회고,post,0,0.6640342473983765,False
+gemini-embedding-001,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,3,seed-022,6b1bd1cf6860c3fcc30f858e,쿠키와 세션의 차이,comment,0,0.6209939122200012,False
+gemini-embedding-001,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,4,seed-014,6b1bd1cf6860c3fcc30f8586,문맥 교환(Context Switching)이란?,post,0,0.6168762445449829,False
+gemini-embedding-001,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,5,seed-020,6b1bd1cf6860c3fcc30f858c,TCP와 UDP의 차이,post,0,0.6140187978744507,False
+gemini-embedding-001,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,1,seed-029,6b1bd1cf6860c3fcc30f8595,Agent와 일반적인 LLM 호출의 차이,post,0,0.8235912322998047,True
+gemini-embedding-001,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,2,seed-027,6b1bd1cf6860c3fcc30f8593,RAG와 파인튜닝의 차이,post,0,0.6754885315895081,False
+gemini-embedding-001,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,3,seed-028,6b1bd1cf6860c3fcc30f8594,MCP Client와 MCP Server의 역할,post,0,0.6580680012702942,False
+gemini-embedding-001,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,4,seed-030,6b1bd1cf6860c3fcc30f8596,AI 게시판 도우미 프로젝트 회고,post,0,0.6520957350730896,False
+gemini-embedding-001,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,5,seed-036,6b1cfef3b3b6480199428622,벡터 검색에서 문장 간 의미 유사도 계산,post,0,0.6242527365684509,False
+gemini-embedding-2,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,1,seed-004,6b1bd1cf6860c3fcc30f857c,Python 가변 객체와 불변 객체,post,0,0.8063515424728394,True
+gemini-embedding-2,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,2,chunking-001,6b1d0a4b0a6f7d62cebc21b2,Python의 얕은 복사와 깊은 복사 정리,comment,1,0.6727529168128967,False
+gemini-embedding-2,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,3,seed-002,6b1bd1cf6860c3fcc30f857a,Python 얕은 복사와 깊은 복사,post,0,0.6611563563346863,False
+gemini-embedding-2,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,4,seed-001,6b1bd1cf6860c3fcc30f8579,Python 리스트와 튜플의 차이,post,0,0.6451877355575562,False
+gemini-embedding-2,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,5,seed-005,6b1bd1cf6860c3fcc30f857d,재귀 함수의 종료 조건과 호출 스택,comment,0,0.6081099510192871,False
+gemini-embedding-2,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,1,seed-002,6b1bd1cf6860c3fcc30f857a,Python 얕은 복사와 깊은 복사,post,0,0.7600026726722717,True
+gemini-embedding-2,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,2,chunking-001,6b1d0a4b0a6f7d62cebc21b2,Python의 얕은 복사와 깊은 복사 정리,comment,1,0.7356305718421936,False
+gemini-embedding-2,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,3,seed-004,6b1bd1cf6860c3fcc30f857c,Python 가변 객체와 불변 객체,comment,0,0.7015618681907654,False
+gemini-embedding-2,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,4,seed-001,6b1bd1cf6860c3fcc30f8579,Python 리스트와 튜플의 차이,post,0,0.597004234790802,False
+gemini-embedding-2,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,5,seed-005,6b1bd1cf6860c3fcc30f857d,재귀 함수의 종료 조건과 호출 스택,comment,0,0.564850389957428,False
+gemini-embedding-2,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,1,seed-003,6b1bd1cf6860c3fcc30f857b,시간 복잡도 O(n log n)의 의미,post,0,0.8214288353919983,True
+gemini-embedding-2,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,2,seed-010,6b1bd1cf6860c3fcc30f8582,이진 탐색의 조건과 시간 복잡도,comment,0,0.6474496722221375,False
+gemini-embedding-2,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,3,chunking-003,6b1d0a4b0a6f7d62cebc21b4,이진 탐색의 동작 원리와 경계 조건,post,0,0.585586428642273,False
+gemini-embedding-2,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,4,seed-009,6b1bd1cf6860c3fcc30f8581,동적 계획법과 메모이제이션,post,0,0.5672553181648254,False
+gemini-embedding-2,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,5,seed-018,6b1bd1cf6860c3fcc30f858a,CPU 스케줄링 알고리즘 비교,comment,0,0.5658143758773804,False
+gemini-embedding-2,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,1,seed-007,6b1bd1cf6860c3fcc30f857f,DFS와 BFS의 탐색 순서,comment,0,0.8040631413459778,True
+gemini-embedding-2,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,2,seed-008,6b1bd1cf6860c3fcc30f8580,다익스트라 알고리즘과 음수 가중치,post,0,0.6920082569122314,False
+gemini-embedding-2,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,3,seed-011,6b1bd1cf6860c3fcc30f8583,백트래킹과 DFS의 관계,post,0,0.6280513405799866,False
+gemini-embedding-2,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,4,seed-012,6b1bd1cf6860c3fcc30f8584,그리디 알고리즘은 항상 최적해를 보장할까?,post,0,0.6060848832130432,False
+gemini-embedding-2,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,5,seed-010,6b1bd1cf6860c3fcc30f8582,이진 탐색의 조건과 시간 복잡도,post,0,0.5995593070983887,False
+gemini-embedding-2,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,1,seed-008,6b1bd1cf6860c3fcc30f8580,다익스트라 알고리즘과 음수 가중치,comment,0,0.829797625541687,True
+gemini-embedding-2,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,2,seed-007,6b1bd1cf6860c3fcc30f857f,DFS와 BFS의 탐색 순서,comment,0,0.6317019462585449,False
+gemini-embedding-2,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,3,seed-012,6b1bd1cf6860c3fcc30f8584,그리디 알고리즘은 항상 최적해를 보장할까?,post,0,0.6139700412750244,False
+gemini-embedding-2,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,4,seed-011,6b1bd1cf6860c3fcc30f8583,백트래킹과 DFS의 관계,comment,0,0.5640238523483276,False
+gemini-embedding-2,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,5,seed-009,6b1bd1cf6860c3fcc30f8581,동적 계획법과 메모이제이션,post,0,0.5462539196014404,False
+gemini-embedding-2,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,1,seed-009,6b1bd1cf6860c3fcc30f8581,동적 계획법과 메모이제이션,post,0,0.777023196220398,True
+gemini-embedding-2,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,2,seed-005,6b1bd1cf6860c3fcc30f857d,재귀 함수의 종료 조건과 호출 스택,comment,0,0.6758617162704468,False
+gemini-embedding-2,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,3,seed-011,6b1bd1cf6860c3fcc30f8583,백트래킹과 DFS의 관계,post,0,0.6135603189468384,False
+gemini-embedding-2,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,4,chunking-020,6b1d0a4b0a6f7d62cebc21c5,청킹 전략 비교 실험의 기록과 다음 단계,comment,1,0.6045495271682739,False
+gemini-embedding-2,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,5,seed-021,6b1bd1cf6860c3fcc30f858d,DNS는 도메인을 어떻게 IP 주소로 변환할까?,comment,0,0.6019454598426819,False
+gemini-embedding-2,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,1,seed-015,6b1bd1cf6860c3fcc30f8587,스레드의 공유 자원과 경쟁 상태,post,0,0.8011301755905151,True
+gemini-embedding-2,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,2,seed-013,6b1bd1cf6860c3fcc30f8585,프로세스와 스레드의 차이,comment,0,0.6486100554466248,False
+gemini-embedding-2,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,3,seed-004,6b1bd1cf6860c3fcc30f857c,Python 가변 객체와 불변 객체,comment,0,0.6049838066101074,False
+gemini-embedding-2,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,4,seed-014,6b1bd1cf6860c3fcc30f8586,문맥 교환(Context Switching)이란?,post,0,0.6021820306777954,False
+gemini-embedding-2,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,5,seed-017,6b1bd1cf6860c3fcc30f8589,교착 상태가 발생하는 네 가지 조건,comment,0,0.5900604724884033,False
+gemini-embedding-2,Q08,운영체제에서 Context Switching은 왜 발생하는가?,1,seed-014,6b1bd1cf6860c3fcc30f8586,문맥 교환(Context Switching)이란?,post,0,0.8074673414230347,True
+gemini-embedding-2,Q08,운영체제에서 Context Switching은 왜 발생하는가?,2,seed-015,6b1bd1cf6860c3fcc30f8587,스레드의 공유 자원과 경쟁 상태,post,0,0.6479102373123169,False
+gemini-embedding-2,Q08,운영체제에서 Context Switching은 왜 발생하는가?,3,seed-017,6b1bd1cf6860c3fcc30f8589,교착 상태가 발생하는 네 가지 조건,post,0,0.6465724110603333,False
+gemini-embedding-2,Q08,운영체제에서 Context Switching은 왜 발생하는가?,4,seed-018,6b1bd1cf6860c3fcc30f858a,CPU 스케줄링 알고리즘 비교,post,0,0.6343575716018677,False
+gemini-embedding-2,Q08,운영체제에서 Context Switching은 왜 발생하는가?,5,seed-016,6b1bd1cf6860c3fcc30f8588,가상 메모리와 페이지 테이블,post,0,0.6297597289085388,False
+gemini-embedding-2,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,1,seed-016,6b1bd1cf6860c3fcc30f8588,가상 메모리와 페이지 테이블,comment,0,0.8112601041793823,True
+gemini-embedding-2,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,2,seed-014,6b1bd1cf6860c3fcc30f8586,문맥 교환(Context Switching)이란?,post,0,0.6180012226104736,False
+gemini-embedding-2,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,3,seed-013,6b1bd1cf6860c3fcc30f8585,프로세스와 스레드의 차이,post,0,0.6094849109649658,False
+gemini-embedding-2,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,4,seed-001,6b1bd1cf6860c3fcc30f8579,Python 리스트와 튜플의 차이,comment,1,0.6074672937393188,False
+gemini-embedding-2,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,5,chunking-019,6b1d0a4b0a6f7d62cebc21c4,검색 결과에 원본 게시글과 댓글 출처를 연결하기,comment,1,0.5986229181289673,False
+gemini-embedding-2,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,1,seed-019,6b1bd1cf6860c3fcc30f858b,HTTP와 HTTPS의 차이,comment,0,0.785403847694397,True
+gemini-embedding-2,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,2,seed-039,6b1cfef3b3b6480199428625,HTTP와 HTTPS의 차이,comment,0,0.7636182904243469,True
+gemini-embedding-2,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,3,seed-024,6b1bd1cf6860c3fcc30f8590,브라우저에 URL을 입력하면 어떤 일이 일어날까?,comment,0,0.7418416738510132,False
+gemini-embedding-2,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,4,chunking-002,6b1d0a4b0a6f7d62cebc21b3,HTTP 요청에서 GET과 POST를 구분하는 기준,comment,1,0.6559875011444092,False
+gemini-embedding-2,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,5,seed-022,6b1bd1cf6860c3fcc30f858e,쿠키와 세션의 차이,post,0,0.5891221761703491,False
+gemini-embedding-2,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,1,seed-023,6b1bd1cf6860c3fcc30f858f,REST API에서 GET과 POST의 차이,post,0,0.7069142460823059,True
+gemini-embedding-2,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,2,chunking-002,6b1d0a4b0a6f7d62cebc21b3,HTTP 요청에서 GET과 POST를 구분하는 기준,post,0,0.6804486513137817,False
+gemini-embedding-2,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,3,seed-024,6b1bd1cf6860c3fcc30f8590,브라우저에 URL을 입력하면 어떤 일이 일어날까?,comment,0,0.6142436861991882,False
+gemini-embedding-2,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,4,seed-022,6b1bd1cf6860c3fcc30f858e,쿠키와 세션의 차이,post,0,0.6139692068099976,False
+gemini-embedding-2,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,5,chunking-017,6b1d0a4b0a6f7d62cebc21c2,API 응답 상태 코드와 오류 계약 정리,post,0,0.6110363006591797,False
+gemini-embedding-2,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,1,seed-031,6b1cfef3b3b648019942861d,MongoDB Atlas 연결 오류 해결 방법,comment,0,0.8047890663146973,True
+gemini-embedding-2,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,2,seed-032,6b1cfef3b3b648019942861e,PyMongo와 MongoDB 연결 설정 확인,post,0,0.8009335398674011,True
+gemini-embedding-2,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,3,seed-030,6b1bd1cf6860c3fcc30f8596,AI 게시판 도우미 프로젝트 회고,post,0,0.5747028589248657,False
+gemini-embedding-2,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,4,chunking-019,6b1d0a4b0a6f7d62cebc21c4,검색 결과에 원본 게시글과 댓글 출처를 연결하기,comment,0,0.5708827376365662,False
+gemini-embedding-2,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,5,chunking-007,6b1d0a4b0a6f7d62cebc21b8,Flask 게시글 API의 요청 흐름 기록,post,0,0.5643391013145447,False
+gemini-embedding-2,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,1,seed-032,6b1cfef3b3b648019942861e,PyMongo와 MongoDB 연결 설정 확인,comment,0,0.8072189092636108,True
+gemini-embedding-2,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,2,seed-031,6b1cfef3b3b648019942861d,MongoDB Atlas 연결 오류 해결 방법,comment,0,0.7023415565490723,False
+gemini-embedding-2,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,3,chunking-010,6b1d0a4b0a6f7d62cebc21bb,MongoDB 게시글과 댓글을 저장하는 데이터 모델,comment,1,0.604560911655426,False
+gemini-embedding-2,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,4,chunking-009,6b1d0a4b0a6f7d62cebc21ba,프로젝트에서 환경 변수와 비밀 정보 관리하기,post,0,0.600315272808075,False
+gemini-embedding-2,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,5,chunking-019,6b1d0a4b0a6f7d62cebc21c4,검색 결과에 원본 게시글과 댓글 출처를 연결하기,comment,0,0.5929496884346008,False
+gemini-embedding-2,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,1,seed-033,6b1cfef3b3b648019942861f,RAG 문서를 적절한 크기로 분할하는 방법,post,0,0.8330680131912231,True
+gemini-embedding-2,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,2,chunking-006,6b1d0a4b0a6f7d62cebc21b7,RAG 검색에서 문서 청킹이 필요한 이유,post,0,0.7999074459075928,False
+gemini-embedding-2,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,3,seed-025,6b1bd1cf6860c3fcc30f8591,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.7813495397567749,True
+gemini-embedding-2,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,4,seed-037,6b1cfef3b3b6480199428623,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.7813495397567749,True
+gemini-embedding-2,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,5,seed-034,6b1cfef3b3b6480199428620,문서 Chunking 크기와 검색 품질,post,0,0.7806523442268372,True
+gemini-embedding-2,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,1,seed-034,6b1cfef3b3b6480199428620,문서 Chunking 크기와 검색 품질,post,0,0.8228760361671448,True
+gemini-embedding-2,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,2,seed-025,6b1bd1cf6860c3fcc30f8591,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.7836418747901917,True
+gemini-embedding-2,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,3,seed-037,6b1cfef3b3b6480199428623,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.7836418747901917,True
+gemini-embedding-2,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,4,seed-033,6b1cfef3b3b648019942861f,RAG 문서를 적절한 크기로 분할하는 방법,post,0,0.7426465749740601,False
+gemini-embedding-2,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,5,chunking-006,6b1d0a4b0a6f7d62cebc21b7,RAG 검색에서 문서 청킹이 필요한 이유,comment,1,0.7226225733757019,False
+gemini-embedding-2,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,1,seed-026,6b1bd1cf6860c3fcc30f8592,Embedding은 어떤 역할을 하나요?,comment,0,0.741649329662323,True
+gemini-embedding-2,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,2,seed-036,6b1cfef3b3b6480199428622,벡터 검색에서 문장 간 의미 유사도 계산,post,0,0.74129319190979,True
+gemini-embedding-2,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,3,seed-035,6b1cfef3b3b6480199428621,Embedding 기반 유사도 검색의 원리,post,0,0.7380959987640381,True
+gemini-embedding-2,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,4,seed-038,6b1cfef3b3b6480199428624,Embedding은 어떤 역할을 하나요?,post,0,0.7051663994789124,True
+gemini-embedding-2,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,5,chunking-011,6b1d0a4b0a6f7d62cebc21bc,긴 기술 문서를 검색용 데이터로 변환한 과정,comment,0,0.6551209092140198,False
+gemini-embedding-2,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,1,seed-035,6b1cfef3b3b6480199428621,Embedding 기반 유사도 검색의 원리,comment,0,0.8099114894866943,True
+gemini-embedding-2,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,2,seed-036,6b1cfef3b3b6480199428622,벡터 검색에서 문장 간 의미 유사도 계산,comment,0,0.7848199009895325,True
+gemini-embedding-2,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,3,seed-038,6b1cfef3b3b6480199428624,Embedding은 어떤 역할을 하나요?,comment,0,0.7466325759887695,True
+gemini-embedding-2,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,4,seed-026,6b1bd1cf6860c3fcc30f8592,Embedding은 어떤 역할을 하나요?,comment,0,0.737456202507019,True
+gemini-embedding-2,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,5,chunking-015,6b1d0a4b0a6f7d62cebc21c0,임베딩 모델 비교 실험의 평가 기준,post,0,0.6517744064331055,False
+gemini-embedding-2,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,1,seed-027,6b1bd1cf6860c3fcc30f8593,RAG와 파인튜닝의 차이,post,0,0.8094637393951416,True
+gemini-embedding-2,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,2,seed-037,6b1cfef3b3b6480199428623,RAG에서 chunk size는 어떻게 정하나요?,comment,0,0.6607707142829895,False
+gemini-embedding-2,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,3,seed-034,6b1cfef3b3b6480199428620,문서 Chunking 크기와 검색 품질,comment,0,0.6479377150535583,False
+gemini-embedding-2,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,4,seed-025,6b1bd1cf6860c3fcc30f8591,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.6477245688438416,False
+gemini-embedding-2,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,5,seed-033,6b1cfef3b3b648019942861f,RAG 문서를 적절한 크기로 분할하는 방법,post,0,0.6444716453552246,False
+gemini-embedding-2,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,1,seed-028,6b1bd1cf6860c3fcc30f8594,MCP Client와 MCP Server의 역할,comment,0,0.8165308237075806,True
+gemini-embedding-2,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,2,seed-030,6b1bd1cf6860c3fcc30f8596,AI 게시판 도우미 프로젝트 회고,comment,1,0.6024091839790344,False
+gemini-embedding-2,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,3,seed-022,6b1bd1cf6860c3fcc30f858e,쿠키와 세션의 차이,comment,0,0.5756546854972839,False
+gemini-embedding-2,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,4,chunking-014,6b1d0a4b0a6f7d62cebc21bf,서비스 로그에서 요청 단위 추적 정보를 남기는 방법,comment,1,0.561003565788269,False
+gemini-embedding-2,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,5,seed-020,6b1bd1cf6860c3fcc30f858c,TCP와 UDP의 차이,post,0,0.5590922236442566,False
+gemini-embedding-2,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,1,seed-029,6b1bd1cf6860c3fcc30f8595,Agent와 일반적인 LLM 호출의 차이,post,0,0.8616184592247009,True
+gemini-embedding-2,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,2,seed-028,6b1bd1cf6860c3fcc30f8594,MCP Client와 MCP Server의 역할,comment,0,0.6901432871818542,False
+gemini-embedding-2,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,3,seed-027,6b1bd1cf6860c3fcc30f8593,RAG와 파인튜닝의 차이,post,0,0.6814423203468323,False
+gemini-embedding-2,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,4,seed-030,6b1bd1cf6860c3fcc30f8596,AI 게시판 도우미 프로젝트 회고,comment,0,0.6465869545936584,False
+gemini-embedding-2,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,5,chunking-006,6b1d0a4b0a6f7d62cebc21b7,RAG 검색에서 문서 청킹이 필요한 이유,comment,0,0.5967879891395569,False
+kure-v3-20261016,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,1,seed-004,6b1bd1cf6860c3fcc30f857c,Python 가변 객체와 불변 객체,comment,0,0.4350420832633972,True
+kure-v3-20261016,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,2,chunking-001,6b1d0a4b0a6f7d62cebc21b2,Python의 얕은 복사와 깊은 복사 정리,post,0,0.26410189270973206,False
+kure-v3-20261016,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,3,seed-001,6b1bd1cf6860c3fcc30f8579,Python 리스트와 튜플의 차이,comment,0,0.24330149590969086,False
+kure-v3-20261016,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,4,seed-002,6b1bd1cf6860c3fcc30f857a,Python 얕은 복사와 깊은 복사,post,0,0.18076859414577484,False
+kure-v3-20261016,Q01,함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?,5,chunking-016,6b1d0a4b0a6f7d62cebc21c1,긴 본문과 코드 블록을 함께 다루는 청킹 설계,comment,1,0.10736169666051865,False
+kure-v3-20261016,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,1,chunking-001,6b1d0a4b0a6f7d62cebc21b2,Python의 얕은 복사와 깊은 복사 정리,post,0,0.5279409885406494,False
+kure-v3-20261016,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,2,seed-002,6b1bd1cf6860c3fcc30f857a,Python 얕은 복사와 깊은 복사,post,0,0.43748706579208374,True
+kure-v3-20261016,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,3,seed-004,6b1bd1cf6860c3fcc30f857c,Python 가변 객체와 불변 객체,comment,0,0.31519290804862976,False
+kure-v3-20261016,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,4,seed-001,6b1bd1cf6860c3fcc30f8579,Python 리스트와 튜플의 차이,comment,0,0.16107572615146637,False
+kure-v3-20261016,Q02,중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?,5,chunking-019,6b1d0a4b0a6f7d62cebc21c4,검색 결과에 원본 게시글과 댓글 출처를 연결하기,post,0,0.1301138699054718,False
+kure-v3-20261016,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,1,seed-003,6b1bd1cf6860c3fcc30f857b,시간 복잡도 O(n log n)의 의미,post,0,0.6462035179138184,True
+kure-v3-20261016,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,2,seed-010,6b1bd1cf6860c3fcc30f8582,이진 탐색의 조건과 시간 복잡도,comment,0,0.329174280166626,False
+kure-v3-20261016,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,3,chunking-003,6b1d0a4b0a6f7d62cebc21b4,이진 탐색의 동작 원리와 경계 조건,post,0,0.15905378758907318,False
+kure-v3-20261016,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,4,chunking-004,6b1d0a4b0a6f7d62cebc21b5,데이터베이스 인덱스가 조회 속도에 미치는 영향,comment,0,0.10570559650659561,False
+kure-v3-20261016,Q03,시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?,5,seed-024,6b1bd1cf6860c3fcc30f8590,브라우저에 URL을 입력하면 어떤 일이 일어날까?,post,0,0.09785431623458862,False
+kure-v3-20261016,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,1,seed-007,6b1bd1cf6860c3fcc30f857f,DFS와 BFS의 탐색 순서,comment,0,0.5048930048942566,True
+kure-v3-20261016,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,2,seed-008,6b1bd1cf6860c3fcc30f8580,다익스트라 알고리즘과 음수 가중치,post,0,0.4040057957172394,False
+kure-v3-20261016,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,3,seed-018,6b1bd1cf6860c3fcc30f858a,CPU 스케줄링 알고리즘 비교,comment,0,0.15597541630268097,False
+kure-v3-20261016,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,4,seed-012,6b1bd1cf6860c3fcc30f8584,그리디 알고리즘은 항상 최적해를 보장할까?,post,0,0.14959314465522766,False
+kure-v3-20261016,Q04,가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?,5,seed-011,6b1bd1cf6860c3fcc30f8583,백트래킹과 DFS의 관계,comment,0,0.14440979063510895,False
+kure-v3-20261016,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,1,seed-008,6b1bd1cf6860c3fcc30f8580,다익스트라 알고리즘과 음수 가중치,comment,0,0.561233401298523,True
+kure-v3-20261016,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,2,seed-007,6b1bd1cf6860c3fcc30f857f,DFS와 BFS의 탐색 순서,comment,0,0.1873115450143814,False
+kure-v3-20261016,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,3,seed-012,6b1bd1cf6860c3fcc30f8584,그리디 알고리즘은 항상 최적해를 보장할까?,comment,0,0.13963976502418518,False
+kure-v3-20261016,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,4,seed-011,6b1bd1cf6860c3fcc30f8583,백트래킹과 DFS의 관계,post,0,0.07979733496904373,False
+kure-v3-20261016,Q05,음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?,5,chunking-008,6b1d0a4b0a6f7d62cebc21b9,트랜스포머의 Self-Attention 계산 과정,post,0,0.06550058722496033,False
+kure-v3-20261016,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,1,seed-009,6b1bd1cf6860c3fcc30f8581,동적 계획법과 메모이제이션,post,0,0.36197540163993835,True
+kure-v3-20261016,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,2,seed-005,6b1bd1cf6860c3fcc30f857d,재귀 함수의 종료 조건과 호출 스택,post,0,0.2775866985321045,False
+kure-v3-20261016,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,3,seed-002,6b1bd1cf6860c3fcc30f857a,Python 얕은 복사와 깊은 복사,post,0,0.14019563794136047,False
+kure-v3-20261016,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,4,chunking-008,6b1d0a4b0a6f7d62cebc21b9,트랜스포머의 Self-Attention 계산 과정,post,0,0.13935677707195282,False
+kure-v3-20261016,Q06,재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?,5,chunking-006,6b1d0a4b0a6f7d62cebc21b7,RAG 검색에서 문서 청킹이 필요한 이유,post,0,0.13557551801204681,False
+kure-v3-20261016,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,1,seed-015,6b1bd1cf6860c3fcc30f8587,스레드의 공유 자원과 경쟁 상태,post,0,0.5767079591751099,True
+kure-v3-20261016,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,2,seed-013,6b1bd1cf6860c3fcc30f8585,프로세스와 스레드의 차이,comment,0,0.299059122800827,False
+kure-v3-20261016,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,3,seed-004,6b1bd1cf6860c3fcc30f857c,Python 가변 객체와 불변 객체,comment,0,0.2051866501569748,False
+kure-v3-20261016,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,4,seed-017,6b1bd1cf6860c3fcc30f8589,교착 상태가 발생하는 네 가지 조건,post,0,0.19170552492141724,False
+kure-v3-20261016,Q07,여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?,5,chunking-013,6b1d0a4b0a6f7d62cebc21be,비동기 함수와 await의 실행 흐름,post,0,0.18420840799808502,False
+kure-v3-20261016,Q08,운영체제에서 Context Switching은 왜 발생하는가?,1,seed-014,6b1bd1cf6860c3fcc30f8586,문맥 교환(Context Switching)이란?,post,0,0.520107626914978,True
+kure-v3-20261016,Q08,운영체제에서 Context Switching은 왜 발생하는가?,2,seed-017,6b1bd1cf6860c3fcc30f8589,교착 상태가 발생하는 네 가지 조건,comment,0,0.2287071794271469,False
+kure-v3-20261016,Q08,운영체제에서 Context Switching은 왜 발생하는가?,3,seed-015,6b1bd1cf6860c3fcc30f8587,스레드의 공유 자원과 경쟁 상태,post,0,0.21242737770080566,False
+kure-v3-20261016,Q08,운영체제에서 Context Switching은 왜 발생하는가?,4,seed-018,6b1bd1cf6860c3fcc30f858a,CPU 스케줄링 알고리즘 비교,post,0,0.15380147099494934,False
+kure-v3-20261016,Q08,운영체제에서 Context Switching은 왜 발생하는가?,5,seed-013,6b1bd1cf6860c3fcc30f8585,프로세스와 스레드의 차이,post,0,0.11469841748476028,False
+kure-v3-20261016,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,1,seed-016,6b1bd1cf6860c3fcc30f8588,가상 메모리와 페이지 테이블,comment,0,0.49443212151527405,True
+kure-v3-20261016,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,2,chunking-004,6b1d0a4b0a6f7d62cebc21b5,데이터베이스 인덱스가 조회 속도에 미치는 영향,post,0,0.1287885457277298,False
+kure-v3-20261016,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,3,seed-001,6b1bd1cf6860c3fcc30f8579,Python 리스트와 튜플의 차이,post,0,0.1140071451663971,False
+kure-v3-20261016,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,4,chunking-019,6b1d0a4b0a6f7d62cebc21c4,검색 결과에 원본 게시글과 댓글 출처를 연결하기,comment,1,0.1049034595489502,False
+kure-v3-20261016,Q09,가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?,5,seed-022,6b1bd1cf6860c3fcc30f858e,쿠키와 세션의 차이,comment,0,0.10208196192979813,False
+kure-v3-20261016,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,1,seed-019,6b1bd1cf6860c3fcc30f858b,HTTP와 HTTPS의 차이,comment,0,0.5822895169258118,True
+kure-v3-20261016,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,2,seed-039,6b1cfef3b3b6480199428625,HTTP와 HTTPS의 차이,comment,0,0.5741702318191528,True
+kure-v3-20261016,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,3,seed-024,6b1bd1cf6860c3fcc30f8590,브라우저에 URL을 입력하면 어떤 일이 일어날까?,comment,0,0.4724480211734772,False
+kure-v3-20261016,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,4,chunking-002,6b1d0a4b0a6f7d62cebc21b3,HTTP 요청에서 GET과 POST를 구분하는 기준,comment,1,0.3616930842399597,False
+kure-v3-20261016,Q10,HTTPS 통신에서 TLS가 담당하는 역할은?,5,seed-028,6b1bd1cf6860c3fcc30f8594,MCP Client와 MCP Server의 역할,comment,0,0.18249547481536865,False
+kure-v3-20261016,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,1,chunking-002,6b1d0a4b0a6f7d62cebc21b3,HTTP 요청에서 GET과 POST를 구분하는 기준,post,0,0.43910399079322815,False
+kure-v3-20261016,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,2,seed-023,6b1bd1cf6860c3fcc30f858f,REST API에서 GET과 POST의 차이,post,0,0.4329287111759186,True
+kure-v3-20261016,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,3,chunking-017,6b1d0a4b0a6f7d62cebc21c2,API 응답 상태 코드와 오류 계약 정리,post,0,0.2486196756362915,False
+kure-v3-20261016,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,4,seed-024,6b1bd1cf6860c3fcc30f8590,브라우저에 URL을 입력하면 어떤 일이 일어날까?,comment,0,0.17006231844425201,False
+kure-v3-20261016,Q11,HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?,5,seed-022,6b1bd1cf6860c3fcc30f858e,쿠키와 세션의 차이,post,0,0.1640525907278061,False
+kure-v3-20261016,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,1,seed-031,6b1cfef3b3b648019942861d,MongoDB Atlas 연결 오류 해결 방법,comment,0,0.6243240237236023,True
+kure-v3-20261016,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,2,seed-032,6b1cfef3b3b648019942861e,PyMongo와 MongoDB 연결 설정 확인,post,0,0.4996926486492157,True
+kure-v3-20261016,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,3,chunking-009,6b1d0a4b0a6f7d62cebc21ba,프로젝트에서 환경 변수와 비밀 정보 관리하기,post,0,0.1718626171350479,False
+kure-v3-20261016,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,4,chunking-007,6b1d0a4b0a6f7d62cebc21b8,Flask 게시글 API의 요청 흐름 기록,post,0,0.13525712490081787,False
+kure-v3-20261016,Q12,MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?,5,seed-030,6b1bd1cf6860c3fcc30f8596,AI 게시판 도우미 프로젝트 회고,post,0,0.12075311690568924,False
+kure-v3-20261016,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,1,seed-032,6b1cfef3b3b648019942861e,PyMongo와 MongoDB 연결 설정 확인,comment,0,0.6364028453826904,True
+kure-v3-20261016,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,2,seed-031,6b1cfef3b3b648019942861d,MongoDB Atlas 연결 오류 해결 방법,comment,0,0.33760684728622437,False
+kure-v3-20261016,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,3,chunking-009,6b1d0a4b0a6f7d62cebc21ba,프로젝트에서 환경 변수와 비밀 정보 관리하기,post,0,0.22293108701705933,False
+kure-v3-20261016,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,4,chunking-010,6b1d0a4b0a6f7d62cebc21bb,MongoDB 게시글과 댓글을 저장하는 데이터 모델,comment,0,0.16425292193889618,False
+kure-v3-20261016,Q13,MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?,5,chunking-007,6b1d0a4b0a6f7d62cebc21b8,Flask 게시글 API의 요청 흐름 기록,post,0,0.13467134535312653,False
+kure-v3-20261016,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,1,seed-033,6b1cfef3b3b648019942861f,RAG 문서를 적절한 크기로 분할하는 방법,post,0,0.6264516115188599,True
+kure-v3-20261016,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,2,chunking-006,6b1d0a4b0a6f7d62cebc21b7,RAG 검색에서 문서 청킹이 필요한 이유,comment,0,0.5604208707809448,False
+kure-v3-20261016,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,3,seed-037,6b1cfef3b3b6480199428623,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.5034179091453552,True
+kure-v3-20261016,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,4,seed-025,6b1bd1cf6860c3fcc30f8591,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.5030903816223145,True
+kure-v3-20261016,Q14,RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?,5,chunking-016,6b1d0a4b0a6f7d62cebc21c1,긴 본문과 코드 블록을 함께 다루는 청킹 설계,comment,1,0.4767793118953705,False
+kure-v3-20261016,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,1,seed-034,6b1cfef3b3b6480199428620,문서 Chunking 크기와 검색 품질,post,0,0.5907114744186401,True
+kure-v3-20261016,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,2,seed-025,6b1bd1cf6860c3fcc30f8591,RAG에서 chunk size는 어떻게 정하나요?,comment,0,0.5088778734207153,True
+kure-v3-20261016,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,3,seed-037,6b1cfef3b3b6480199428623,RAG에서 chunk size는 어떻게 정하나요?,post,0,0.505800187587738,True
+kure-v3-20261016,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,4,seed-033,6b1cfef3b3b648019942861f,RAG 문서를 적절한 크기로 분할하는 방법,post,0,0.4465712010860443,False
+kure-v3-20261016,Q15,RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?,5,chunking-006,6b1d0a4b0a6f7d62cebc21b7,RAG 검색에서 문서 청킹이 필요한 이유,post,0,0.40651169419288635,False
+kure-v3-20261016,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,1,seed-036,6b1cfef3b3b6480199428622,벡터 검색에서 문장 간 의미 유사도 계산,post,0,0.4276984632015228,True
+kure-v3-20261016,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,2,seed-026,6b1bd1cf6860c3fcc30f8592,Embedding은 어떤 역할을 하나요?,comment,0,0.4230780303478241,True
+kure-v3-20261016,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,3,seed-035,6b1cfef3b3b6480199428621,Embedding 기반 유사도 검색의 원리,post,0,0.33278006315231323,True
+kure-v3-20261016,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,4,seed-038,6b1cfef3b3b6480199428624,Embedding은 어떤 역할을 하나요?,comment,0,0.2748606204986572,True
+kure-v3-20261016,Q16,질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?,5,chunking-006,6b1d0a4b0a6f7d62cebc21b7,RAG 검색에서 문서 청킹이 필요한 이유,post,0,0.2683394253253937,False
+kure-v3-20261016,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,1,seed-035,6b1cfef3b3b6480199428621,Embedding 기반 유사도 검색의 원리,comment,0,0.47523584961891174,True
+kure-v3-20261016,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,2,seed-036,6b1cfef3b3b6480199428622,벡터 검색에서 문장 간 의미 유사도 계산,post,0,0.35628294944763184,True
+kure-v3-20261016,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,3,seed-026,6b1bd1cf6860c3fcc30f8592,Embedding은 어떤 역할을 하나요?,comment,0,0.3361022472381592,True
+kure-v3-20261016,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,4,seed-038,6b1cfef3b3b6480199428624,Embedding은 어떤 역할을 하나요?,comment,0,0.3196020722389221,True
+kure-v3-20261016,Q17,임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?,5,chunking-015,6b1d0a4b0a6f7d62cebc21c0,임베딩 모델 비교 실험의 평가 기준,post,0,0.25262004137039185,False
+kure-v3-20261016,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,1,seed-027,6b1bd1cf6860c3fcc30f8593,RAG와 파인튜닝의 차이,post,0,0.6230966448783875,True
+kure-v3-20261016,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,2,seed-037,6b1cfef3b3b6480199428623,RAG에서 chunk size는 어떻게 정하나요?,comment,0,0.33774125576019287,False
+kure-v3-20261016,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,3,seed-025,6b1bd1cf6860c3fcc30f8591,RAG에서 chunk size는 어떻게 정하나요?,comment,0,0.32785874605178833,False
+kure-v3-20261016,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,4,seed-033,6b1cfef3b3b648019942861f,RAG 문서를 적절한 크기로 분할하는 방법,post,0,0.30889320373535156,False
+kure-v3-20261016,Q18,RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?,5,seed-036,6b1cfef3b3b6480199428622,벡터 검색에서 문장 간 의미 유사도 계산,post,0,0.295285165309906,False
+kure-v3-20261016,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,1,seed-028,6b1bd1cf6860c3fcc30f8594,MCP Client와 MCP Server의 역할,comment,0,0.6168048977851868,True
+kure-v3-20261016,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,2,seed-022,6b1bd1cf6860c3fcc30f858e,쿠키와 세션의 차이,comment,0,0.12316736578941345,False
+kure-v3-20261016,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,3,seed-030,6b1bd1cf6860c3fcc30f8596,AI 게시판 도우미 프로젝트 회고,comment,1,0.10355635732412338,False
+kure-v3-20261016,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,4,seed-020,6b1bd1cf6860c3fcc30f858c,TCP와 UDP의 차이,post,0,0.10257672518491745,False
+kure-v3-20261016,Q19,MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?,5,chunking-014,6b1d0a4b0a6f7d62cebc21bf,서비스 로그에서 요청 단위 추적 정보를 남기는 방법,comment,1,0.10003386437892914,False
+kure-v3-20261016,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,1,seed-029,6b1bd1cf6860c3fcc30f8595,Agent와 일반적인 LLM 호출의 차이,post,0,0.6499396562576294,True
+kure-v3-20261016,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,2,seed-027,6b1bd1cf6860c3fcc30f8593,RAG와 파인튜닝의 차이,post,0,0.2778409421443939,False
+kure-v3-20261016,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,3,seed-030,6b1bd1cf6860c3fcc30f8596,AI 게시판 도우미 프로젝트 회고,comment,1,0.1732167899608612,False
+kure-v3-20261016,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,4,seed-028,6b1bd1cf6860c3fcc30f8594,MCP Client와 MCP Server의 역할,comment,0,0.15575507283210754,False
+kure-v3-20261016,Q20,일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?,5,seed-034,6b1cfef3b3b6480199428620,문서 Chunking 크기와 검색 품질,comment,0,0.12760648131370544,False

@@ -1,0 +1,109 @@
+[
+  {
+    "id": "Q01",
+    "question": "함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?",
+    "relevant_seed_keys": ["seed-004"]
+  },
+  {
+    "id": "Q02",
+    "question": "중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?",
+    "relevant_seed_keys": ["seed-002", "chunking-001"]
+  },
+  {
+    "id": "Q03",
+    "question": "시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?",
+    "relevant_seed_keys": ["seed-003"]
+  },
+  {
+    "id": "Q04",
+    "question": "가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?",
+    "relevant_seed_keys": ["seed-007"]
+  },
+  {
+    "id": "Q05",
+    "question": "음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?",
+    "relevant_seed_keys": ["seed-008"]
+  },
+  {
+    "id": "Q06",
+    "question": "재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?",
+    "relevant_seed_keys": ["seed-009"]
+  },
+  {
+    "id": "Q07",
+    "question": "여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?",
+    "relevant_seed_keys": ["seed-015"]
+  },
+  {
+    "id": "Q08",
+    "question": "운영체제에서 Context Switching은 왜 발생하는가?",
+    "relevant_seed_keys": ["seed-014"]
+  },
+  {
+    "id": "Q09",
+    "question": "가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?",
+    "relevant_seed_keys": ["seed-016"]
+  },
+  {
+    "id": "Q10",
+    "question": "HTTPS 통신에서 TLS가 담당하는 역할은?",
+    "relevant_seed_keys": ["seed-019", "seed-039"]
+  },
+  {
+    "id": "Q11",
+    "question": "HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?",
+    "relevant_seed_keys": ["seed-023", "chunking-002"]
+  },
+  {
+    "id": "Q12",
+    "question": "MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?",
+    "relevant_seed_keys": ["seed-031", "seed-032"]
+  },
+  {
+    "id": "Q13",
+    "question": "MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?",
+    "relevant_seed_keys": ["seed-032"]
+  },
+    {
+    "id": "Q14",
+    "question": "RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?",
+    "relevant_seed_keys": [
+      "seed-025",
+      "seed-033",
+      "seed-034",
+      "seed-037",
+      "chunking-006",
+      "chunking-016"
+    ]
+  },
+  {
+    "id": "Q15",
+    "question": "RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?",
+    "relevant_seed_keys": ["seed-025", "seed-034", "seed-037"]
+  },
+  {
+    "id": "Q16",
+    "question": "질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?",
+    "relevant_seed_keys": ["seed-026", "seed-035", "seed-036", "seed-038"]
+  },
+  {
+    "id": "Q17",
+    "question": "임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?",
+    "relevant_seed_keys": ["seed-026", "seed-035", "seed-036", "seed-038"]
+  },
+  {
+    "id": "Q18",
+    "question": "RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?",
+    "relevant_seed_keys": ["seed-027"]
+  },
+  {
+    "id": "Q19",
+    "question": "MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?",
+    "relevant_seed_keys": ["seed-028"]
+  },
+  {
+    "id": "Q20",
+    "question": "일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?",
+    "relevant_seed_keys": ["seed-029"]
+  }
+]

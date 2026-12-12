@@ -15,7 +15,7 @@ client = MongoClient(MONGODB_URI)
 db = client["ai_board"]
 # 데이터베이스 객체에서 posts 게시글 컬렉션 선택
 posts_collection = db["posts"]
-# 텍스트를 chunk한 후 담을 chunks 컬렉션을 만든다.
+# rag 검색용 chunks 컬렉션 선택
 chunks_collection = db["chunks"] 
 # MongoDB 서버에 ping 명령을 보내 연결 상태를 확인한다. 
 client.admin.command("ping")

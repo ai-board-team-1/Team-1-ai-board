@@ -17,16 +17,18 @@ app = Flask(__name__)
 client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
 )
-
+# 게시글 작성 화면
 @app.route("/create")
 def create_page():
     return render_template("create.html")
 
+# 게시글 상세 화면
 @app.route("/posts/<post_id>")
 def detail_page(post_id):
     return render_template("detail.html")
 
 # flask 서버에 들어오는 http 요청을 처리하는 라우트 함수 
+# 게시글 목록 화면
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -112,17 +114,53 @@ def create_post():
 @app.route("/api/posts/<post_id>", methods=["GET"])
 def get_post(post_id):
     try:
+        # URL에서 전달받은 게시물 ID를 ObjectId로 변환. 
         post_object_id = ObjectId(post_id)
     except InvalidId:
         return jsonify({"error": "잘못된 게시글 ID 입니다."}), 400
     post = posts_collection.find_one({"_id": post_object_id})
     if post is None:
         return jsonify({"error": "게시글을 찾을 수 없습니다."}), 404
+    # MongoDB의 ObjectId를 문자열로 변환하고, 기존 _id 필드를 제거한다.
     post["id"] = str(post.pop("_id"))
+    # 시드 데이터 중복 방지용 필드를 제거한다. 필드가 없어도 오류가 발생하지 않는다.
     post.pop("_seed_key", None)
+    # created_at이 datetime 객체라면 JSON에서 사용할 수 있도록 ISO 8601 문자열로 변환한다.
     if isinstance(post.get("created_at"), datetime):
-        post["created_at"]=post["created_at"].isoformat()
+        post["created_at"] = post["created_at"].isoformat()
     return jsonify({"post": post}),200        
+
+# AI 게시글 요약 API
+@app.route("/api/posts/<post_id>/summary", methods=["POST"])
+def summarize_posts(post_id):
+    #url에서 전달받은 게시글 id를 objectid로 변환
+    try:
+        post_object_id = ObjectId(post_id)
+    except InvalidId:
+        return jsonify({
+            "error":"잘못된 게시글 ID입니다."
+        }),400
+    #Mongodb에서 게시글 조회
+    post = posts_collection.find_one({
+        "_id": post_object_id
+    })
+    if post is None:
+        return jsonify({
+            "error": "게시글을 찾을 수 없습니다."
+        }), 404
+    prompt = f"""
+    다음 게시글의 핵심 내용을 한국어로 요약하세요.
+    제목: {post["title"]}
+    본문: {post["body"]}
+    핵심 내용을 중심으로 3~5문장으로 요약하세요.
+    """
+    response = client.models.generate_content(
+        model=os.getenv("GEMINI_MODEL"),
+        contents=prompt
+    )
+    return jsonify({
+        "summary": response.text
+    }),200
 
 # comments 댓글 작성 - comments 배열에 dictionary 형태로 (Document) 형태로 들어감. data임.  
 @app.route("/api/posts/<post_id>/comments", methods=["POST"])
@@ -159,6 +197,7 @@ def create_comments(post_id):
         # 새로운 배열을 추가한다. 
         {"$push": {"comments": comment}}
     )
+    # 수정 대상 게시글이 존재했는지 확인. 
     if result.matched_count == 0:
         return jsonify({"error": "게시글을 찾을 수 없습니다."}), 404
     return jsonify({

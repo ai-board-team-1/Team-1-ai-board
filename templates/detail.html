@@ -19,7 +19,16 @@
         <section id="post-container">
             게시글을 불러오는 중입니다.
         </section>
-
+        <!--- AI 게시글 요약 -->
+        <section class="summary-section">
+            <h2>AI 게시글 요약</h2>
+            <buttion type="button" id="summary-button">
+                Gemini로 요약하기
+            </buttion>
+            <div id="summary-container">
+                요약 버튼을 누르면 AI가 게시글을 요약합니다.
+            </div>
+        </section>
         <section class="comments-section">
             <h2>댓글</h2>
             <div id="comments-container"></div>
@@ -42,10 +51,15 @@
     <script>
         // URL에서 게시글 ID 추출
         const postId = window.location.pathname.split("/").pop();
-
+        console.log("현재 URL:", window.location.pathname);
+        console.log("추출한 postId:", postId);
         // 게시글 상세 조회
         async function loadPost() {
+            // flask의 get_post()의 enpoint 주소와 Fetch()에 전달된 URL이 일치함. 
+
             const response = await fetch(`/api/posts/${postId}`);
+            // 백그라운드에서 서버에 데이터를 요청하고 응답을 받는 것이라서, 브라우저의 현재 페이지를 자동으로 이동하거나 새로 고침을 하지 않음. 
+            // 응답 데이터를 가져와서 현재 HTML에 표시할 수 있음. 
             const data = await response.json();
 
             const postContainer = document.getElementById("post-container");
@@ -92,7 +106,27 @@
                 commentsContainer.appendChild(article);
             });
         }
-
+        // AI 게시글 요약
+        async function summarizePost() {
+            const summaryContainer = 
+                document.getElementById("summary-container");
+            summaryContainer.textContent = "AI가 요약하고 있습니다.";
+            const response = await fetch(
+                `/api/posts/${postId}/summary`,
+                {
+                    method: "POST"  
+                }
+            );
+            const data = await response.json();
+            if (!response.ok) {
+                summaryContainer.textContent = data.error;
+                return;
+            }
+            summaryContainer.textContent = data.summary;
+        }
+        // 요약 버튼 클릭 이벤트
+        document.getElementById("summary-button")
+            .addEventListener("click", summarizePost);
         // 댓글 작성
         document.getElementById("comment-form")
             .addEventListener("submit", async (event) => {

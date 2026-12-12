@@ -47,11 +47,12 @@ main {
     margin: 40px auto;
 }
 
-/* 게시글 및 댓글 */
+/* 게시글, 댓글, AI 요약 영역 */
 #post-container,
 .comments-section,
 .form-section,
-#posts-container article {
+#posts-container article,
+.summary-section {
     margin-bottom: 20px;
     padding: 24px;
     background-color: white;

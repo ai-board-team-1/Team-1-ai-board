@@ -12,6 +12,6 @@ for post in posts:
 
 db.posts.drop()
 db.posts.insert_many(posts)
-# 새 글 번호가 seed 다음 번호부터 이어지게 카운터를 맞춘다
-db.counters.replace_one({"_id": "posts"}, {"seq": len(posts)}, upsert=True)
+# 새 글 번호가 seed의 가장 큰 번호 다음부터 이어지게 카운터를 맞춘다. 중간 번호가 빠져도 겹치지 않는다
+db.counters.replace_one({"_id": "posts"}, {"seq": max(p["_id"] for p in posts)}, upsert=True)
 print(f"posts {db.posts.count_documents({})}개 저장")

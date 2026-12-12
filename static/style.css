@@ -27,7 +27,7 @@ h2 { font-size: 18px; margin: 0 0 10px; }
 table { border-collapse: collapse; width: 100%; }
 th, td { padding: 4px 10px 4px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #ccc; }
 th { font-weight: normal; border-bottom-color: #888; }
-td:nth-child(2), td:nth-child(4) { white-space: nowrap; }
+td:nth-child(1), td:nth-child(3), td:nth-child(5) { white-space: nowrap; }
 
 dt { margin-top: 12px; }
 dt b { margin-right: 12px; }

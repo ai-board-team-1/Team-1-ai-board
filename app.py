@@ -133,14 +133,14 @@ def get_post(post_id):
 # AI 게시글 요약 API
 @app.route("/api/posts/<post_id>/summary", methods=["POST"])
 def summarize_posts(post_id):
-    #url에서 전달받은 게시글 id를 objectid로 변환
+    # URL에서 전달받은 게시글 ID를 ObjectId로 변환
     try:
         post_object_id = ObjectId(post_id)
     except InvalidId:
         return jsonify({
-            "error":"잘못된 게시글 ID입니다."
-        }),400
-    #Mongodb에서 게시글 조회
+            "error": "잘못된 게시글 ID입니다."
+        }), 400
+    # MongoDB에서 게시글 조회
     post = posts_collection.find_one({
         "_id": post_object_id
     })
@@ -148,20 +148,42 @@ def summarize_posts(post_id):
         return jsonify({
             "error": "게시글을 찾을 수 없습니다."
         }), 404
+    # 댓글 데이터 가져오기
+    comments = post.get("comments", [])
+    # 댓글 내용을 문자열로 변환
+    # 댓글 내용을 문자열로 변환
+    comment_text = "\n".join(
+        f"- {comment.get('author', '익명')}: {comment.get('body', '')}"
+        for comment in comments
+    )
+    # Gemini에 전달할 프롬프트 작성
     prompt = f"""
     다음 게시글의 핵심 내용을 한국어로 요약하세요.
-    제목: {post["title"]}
-    본문: {post["body"]}
-    핵심 내용을 중심으로 3~5문장으로 요약하세요.
+    제목: {post.get("title", "")}
+    본문: {post.get("body", "")}
+    댓글:
+    {comment_text if comment_text else "작성된 댓글이 없습니다."}
+    게시글의 핵심 내용과 댓글에서 나타나는 주요 의견을
+    중심으로 3~5문장으로 요약하세요.
     """
-    response = client.models.generate_content(
-        model=os.getenv("GEMINI_MODEL"),
-        contents=prompt
-    )
-    return jsonify({
-        "summary": response.text
-    }),200
-
+    # Gemini API 호출 및 예외 처리
+    try:
+        response = client.models.generate_content(
+            model=os.getenv("GEMINI_MODEL"),
+            contents=prompt
+        )
+        if not response.text:
+            return jsonify({
+                "error": "요약 결과를 생성하지 못했습니다."
+            }), 500
+        return jsonify({
+            "summary": response.text
+        }), 200
+    except Exception:
+        return jsonify({
+            "error": "AI 요약 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요."
+        }), 500
+    
 # comments 댓글 작성 - comments 배열에 dictionary 형태로 (Document) 형태로 들어감. data임.  
 @app.route("/api/posts/<post_id>/comments", methods=["POST"])
 def create_comments(post_id):

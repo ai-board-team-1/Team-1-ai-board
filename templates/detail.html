@@ -111,18 +111,23 @@
             const summaryContainer = 
                 document.getElementById("summary-container");
             summaryContainer.textContent = "AI가 요약하고 있습니다.";
-            const response = await fetch(
-                `/api/posts/${postId}/summary`,
-                {
-                    method: "POST"  
-                }
-            );
+            try {
+                const response = await fetch(
+                    `/api/posts/${postId}/summary`,
+                    {
+                        method: "POST"  
+                    }
+                );
             const data = await response.json();
             if (!response.ok) {
                 summaryContainer.textContent = data.error;
                 return;
             }
             summaryContainer.textContent = data.summary;
+        } catch (error) {
+            summaryContinaer.textContent = 
+                "서버와 통신할 수 없습니다. 잠시 후 다시 시도해주세요.";
+            }
         }
         // 요약 버튼 클릭 이벤트
         document.getElementById("summary-button")

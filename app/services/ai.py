@@ -40,8 +40,8 @@ def build_prompt(question, chunks):
     return f"[참고할 글]\n{posts}\n\n[질문]\n{question}"
 
 
-def ask_ai(question):
-    chunks = search_posts(question, SEARCH_COUNT)
+def generate_answer(question, chunks):
+    # 청크와 질문을 Gemini에 보내 {"answer": 답변, "sources": [참고한 청크 번호]}를 받습니다.
     client = genai.Client(http_options={"timeout": 30_000})  # 최대 30초 기다립니다. 키는 환경 변수에서 찾습니다.
     result = client.interactions.create(
         model=MODEL,
@@ -50,8 +50,25 @@ def ask_ai(question):
         response_format=ANSWER_FORMAT,
         store=False,  # 대화 기록을 Gemini 서버에 저장하지 않습니다.
     )
-    reply = json.loads(result.output_text)
+    return json.loads(result.output_text)
+
+
+def ask_ai(question):
+    chunks = search_posts(question, SEARCH_COUNT)
+    reply = generate_answer(question, chunks)
     return {"answer": reply["answer"], "sources": find_sources(reply["sources"], chunks)}
+
+
+def inspect_question(question, count):
+    # 확인 페이지용입니다. 검색한 청크를 모두 돌려주고, Gemini가 답변에 쓴 청크에 used를 표시합니다.
+    chunks = search_posts(question, count)
+    reply = generate_answer(question, chunks)
+    used = set(reply["sources"])
+    return {
+        "answer": reply["answer"],
+        "sources": find_sources(reply["sources"], chunks),
+        "chunks": [{**chunk, "rank": number, "used": number in used} for number, chunk in enumerate(chunks, start=1)],
+    }
 
 
 def find_sources(numbers, chunks):

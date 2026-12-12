@@ -37,6 +37,8 @@ header {
   margin: 0 auto;
   padding: 20px 24px;
 }
+.header-links { display: flex; align-items: center; gap: 20px; }
+.lab-link { color: var(--gray); font-size: 15px; line-height: 44px; }
 .logo { font-family: var(--serif); font-size: 20px; font-weight: 700; }
 
 .button {
@@ -125,6 +127,42 @@ input:focus, textarea:focus { outline: none; border-bottom-color: var(--accent);
 #post-form input[name="title"] { font-family: var(--serif); font-size: 32px; }
 #post-form textarea { min-height: 320px; font-size: 18px; font-weight: 300; line-height: 1.9; resize: vertical; }
 .form-actions { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
+
+/* 실험실 페이지 (inspect.html) */
+.inspect { max-width: 960px; }
+.inspect .lead { margin: 12px 0 0; color: var(--gray); }
+#inspect-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-top: 32px; }
+#inspect-form label { color: var(--gray); font-size: 14px; }
+#inspect-form .question { flex: 1 1 320px; }
+#inspect-form .count { flex: 0 0 96px; }
+#inspect-form .button { flex: none; }
+#inspect-answer { margin-top: 40px; padding: 20px 24px; border-radius: 16px; background: #f4f4f4; }
+#inspect-answer:empty { display: none; }
+#inspect-answer h2 { font-size: 20px; }
+#inspect-answer p { margin: 8px 0 0; white-space: pre-wrap; }
+#inspect-answer .sources { margin-top: 12px; color: var(--gray); font-size: 14px; }
+#inspect-answer .sources a { margin-left: 8px; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+#inspect-result { width: 100%; margin-top: 32px; border-collapse: collapse; font-size: 15px; }
+#inspect-result:empty { display: none; }
+#inspect-result th { padding: 10px 8px; border-bottom: 1px solid var(--ink); color: var(--gray); font-size: 13px; font-weight: 500; text-align: left; white-space: nowrap; }
+#inspect-result td { padding: 14px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+#inspect-result .num { font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+#inspect-result tr.used { background: #eef7f5; }
+#inspect-result .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 13px; white-space: nowrap; }
+#inspect-result .date { color: var(--gray); font-size: 14px; white-space: nowrap; }
+#inspect-result .title a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+#inspect-result details { margin-top: 6px; color: #555; font-size: 14px; }
+#inspect-result summary { cursor: pointer; color: var(--gray); }
+#inspect-result pre { margin: 8px 0 0; font: inherit; white-space: pre-wrap; }
+@media (max-width: 640px) {
+  #inspect-result thead { display: none; }
+  #inspect-result tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 14px 8px; border-bottom: 1px solid var(--line); }
+  #inspect-result td { padding: 0; border: 0; }
+  #inspect-result td[data-label]::before { content: attr(data-label) " "; color: var(--gray); font-size: 13px; }
+  #inspect-result td:empty { display: none; }
+  #inspect-result .num { text-align: left; }
+  #inspect-result td.title { flex-basis: 100%; }
+}
 
 /* AI 질문 플로팅 버튼 */
 #chat-button {

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실험실 - Jungle AI Board</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">Jungle AI Board</a>
+  </header>
+  <!-- 검색과 답변이 어떻게 이루어지는지 확인하는 개발용 페이지입니다. 목록과 글 페이지의 '실험실' 링크로 들어옵니다. -->
+  <main class="inspect">
+    <h1>실험실</h1>
+    <p class="lead">질문과 가까운 청크를 순서대로 보여 주고, Gemini가 답변에 실제로 쓴 청크를 표시합니다.</p>
+    <form id="inspect-form">
+      <div class="question">
+        <label for="question">질문</label>
+        <input id="question" name="question" placeholder="예: 코칭실 하루에 몇 시간 쓸 수 있어?" autocomplete="off" required>
+      </div>
+      <div class="count">
+        <label for="count">청크 개수</label>
+        <input id="count" name="count" type="number" min="1" max="10" value="5" required>
+      </div>
+      <button class="button">확인</button>
+    </form>
+    <p id="error" class="error" role="alert"></p>
+    <section id="inspect-answer" aria-live="polite"></section>
+    <table id="inspect-result"></table>
+  </main>
+
+  <script>
+    const form = document.querySelector("#inspect-form");
+    const answerBox = document.querySelector("#inspect-answer");
+    const table = document.querySelector("#inspect-result");
+    const error = document.querySelector("#error");
+
+    // 태그 이름과 글자로 요소를 만듭니다. 사용자가 쓴 글은 textContent로 넣습니다.
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function postLink(id, title) {
+      const link = element("a", title);
+      link.href = `/post.html?id=${encodeURIComponent(id)}`;
+      return link;
+    }
+
+    function showAnswer(data) {
+      answerBox.replaceChildren(element("h2", "Gemini 답변"), element("p", data.answer));
+      const sources = element("div", "참고한 글", "sources");
+      if (data.sources.length === 0) sources.append(" 없음");
+      for (const source of data.sources) sources.append(postLink(source.id, source.title));
+      answerBox.append(sources);
+    }
+
+    function showChunks(chunks) {
+      const head = element("thead");
+      const headRow = element("tr");
+      // 앞의 네 칸은 머리와 값을 가운데 정렬합니다(class "num").
+      for (const [name, className] of [["순위", "num"], ["유사도", "num"], ["거리", "num"], ["답변에 사용", "num"], ["글 제목과 청크"]]) {
+        headRow.append(element("th", name, className));
+      }
+      head.append(headRow);
+      const body = element("tbody");
+      for (const chunk of chunks) {
+        const row = element("tr", undefined, chunk.used ? "used" : "");
+        // data-label은 휴대폰 화면에서 표 머리 대신 값 앞에 보여 줄 이름입니다.
+        const cells = [["순위", chunk.rank], ["유사도", (1 - chunk.distance).toFixed(3)], ["거리", chunk.distance.toFixed(3)]];  // 코사인 유사도 = 1 - 거리
+        for (const [label, value] of cells) {
+          const cell = element("td", value, "num");
+          cell.dataset.label = label;
+          row.append(cell);
+        }
+        const used = element("td", undefined, "num");
+        if (chunk.used) used.append(element("span", "사용", "badge"));
+        row.append(used);
+        const title = element("td", undefined, "title");
+        title.append(postLink(chunk.post_id, chunk.title), " ", element("span", chunk.date, "date"));
+        const details = element("details");
+        details.append(element("summary", "청크 내용 보기"), element("pre", chunk.document));
+        title.append(details);
+        row.append(title);
+        body.append(row);
+      }
+      table.replaceChildren(head, body);
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector("button");
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = "확인 중…";
+      error.textContent = "";
+      try {
+        const response = await fetch("/api/inspect", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: form.question.value.trim(), count: Number(form.count.value) }),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          error.textContent = data.error;
+        } else {
+          showAnswer(data);
+          showChunks(data.chunks);
+        }
+      } catch {
+        error.textContent = "서버에 연결할 수 없습니다.";
+      }
+      button.disabled = false;
+      button.textContent = "확인";
+    });
+  </script>
+</body>
+</html>

@@ -136,6 +136,10 @@ input:focus, textarea:focus { outline: none; border-bottom-color: var(--accent);
 #inspect-form .question { flex: 1 1 320px; }
 #inspect-form .count { flex: 0 0 96px; }
 #inspect-form .button { flex: none; }
+#inspect-form .options { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 8px 24px; }
+#inspect-form .option { display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); font-size: 15px; cursor: pointer; }
+#inspect-form .option input { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: var(--accent); }
+#inspect-answer p.query { margin: 0 0 16px; color: var(--gray); font-size: 14px; }
 #inspect-answer { margin-top: 40px; padding: 20px 24px; border-radius: 16px; background: #f4f4f4; }
 #inspect-answer:empty { display: none; }
 #inspect-answer h2 { font-size: 20px; }

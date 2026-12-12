@@ -15,6 +15,11 @@
     <h1>실험실</h1>
     <p class="lead">질문과 가까운 청크를 순서대로 보여 주고, Gemini가 답변에 실제로 쓴 청크를 표시합니다.</p>
     <form id="inspect-form">
+      <!-- 검색 옵션입니다. 옵션이 늘면 이 줄에 체크박스를 더 넣습니다. -->
+      <div class="options">
+        <!-- 켜면 Gemini가 질문을 검색어로 고친 뒤 검색합니다. 답변은 원래 질문으로 만듭니다. -->
+        <label class="option"><input name="rewrite" type="checkbox"> 질문 다듬기</label>
+      </div>
       <div class="question">
         <label for="question">질문</label>
         <input id="question" name="question" placeholder="예: 코칭실 하루에 몇 시간 쓸 수 있어?" autocomplete="off" required>
@@ -50,8 +55,11 @@
       return link;
     }
 
-    function showAnswer(data) {
-      answerBox.replaceChildren(element("h2", "Gemini 답변"), element("p", data.answer));
+    function showAnswer(data, rewrite) {
+      answerBox.replaceChildren();
+      // 질문 다듬기를 켰을 때만 실제로 검색한 문장을 보여 줍니다.
+      if (rewrite) answerBox.append(element("p", `검색한 문장: ${data.query}`, "query"));
+      answerBox.append(element("h2", "Gemini 답변"), element("p", data.answer));
       const sources = element("div", "참고한 글", "sources");
       if (data.sources.length === 0) sources.append(" 없음");
       for (const source of data.sources) sources.append(postLink(source.id, source.title));
@@ -97,17 +105,18 @@
       button.disabled = true;
       button.textContent = "확인 중…";
       error.textContent = "";
+      const rewrite = form.rewrite.checked;
       try {
         const response = await fetch("/api/inspect", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: form.question.value.trim(), count: Number(form.count.value) }),
+          body: JSON.stringify({ question: form.question.value.trim(), count: Number(form.count.value), rewrite }),
         });
         const data = await response.json();
         if (!response.ok) {
           error.textContent = data.error;
         } else {
-          showAnswer(data);
+          showAnswer(data, rewrite);
           showChunks(data.chunks);
         }
       } catch {

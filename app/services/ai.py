@@ -16,6 +16,17 @@ INSTRUCTION = """당신은 게시판 jungle-ai-board의 도우미입니다.
 인사에는 글이 없어도 짧게 답하세요.
 sources에는 답의 근거로 실제로 쓴 글의 번호만 넣으세요. 쓴 글이 없으면 빈 목록으로 두세요."""
 SEARCH_COUNT = 5  # Gemini에 함께 보낼 청크 개수
+QUERY_REWRITE = False  # True면 채팅도 질문을 검색어로 고친 뒤 검색합니다. 실험실은 요청마다 정합니다.
+
+# 질문을 검색어로 고칠 때 쓰는 지시입니다. Gemini는 게시판에 어떤 글이 있는지 모르므로 게시판 정보를 적어 줍니다.
+REWRITE_INSTRUCTION = """당신은 게시판 검색어를 만드는 도우미입니다.
+이 게시판은 크래프톤 정글 교육생 게시판이라, 거의 모든 글이 크래프톤 정글 이야기입니다.
+사용자의 질문을 비슷한 글을 찾기 좋은 검색어로 바꾸세요.
+1. "크래프톤 정글", "정글"처럼 거의 모든 글에 해당하는 말은 뺍니다. 단, 정글 자체를 묻는 질문이면 남깁니다.
+2. 질문의 핵심 주제를 명사 위주로 남깁니다.
+3. 같은 뜻의 말을 2~4개 덧붙입니다. 예: 밥 -> 식사, 점심, 저녁, 식당
+4. 질문에 없는 내용은 지어내지 않습니다.
+5. 설명 없이 검색어 한 줄만 씁니다."""
 
 # Gemini가 이 모양의 JSON으로 답하게 합니다. sources는 [참고할 글]의 번호입니다.
 ANSWER_FORMAT = {
@@ -40,6 +51,25 @@ def build_prompt(question, chunks):
     return f"[참고할 글]\n{posts}\n\n[질문]\n{question}"
 
 
+def rewrite_query(question):
+    # 질문을 검색어 한 줄로 바꿉니다. 매번 같은 검색어가 나오도록 temperature를 0으로 둡니다.
+    client = genai.Client(http_options={"timeout": 30_000})
+    result = client.interactions.create(
+        model=MODEL,
+        system_instruction=REWRITE_INSTRUCTION,
+        input=question,
+        generation_config={"temperature": 0},
+        store=False,
+    )
+    return result.output_text.strip() or question  # 빈 답이 오면 원래 질문으로 검색합니다.
+
+
+def find_chunks(question, count, rewrite):
+    # 검색에만 고친 검색어를 씁니다. 답변은 사용자가 쓴 원래 질문으로 만듭니다.
+    query = rewrite_query(question) if rewrite else question
+    return search_posts(query, count), query
+
+
 def generate_answer(question, chunks):
     # 청크와 질문을 Gemini에 보내 {"answer": 답변, "sources": [참고한 청크 번호]}를 받습니다.
     client = genai.Client(http_options={"timeout": 30_000})  # 최대 30초 기다립니다. 키는 환경 변수에서 찾습니다.
@@ -54,17 +84,18 @@ def generate_answer(question, chunks):
 
 
 def ask_ai(question):
-    chunks = search_posts(question, SEARCH_COUNT)
+    chunks, _ = find_chunks(question, SEARCH_COUNT, QUERY_REWRITE)
     reply = generate_answer(question, chunks)
     return {"answer": reply["answer"], "sources": find_sources(reply["sources"], chunks)}
 
 
-def inspect_question(question, count):
+def inspect_question(question, count, rewrite):
     # 확인 페이지용입니다. 검색한 청크를 모두 돌려주고, Gemini가 답변에 쓴 청크에 used를 표시합니다.
-    chunks = search_posts(question, count)
+    chunks, query = find_chunks(question, count, rewrite)
     reply = generate_answer(question, chunks)
     used = set(reply["sources"])
     return {
+        "query": query,  # 실제로 검색한 문장. 질문 다듬기를 끄면 원래 질문과 같습니다.
         "answer": reply["answer"],
         "sources": find_sources(reply["sources"], chunks),
         "chunks": [{**chunk, "rank": number, "used": number in used} for number, chunk in enumerate(chunks, start=1)],

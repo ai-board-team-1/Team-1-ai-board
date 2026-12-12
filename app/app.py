@@ -197,8 +197,11 @@ def inspect():
     count = request.get_json().get("count", 5)
     if not isinstance(count, int) or not 1 <= count <= 10:
         return jsonify({"error": "청크 개수는 1부터 10까지입니다."}), 400
+    rewrite = request.get_json().get("rewrite", False)  # True면 질문을 검색어로 고친 뒤 검색합니다.
+    if not isinstance(rewrite, bool):
+        return jsonify({"error": "질문 다듬기는 true나 false로 보내 주세요."}), 400
     try:
-        return jsonify(inspect_question(data["question"], count))
+        return jsonify(inspect_question(data["question"], count, rewrite))
     except Exception as error:
         return gemini_error(error)
 

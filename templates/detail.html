@@ -22,7 +22,7 @@
         <!--- AI 게시글 요약 -->
         <section class="summary-section">
             <h2>AI 게시글 요약</h2>
-            <buttion type="button" id="summary-button">
+            <button type="button" id="summary-button">
                 Gemini로 요약하기
             </buttion>
             <div id="summary-container">
@@ -125,7 +125,7 @@
             }
             summaryContainer.textContent = data.summary;
         } catch (error) {
-            summaryContinaer.textContent = 
+            summaryContainer.textContent = 
                 "서버와 통신할 수 없습니다. 잠시 후 다시 시도해주세요.";
             }
         }

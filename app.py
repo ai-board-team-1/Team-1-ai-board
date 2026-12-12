@@ -151,7 +151,6 @@ def summarize_posts(post_id):
     # 댓글 데이터 가져오기
     comments = post.get("comments", [])
     # 댓글 내용을 문자열로 변환
-    # 댓글 내용을 문자열로 변환
     comment_text = "\n".join(
         f"- {comment.get('author', '익명')}: {comment.get('body', '')}"
         for comment in comments

@@ -52,6 +52,21 @@ function addMessage(type, text) {
   return message;
 }
 
+// 답변 말풍선 안에 근거가 된 글의 링크를 붙입니다. 제목은 사용자가 쓴 글이라 textContent로 넣습니다.
+function addSources(answer, sources) {
+  if (!sources || sources.length === 0) return;
+  const box = document.createElement("span");
+  box.className = "sources";
+  box.textContent = "참고한 글";
+  for (const source of sources) {
+    const link = document.createElement("a");
+    link.href = `/post.html?id=${encodeURIComponent(source.id)}`;
+    link.textContent = source.title;
+    box.append(link);
+  }
+  answer.append(box);
+}
+
 document.querySelector("#chat-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const input = event.target.elements.question;
@@ -72,6 +87,7 @@ document.querySelector("#chat-form").addEventListener("submit", async (event) =>
     });
     const data = await response.json();
     answer.textContent = response.ok ? data.answer : data.error;
+    if (response.ok) addSources(answer, data.sources);
   } catch {
     answer.textContent = "서버에 연결할 수 없습니다.";
   }

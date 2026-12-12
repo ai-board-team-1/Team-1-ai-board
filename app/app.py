@@ -182,7 +182,7 @@ def ask():
     if data is None:
         return jsonify({"error": "질문을 입력해 주세요."}), 400
     try:
-        answer = ask_ai(data["question"])
+        reply = ask_ai(data["question"])  # {"answer": 답변, "sources": 참고한 글 목록}
     except Exception as error:
         # 키 오류, 한도 초과, 네트워크 문제 등입니다. 자세한 내용은 서버 터미널에만 남깁니다.
         app.logger.exception("Gemini 호출 실패")
@@ -190,7 +190,7 @@ def ask():
         if 429 in (getattr(error, "status_code", None), getattr(error, "code", None)):
             return jsonify({"error": "질문이 많아 잠시 쉬고 있어요. 조금 뒤에 다시 물어봐 주세요."}), 429
         return jsonify({"error": "지금은 답변할 수 없습니다. 잠시 후 다시 시도해 주세요."}), 502
-    return jsonify({"answer": answer})
+    return jsonify(reply)
 
 
 if __name__ == "__main__":

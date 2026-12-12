@@ -1,8 +1,8 @@
 from bson import ObjectId
 from flask import Flask, jsonify, request
 
-from ai import ask_ai
 from db import db
+from services.ai import ask_ai
 
 # static_folder="static": app/static 폴더의 파일을 그대로 브라우저에 보냅니다.
 # static_url_path="": /index.html 처럼 주소 앞에 /static 없이 접근합니다.
@@ -166,7 +166,8 @@ def ask():
     except Exception as error:
         # 키 오류, 한도 초과, 네트워크 문제 등입니다. 자세한 내용은 서버 터미널에만 남깁니다.
         app.logger.exception("Gemini 호출 실패")
-        if getattr(error, "status_code", None) == 429:  # 429: 호출 한도를 넘었다는 뜻입니다.
+        # 답변 생성 오류는 status_code에, 임베딩 오류는 code에 번호가 있습니다. 429는 호출 한도를 넘었다는 뜻입니다.
+        if 429 in (getattr(error, "status_code", None), getattr(error, "code", None)):
             return jsonify({"error": "질문이 많아 잠시 쉬고 있어요. 조금 뒤에 다시 물어봐 주세요."}), 429
         return jsonify({"error": "지금은 답변할 수 없습니다. 잠시 후 다시 시도해 주세요."}), 502
     return jsonify({"answer": answer})

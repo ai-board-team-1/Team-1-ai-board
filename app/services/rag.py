@@ -84,12 +84,13 @@ def index_posts(posts):
     ids, texts, documents, metadatas = [], [], [], []
     for post in posts:
         post_id = str(post["_id"])
+        date = post["_id"].generation_time.astimezone().strftime("%Y-%m-%d")  # _id에 든 작성 시각
         for number, chunk in enumerate(split_document(post["title"], make_document(post))):
             ids.append(f"{post_id}-{number}")
             # "title: ... | text: ..."는 이 모델이 검색될 문서에 권장하는 형식입니다.
             texts.append(f"title: {post['title']} | text: {chunk}")
             documents.append(chunk)
-            metadatas.append({"post_id": post_id, "title": post["title"]})
+            metadatas.append({"post_id": post_id, "title": post["title"], "date": date})
     embeddings = embed(texts)
 
     # 글이 짧아져 청크가 줄어들 수 있으니 예전 청크를 먼저 지웁니다. 임베딩이 실패하면 여기까지 오지 않습니다.
@@ -105,7 +106,7 @@ def search_posts(question, count=3):
     result = collection.query(query_embeddings=vectors, n_results=count)
     # Chroma는 질문 여러 개를 한 번에 받을 수 있어서, 첫 번째 질문의 결과([0])만 꺼냅니다.
     return [
-        {**metadata, "document": document, "distance": distance}  # metadata에는 post_id와 title이 있습니다.
+        {**metadata, "document": document, "distance": distance}  # metadata: post_id, title, date
         for metadata, document, distance in zip(
             result["metadatas"][0], result["documents"][0], result["distances"][0]
         )

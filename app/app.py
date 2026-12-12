@@ -174,4 +174,4 @@ def ask():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5001)  # 5000번은 macOS의 AirPlay 수신 기능이 쓰고 있어서 피합니다.

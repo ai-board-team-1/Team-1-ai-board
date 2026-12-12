@@ -7,7 +7,7 @@
 <div class="box">
 <h1><span id="title"></span> <span id="count"></span></h1>
 <p>태그: <span id="tags"></span> <button id="summary-btn">AI 요약</button></p>
-<pre id="summary"></pre>
+<pre id="summary" hidden></pre>
 <dl id="thread"></dl>
 <form id="comment-form">
   <p><span class="label">이름:</span><input name="author" required> <button>댓글 쓰기</button></p>
@@ -36,6 +36,7 @@ fetch("/api/posts/" + encodeURIComponent(id)).then(r => r.json()).then(p => {
 });
 document.getElementById("summary-btn").onclick = async () => {
   const out = document.getElementById("summary");
+  out.hidden = false;
   out.textContent = "요약 중...";
   const res = await fetch("/api/ai/summary", {
     method: "POST",

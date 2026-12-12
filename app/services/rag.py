@@ -12,6 +12,7 @@ load_dotenv()  # .env 파일의 GEMINI_API_KEY를 환경 변수로 읽어 옵니
 
 EMBEDDING_MODEL = "gemini-embedding-2"
 # 아래 값은 docs/chunking-experiment.md의 실험으로 정했습니다.
+CHUNKING = False  # False면 글을 나누지 않고 글 하나를 청크 하나로 저장합니다. 바꾸면 index.py를 다시 실행하세요.
 MAX_CHUNK = 1000  # 이 글자 수를 넘는 글이나 문단만 나눕니다.
 SENTENCE_CHUNK = 300  # 긴 문단은 문장을 이 글자 수까지 묶습니다.
 OVERLAP = 100  # 긴 문장을 글자 수로 자를 때만 앞 조각과 겹칩니다.
@@ -65,8 +66,8 @@ def split_paragraph(paragraph):
 
 
 def split_document(title, document):
-    # 짧은 글은 그대로 청크 하나로 씁니다.
-    if len(document) <= MAX_CHUNK:
+    # 청킹을 껐거나 짧은 글이면 그대로 청크 하나로 씁니다.
+    if not CHUNKING or len(document) <= MAX_CHUNK:
         return [document]
 
     # 긴 글은 빈 줄을 기준으로 문단마다 나눕니다. 그래도 긴 문단은 문장 단위로 나눕니다.

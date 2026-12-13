@@ -6,7 +6,7 @@
 <div class="box green nav"><a href="/">목록</a> <a href="/write.html">글쓰기</a> <a href="/ai.html">AI 도우미</a></div>
 <div class="box">
 <table>
-  <thead><tr><th>제목</th><th>작성자</th><th>태그</th><th>작성일</th></tr></thead>
+  <thead><tr><th>번호</th><th>제목</th><th>작성자</th><th>태그</th><th>작성일</th></tr></thead>
   <tbody id="posts"></tbody>
 </table>
 </div>
@@ -17,7 +17,7 @@ fetch("/api/posts").then(r => r.json()).then(posts => {
     const a = document.createElement("a");
     a.href = "/post.html?id=" + encodeURIComponent(p.id);
     a.textContent = p.title;
-    for (const v of [a, p.author, p.tags.join(", "), p.created_at.replace("T", " ").slice(0, 16)]) {
+    for (const v of [String(p.id), a,p.author, p.tags.join(", "), p.created_at.replace("T", " ").slice(0, 16)]) {
       const td = document.createElement("td");
       td.append(v);
       tr.append(td);

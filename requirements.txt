@@ -4,3 +4,4 @@ flask
 openai
 pytest
 chromadb
+mcp

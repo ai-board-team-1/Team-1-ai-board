@@ -11,26 +11,55 @@
       <option value="openai">OpenAI</option>
       <option value="gemini">Gemini</option>
     </select> <button>질문</button></p>
-  <p><textarea name="prompt" rows="4" required></textarea></p>
+  <p><textarea name="question" rows="4" required></textarea></p>
 </form>
 <hr>
-<h2>답변</h2>
-<pre id="answer"></pre>
-<h2>참고 게시글</h2>
-<ul id="refs"><li>(Day 3 RAG를 붙이면 여기에 나온다)</li></ul>
+<div id="log"></div>
 </div>
 <script>
+const history = [];
+const log = document.getElementById("log");
+
+// 한 번 물을 때마다 질문·답변·참고 게시글을 한 묶음으로 대화 아래에 붙인다
+function addTurn(question) {
+  const turn = document.createElement("div");
+  const q = document.createElement("p");
+  q.innerHTML = '<span class="label">질문:</span> ';
+  q.append(question);
+  const answer = document.createElement("pre");
+  answer.textContent = "기다리는 중...";
+  const refs = document.createElement("ul");
+  turn.append(q, answer, refs, document.createElement("hr"));
+  log.append(turn);
+  return {answer, refs};
+}
+
 document.getElementById("ask-form").onsubmit = async e => {
   e.preventDefault();
   const f = e.target;
-  const answer = document.getElementById("answer");
-  answer.textContent = "기다리는 중...";
-  const res = await fetch("/api/ai/ask", {
+  const question = f.question.value;
+  f.question.value = "";
+  const {answer, refs} = addTurn(question);
+  const res = await fetch("/api/rag/ask", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({provider: f.provider.value, prompt: f.prompt.value}),
+    body: JSON.stringify({provider: f.provider.value, question, history}),
   });
-  answer.textContent = (await res.json()).answer;
+  const data = await res.json();
+  if (!res.ok) {
+    answer.textContent = data.error;
+    return;
+  }
+  answer.textContent = data.answer;
+  for (const s of data.sources) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = `/post.html?id=${s.id}`;
+    a.textContent = `#${s.id} ${s.title}`;
+    li.append(a);
+    refs.append(li);
+  }
+  history.push({role: "user", content: question}, {role: "assistant", content: data.answer});
 };
 </script>
 </body>

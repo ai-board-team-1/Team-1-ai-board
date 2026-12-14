@@ -4,9 +4,12 @@ from openai import OpenAI
 
 from db import db  # import할 때 .env도 읽는다
 
-EMBED_MODEL = "text-embedding-3-large"  # 질문과 조각은 같은 모델로 embedding해야 비교할 수 있다
+EMBED_MODEL = "text-embedding-3-large"
 CHUNK_SIZE = 500
 OVERLAP = 50
+THRESHOLD = 0.35
+N_CHUNKS = 8
+K_POSTS = 3
 
 openai_client = OpenAI()
 chroma = chromadb.PersistentClient(path="chroma_db")
@@ -84,3 +87,26 @@ def search(question_vector, k=3, name="chunks"):
         {"text": text, **meta, "score": 1 - dist}
         for text, meta, dist in zip(res["documents"][0], res["metadatas"][0], res["distances"][0])
     ]
+
+
+def retrieve(question, threshold=THRESHOLD, n_chunks=N_CHUNKS, k_posts=K_POSTS):
+    """질문과 가까운 조각을 찾는다. 임계값 미만은 버리고, 점수 높은 글 k_posts개의 조각만 남긴다."""
+    hits = [h for h in search(embed([question])[0], k=n_chunks) if h["score"] >= threshold]
+    keep = list(dict.fromkeys(h["post_id"] for h in hits))[:k_posts]
+    return [h for h in hits if h["post_id"] in keep]
+
+
+def index_post(post):
+    """글 하나의 조각을 지우고 다시 넣는다. 글 저장과 댓글 추가 직후에 부른다."""
+    chunks = post_to_chunks(post)
+    if not chunks:
+        return
+    vectors = embed([c["text"] for c in chunks])  # 실패해도 예전 색인이 남도록 embed를 먼저 끝낸다
+    col = chroma.get_or_create_collection("chunks", configuration={"hnsw": {"space": "cosine"}})
+    col.delete(where={"post_id": post["_id"]})
+    col.add(
+        ids=[c["id"] for c in chunks],
+        documents=[c["text"] for c in chunks],
+        embeddings=vectors,
+        metadatas=[c["meta"] for c in chunks],
+    )

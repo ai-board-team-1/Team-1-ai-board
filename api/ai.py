@@ -1,8 +1,8 @@
-"""AI API에 프롬프트를 보내고 답을 받아 오는 API."""
+"""AI API에 messages를 보내고 답을 받아 오는 API."""
 import os
 
 from flask import Blueprint, jsonify, request
-from openai import OpenAI
+from openai import OpenAI, OpenAIError
 
 from db import db
 
@@ -19,13 +19,16 @@ AI_PROVIDERS = {
 }
 
 
-def ask_ai(prompt, provider="openai"):
+def chat(messages, provider="openai", json_mode=False):
     conf = AI_PROVIDERS[provider]
     client = OpenAI(api_key=os.environ[conf["api_key"]], base_url=conf["base_url"])
-    res = client.chat.completions.create(
-        model=conf["model"], messages=[{"role": "user", "content": prompt}]
-    )
+    options = {"response_format": {"type": "json_object"}} if json_mode else {}
+    res = client.chat.completions.create(model=conf["model"], messages=messages, **options)
     return res.choices[0].message.content
+
+
+def ask_ai(prompt, provider="openai"):
+    return chat([{"role": "user", "content": prompt}], provider)
 
 
 def summary_prompt(post):
@@ -38,22 +41,22 @@ def summary_prompt(post):
     )
 
 
-@bp.post("/ask")
-def ai_ask():
-    data = request.get_json()
-    provider = data.get("provider", "openai")
-    if provider not in AI_PROVIDERS:
-        return jsonify(error="provider는 openai 또는 gemini입니다"), 400
-    return jsonify(provider=provider, answer=ask_ai(data["prompt"], provider))
-
-
 @bp.post("/summary")
 def ai_summary():
-    data = request.get_json()
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        data = {}
+    post_id = data.get("post_id")
+    if not isinstance(post_id, int) or isinstance(post_id, bool):
+        return jsonify(error="post_id는 정수입니다"), 400
     provider = data.get("provider", "openai")
-    if provider not in AI_PROVIDERS:
+    if not isinstance(provider, str) or provider not in AI_PROVIDERS:
         return jsonify(error="provider는 openai 또는 gemini입니다"), 400
-    post = db.posts.find_one({"_id": data["post_id"]})
+    post = db.posts.find_one({"_id": post_id})
     if post is None:
         return jsonify(error="게시글이 없습니다"), 404
-    return jsonify(provider=provider, summary=ask_ai(summary_prompt(post), provider))
+    try:
+        summary = ask_ai(summary_prompt(post), provider)
+    except OpenAIError:
+        return jsonify(error="AI 응답을 받지 못했습니다"), 502
+    return jsonify(provider=provider, summary=summary)

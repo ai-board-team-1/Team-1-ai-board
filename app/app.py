@@ -1,8 +1,8 @@
-from bson import ObjectId
 from flask import Flask, jsonify, request
 
 from db import db
 from services.ai import ask_ai, inspect_question
+from services.posts import comment_to_json, find_comments, find_post, to_json, to_object_id
 from services.rag import delete_post_chunks, index_posts
 
 # static_folder="static": app/static 폴더의 파일을 그대로 브라우저에 보냅니다.
@@ -17,32 +17,6 @@ PAGE_SIZE = 10  # 목록 한 페이지에 보여줄 글 개수
 def home():
     # 홈페이지 주소(/)로 오면 static/index.html을 보냅니다.
     return app.send_static_file("index.html")
-
-
-def to_json(post):
-    # MongoDB의 _id(ObjectId)에는 생성 시각이 들어 있어서 작성일로 사용합니다.
-    # _id는 JSON으로 바꿀 수 없는 타입이라 문자열로 바꿉니다.
-    return {
-        **post,
-        "_id": str(post["_id"]),
-        "tags": post.get("tags", []),
-        "created_at": post["_id"].generation_time.isoformat(),
-    }
-
-
-def to_object_id(post_id):
-    # 형식이 잘못된 id는 None으로 바꿉니다. _id가 None인 글은 없으므로 404로 처리됩니다.
-    return ObjectId(post_id) if ObjectId.is_valid(post_id) else None
-
-
-def comment_to_json(comment):
-    return {
-        "_id": str(comment["_id"]),
-        "post_id": str(comment["post_id"]),
-        "author": comment["author"],
-        "content": comment["content"],
-        "created_at": comment["_id"].generation_time.isoformat(),
-    }
 
 
 def read_text_fields(data, fields):
@@ -104,10 +78,10 @@ def list_posts():
 
 @app.route("/api/posts/<post_id>")
 def get_post(post_id):
-    post = db.posts.find_one({"_id": to_object_id(post_id)})
+    post = find_post(post_id)
     if post is None:
         return jsonify({"error": NOT_FOUND}), 404
-    return jsonify(to_json(post))
+    return jsonify(post)
 
 
 @app.route("/api/posts", methods=["POST"])
@@ -144,12 +118,10 @@ def delete_post(post_id):
 
 @app.route("/api/posts/<post_id>/comments")
 def list_comments(post_id):
-    post = db.posts.find_one({"_id": to_object_id(post_id)})
-    if post is None:
+    comments = find_comments(post_id)  # 먼저 쓴 것부터 옵니다.
+    if comments is None:
         return jsonify({"error": NOT_FOUND}), 404
-    # 댓글은 먼저 쓴 것부터 보여줍니다.
-    comments = db.comments.find({"post_id": post["_id"]}).sort("_id", 1)
-    return jsonify([comment_to_json(comment) for comment in comments])
+    return jsonify(comments)
 
 
 @app.route("/api/posts/<post_id>/comments", methods=["POST"])

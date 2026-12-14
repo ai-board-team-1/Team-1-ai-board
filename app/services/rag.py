@@ -16,6 +16,9 @@ CHUNKING = False  # False면 글을 나누지 않고 글 하나를 청크 하나
 MAX_CHUNK = 1000  # 이 글자 수를 넘는 글이나 문단만 나눕니다.
 SENTENCE_CHUNK = 300  # 긴 문단은 문장을 이 글자 수까지 묶습니다.
 OVERLAP = 100  # 긴 문장을 글자 수로 자를 때만 앞 조각과 겹칩니다.
+# 거리가 이보다 작으면 중복 글로 봅니다. 더미 글로 몇 개만 재 본 값이라 데이터가 늘면 다시 정하세요.
+# 같은 글 0.02, 같은 질문을 바꿔 쓴 글 0.12, 같은 주제의 다른 글 0.15, 상관없는 글 0.3 정도였습니다.
+DUPLICATE_DISTANCE = 0.15
 
 # 벡터를 프로젝트 폴더의 chroma_db에 저장합니다. 지워도 python app/index.py로 다시 만들 수 있습니다.
 CHROMA_PATH = Path(__file__).parents[2] / "chroma_db"
@@ -97,6 +100,19 @@ def index_posts(posts):
     # 글이 짧아져 청크가 줄어들 수 있으니 예전 청크를 먼저 지웁니다. 임베딩이 실패하면 여기까지 오지 않습니다.
     collection.delete(where={"post_id": {"$in": [str(post["_id"]) for post in posts]}})
     collection.add(ids=ids, embeddings=embeddings, documents=documents, metadatas=metadatas)
+
+
+def find_similar_posts(title, content, count=3):
+    # 새 글과 뜻이 가까운 기존 글을 가까운 순서대로 count개 찾습니다. 중복 글 탐지에 씁니다.
+    # 새 글도 저장된 글과 같은 형식으로 임베딩해야 글끼리 공정하게 비교됩니다.
+    vectors = embed([f"title: {title} | text: 제목: {title}\n본문: {content}"])
+    # 청크를 나누면 한 글이 여러 번 나오므로 넉넉히 찾은 뒤 글마다 가장 가까운 청크 하나만 남깁니다.
+    result = collection.query(query_embeddings=vectors, n_results=min(count * 5, collection.count()) or 1)
+    similar = {}
+    for metadata, distance in zip(result["metadatas"][0], result["distances"][0]):
+        if metadata["post_id"] not in similar:  # 가까운 순서로 오므로 처음 나온 청크가 가장 가깝습니다.
+            similar[metadata["post_id"]] = {**metadata, "distance": distance, "duplicate": distance < DUPLICATE_DISTANCE}
+    return list(similar.values())[:count]
 
 
 def delete_post_chunks(post_id):

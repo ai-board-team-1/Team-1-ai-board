@@ -1,0 +1,2842 @@
+[
+  {
+    "id": "Q01",
+    "question": "함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?",
+    "relevant_seed_keys": [
+      "seed-004"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 1028,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.4349387100588096,
+        "chunk_id": "a8d8db9ba98723924bfece141af0145e0e3f28eb06ecd486450584d895fcc04b",
+        "seed_key": "seed-004",
+        "title": "Python 가변 객체와 불변 객체",
+        "post_id": "6b1bd1cf6860c3fcc30f857c",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.41580915699861903,
+        "chunk_id": "a30beef2f15ddd61a87bbfdcb5add2df47656cda45ed02067974e84747fca18f",
+        "seed_key": "seed-004",
+        "title": "Python 가변 객체와 불변 객체",
+        "post_id": "6b1bd1cf6860c3fcc30f857c",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.27255480651611347,
+        "chunk_id": "89c3e1e1ae0fad1f9019cacec0cba920d0edac3bb8e0fb5d15a8f3f3b9187d8c",
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.24256251994278322,
+        "chunk_id": "2cb88b2aed0f90252af48a9c99dd0dd8947f4bd185dca4a7b7966e2c18c98a57",
+        "seed_key": "seed-001",
+        "title": "Python 리스트와 튜플의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8579",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.23043147905394581,
+        "chunk_id": "ee16f2aef2d4552411ce8f25eedca8cbbf22f37523fea20d8348ce659bebfae5",
+        "seed_key": "seed-001",
+        "title": "Python 리스트와 튜플의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8579",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.18075908333557147,
+        "chunk_id": "3384eaab195b5e788de49f74fd01568668d33339b352aa346c9cbe9900d91111",
+        "seed_key": "seed-002",
+        "title": "Python 얕은 복사와 깊은 복사",
+        "post_id": "6b1bd1cf6860c3fcc30f857a",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.17378875267734453,
+        "chunk_id": "74ff52d732de54a5637ae9967194e81e2686b9e0a17e1ba3ff1988b988c2aec7",
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.11480602526552344,
+        "chunk_id": "ab290e6193f342cbe2a9c8382c025ccfd28c2228abb06a4afda617d11008b607",
+        "seed_key": "seed-002",
+        "title": "Python 얕은 복사와 깊은 복사",
+        "post_id": "6b1bd1cf6860c3fcc30f857a",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.10744307921094763,
+        "chunk_id": "a197952f163252d31d5ac692cf8e86a5edf308e2d8d1dbea330b1857dc23873a",
+        "seed_key": "chunking-016",
+        "title": "긴 본문과 코드 블록을 함께 다루는 청킹 설계",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c1",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.093670283237537,
+        "chunk_id": "865395a78abd9dcb091635b1596dfe1af54bee1c7fc43fa78d137e10d103c0ad",
+        "seed_key": "seed-005",
+        "title": "재귀 함수의 종료 조건과 호출 스택",
+        "post_id": "6b1bd1cf6860c3fcc30f857d",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?",
+    "relevant_seed_keys": [
+      "seed-002",
+      "chunking-001"
+    ],
+    "relevant_count": 2,
+    "status": 200,
+    "latency_ms": 742,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.5356184230555534,
+        "chunk_id": "89c3e1e1ae0fad1f9019cacec0cba920d0edac3bb8e0fb5d15a8f3f3b9187d8c",
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.43869604469201323,
+        "chunk_id": "3384eaab195b5e788de49f74fd01568668d33339b352aa346c9cbe9900d91111",
+        "seed_key": "seed-002",
+        "title": "Python 얕은 복사와 깊은 복사",
+        "post_id": "6b1bd1cf6860c3fcc30f857a",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.37306793970056634,
+        "chunk_id": "ab290e6193f342cbe2a9c8382c025ccfd28c2228abb06a4afda617d11008b607",
+        "seed_key": "seed-002",
+        "title": "Python 얕은 복사와 깊은 복사",
+        "post_id": "6b1bd1cf6860c3fcc30f857a",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.32117105190465756,
+        "chunk_id": "74ff52d732de54a5637ae9967194e81e2686b9e0a17e1ba3ff1988b988c2aec7",
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.315093657906991,
+        "chunk_id": "a8d8db9ba98723924bfece141af0145e0e3f28eb06ecd486450584d895fcc04b",
+        "seed_key": "seed-004",
+        "title": "Python 가변 객체와 불변 객체",
+        "post_id": "6b1bd1cf6860c3fcc30f857c",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.29561268344956065,
+        "chunk_id": "c09dd0ecef82da73fcb48ea89ecbba0dfe4354eeae45245ce1e610cf1783769d",
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.22245655922927604,
+        "chunk_id": "cc37734d2d031128a91f33f88e01c29b2437c3ed89200593e030a0cf39155fc4",
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.2101051166265084,
+        "chunk_id": "a30beef2f15ddd61a87bbfdcb5add2df47656cda45ed02067974e84747fca18f",
+        "seed_key": "seed-004",
+        "title": "Python 가변 객체와 불변 객체",
+        "post_id": "6b1bd1cf6860c3fcc30f857c",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.16074324486640315,
+        "chunk_id": "2cb88b2aed0f90252af48a9c99dd0dd8947f4bd185dca4a7b7966e2c18c98a57",
+        "seed_key": "seed-001",
+        "title": "Python 리스트와 튜플의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8579",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.14166892135302883,
+        "chunk_id": "ee16f2aef2d4552411ce8f25eedca8cbbf22f37523fea20d8348ce659bebfae5",
+        "seed_key": "seed-001",
+        "title": "Python 리스트와 튜플의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8579",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?",
+    "relevant_seed_keys": [
+      "seed-003"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 755,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.6706235149769495,
+        "chunk_id": "880207a0713ae494f0902f3475b3e57ff92663b924111c3132f5b9667ee2f560",
+        "seed_key": "seed-003",
+        "title": "시간 복잡도 O(n log n)의 의미",
+        "post_id": "6b1bd1cf6860c3fcc30f857b",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.6466546530758351,
+        "chunk_id": "a6430752075f2f508c2bb87cb4aa6c7d867366200ea39ce95dfb53225274be36",
+        "seed_key": "seed-003",
+        "title": "시간 복잡도 O(n log n)의 의미",
+        "post_id": "6b1bd1cf6860c3fcc30f857b",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.32882874964756803,
+        "chunk_id": "0af2d1f89267d2cc4a2b5e382f6afa86485c4131995c9420d8fa6cad29cf8dd0",
+        "seed_key": "seed-010",
+        "title": "이진 탐색의 조건과 시간 복잡도",
+        "post_id": "6b1bd1cf6860c3fcc30f8582",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.2733073521300657,
+        "chunk_id": "ebf4529cf2dd8696edb12e403eb8cd692921d70d38bc31c2c591f3a93847bd75",
+        "seed_key": "chunking-003",
+        "title": "이진 탐색의 동작 원리와 경계 조건",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b4",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.17288492541425615,
+        "chunk_id": "54d987a7fa88442ef3310ed32a9275715167bc5ab745fd2c8e21f9c5c89352b9",
+        "seed_key": "seed-010",
+        "title": "이진 탐색의 조건과 시간 복잡도",
+        "post_id": "6b1bd1cf6860c3fcc30f8582",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.10876703754700541,
+        "chunk_id": "48b337cc018cb5af46c70a2bedc23864d1672674360368d868d5e9cea91b5f08",
+        "seed_key": "chunking-005",
+        "title": "Python 예외 처리와 사용자 응답 설계",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b6",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.10599137807390234,
+        "chunk_id": "5375298a30d36a460d63ebe8a9e81e7ace73b7b67c39d3ace888a3990d27ce1a",
+        "seed_key": "chunking-004",
+        "title": "데이터베이스 인덱스가 조회 속도에 미치는 영향",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b5",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.09780371104823027,
+        "chunk_id": "58045058dda3963c19b4e071c8739d865868d530d17c567c1a4acefd0d9fd057",
+        "seed_key": "seed-024",
+        "title": "브라우저에 URL을 입력하면 어떤 일이 일어날까?",
+        "post_id": "6b1bd1cf6860c3fcc30f8590",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.09691681893842137,
+        "chunk_id": "9ce08f08dec335bfa50cbca3deecff7782e950235f2931961f21ab48ee39e73d",
+        "seed_key": "seed-018",
+        "title": "CPU 스케줄링 알고리즘 비교",
+        "post_id": "6b1bd1cf6860c3fcc30f858a",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.09100057625995993,
+        "chunk_id": "cc37734d2d031128a91f33f88e01c29b2437c3ed89200593e030a0cf39155fc4",
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "question": "가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?",
+    "relevant_seed_keys": [
+      "seed-007"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 818,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.5046058019089907,
+        "chunk_id": "b9edc105c178f70f1095a27c7c8264b23c0778b22caf4ef574438b056b41c5c5",
+        "seed_key": "seed-007",
+        "title": "DFS와 BFS의 탐색 순서",
+        "post_id": "6b1bd1cf6860c3fcc30f857f",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.40364806509773415,
+        "chunk_id": "aa8b3c2cb127b252d9c9ed3d462a3750ade89be433a388a06231244f62e2ed3a",
+        "seed_key": "seed-008",
+        "title": "다익스트라 알고리즘과 음수 가중치",
+        "post_id": "6b1bd1cf6860c3fcc30f8580",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.3389874604886177,
+        "chunk_id": "58089abe8fdeb9a8b4bc009a0b5640d15d6a1c8e7b10e97b1f95523c1eb7058a",
+        "seed_key": "seed-008",
+        "title": "다익스트라 알고리즘과 음수 가중치",
+        "post_id": "6b1bd1cf6860c3fcc30f8580",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.16410797310066574,
+        "chunk_id": "7517db4cf9a3d51158d8d6a5c3d6ce720adb702fbc0a5c94899021fbfa8e93b3",
+        "seed_key": "seed-007",
+        "title": "DFS와 BFS의 탐색 순서",
+        "post_id": "6b1bd1cf6860c3fcc30f857f",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.15568236394213797,
+        "chunk_id": "9ce08f08dec335bfa50cbca3deecff7782e950235f2931961f21ab48ee39e73d",
+        "seed_key": "seed-018",
+        "title": "CPU 스케줄링 알고리즘 비교",
+        "post_id": "6b1bd1cf6860c3fcc30f858a",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.14944665860620712,
+        "chunk_id": "6a7f0007a65f2320414fe5918dfe896aec0c28759c398182be377a6b6e8d1bc8",
+        "seed_key": "seed-012",
+        "title": "그리디 알고리즘은 항상 최적해를 보장할까?",
+        "post_id": "6b1bd1cf6860c3fcc30f8584",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.14414162433496638,
+        "chunk_id": "5729adbfb270d346efe50668065d4a61e63e62f443cdcd016385abc675c16856",
+        "seed_key": "seed-011",
+        "title": "백트래킹과 DFS의 관계",
+        "post_id": "6b1bd1cf6860c3fcc30f8583",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.1293878222081382,
+        "chunk_id": "7a1b43d8d0b995868ddb66d7305289aa5c097f9d79d35ed7050d6a17c4ed7e89",
+        "seed_key": "seed-018",
+        "title": "CPU 스케줄링 알고리즘 비교",
+        "post_id": "6b1bd1cf6860c3fcc30f858a",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.11967770546512052,
+        "chunk_id": "aec0f4db7ed04f4af71a709d38b7bc3323e494b306b227a1f4d457f7e1fa664b",
+        "seed_key": "seed-011",
+        "title": "백트래킹과 DFS의 관계",
+        "post_id": "6b1bd1cf6860c3fcc30f8583",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.11705602887244669,
+        "chunk_id": "ebf4529cf2dd8696edb12e403eb8cd692921d70d38bc31c2c591f3a93847bd75",
+        "seed_key": "chunking-003",
+        "title": "이진 탐색의 동작 원리와 경계 조건",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b4",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "question": "음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?",
+    "relevant_seed_keys": [
+      "seed-008"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 741,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.5614238501085987,
+        "chunk_id": "58089abe8fdeb9a8b4bc009a0b5640d15d6a1c8e7b10e97b1f95523c1eb7058a",
+        "seed_key": "seed-008",
+        "title": "다익스트라 알고리즘과 음수 가중치",
+        "post_id": "6b1bd1cf6860c3fcc30f8580",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.543007396061409,
+        "chunk_id": "aa8b3c2cb127b252d9c9ed3d462a3750ade89be433a388a06231244f62e2ed3a",
+        "seed_key": "seed-008",
+        "title": "다익스트라 알고리즘과 음수 가중치",
+        "post_id": "6b1bd1cf6860c3fcc30f8580",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.18782392973863893,
+        "chunk_id": "b9edc105c178f70f1095a27c7c8264b23c0778b22caf4ef574438b056b41c5c5",
+        "seed_key": "seed-007",
+        "title": "DFS와 BFS의 탐색 순서",
+        "post_id": "6b1bd1cf6860c3fcc30f857f",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.13960692328458058,
+        "chunk_id": "919dae1c2483bea202219eb0abcb4247ae7221370a117965005e3c961b00d944",
+        "seed_key": "seed-012",
+        "title": "그리디 알고리즘은 항상 최적해를 보장할까?",
+        "post_id": "6b1bd1cf6860c3fcc30f8584",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.09171222817148725,
+        "chunk_id": "7517db4cf9a3d51158d8d6a5c3d6ce720adb702fbc0a5c94899021fbfa8e93b3",
+        "seed_key": "seed-007",
+        "title": "DFS와 BFS의 탐색 순서",
+        "post_id": "6b1bd1cf6860c3fcc30f857f",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.08685697946494346,
+        "chunk_id": "cc37734d2d031128a91f33f88e01c29b2437c3ed89200593e030a0cf39155fc4",
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.08392911786592547,
+        "chunk_id": "6a7f0007a65f2320414fe5918dfe896aec0c28759c398182be377a6b6e8d1bc8",
+        "seed_key": "seed-012",
+        "title": "그리디 알고리즘은 항상 최적해를 보장할까?",
+        "post_id": "6b1bd1cf6860c3fcc30f8584",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.08082539399810112,
+        "chunk_id": "84a1a380b6ebbeb232c78fec6cddc4157b0c49e7ebf1c1362e1f9cfda3f57a98",
+        "seed_key": "chunking-019",
+        "title": "검색 결과에 원본 게시글과 댓글 출처를 연결하기",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c4",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.0802679689264435,
+        "chunk_id": "aec0f4db7ed04f4af71a709d38b7bc3323e494b306b227a1f4d457f7e1fa664b",
+        "seed_key": "seed-011",
+        "title": "백트래킹과 DFS의 관계",
+        "post_id": "6b1bd1cf6860c3fcc30f8583",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.07780303618208102,
+        "chunk_id": "5729adbfb270d346efe50668065d4a61e63e62f443cdcd016385abc675c16856",
+        "seed_key": "seed-011",
+        "title": "백트래킹과 DFS의 관계",
+        "post_id": "6b1bd1cf6860c3fcc30f8583",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "question": "재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?",
+    "relevant_seed_keys": [
+      "seed-009"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 661,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.36231198704686507,
+        "chunk_id": "7894ee70ef47177491f63c23d61c1ca58783baf569f45f579772f41513a266bb",
+        "seed_key": "seed-009",
+        "title": "동적 계획법과 메모이제이션",
+        "post_id": "6b1bd1cf6860c3fcc30f8581",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.27684877012689774,
+        "chunk_id": "865395a78abd9dcb091635b1596dfe1af54bee1c7fc43fa78d137e10d103c0ad",
+        "seed_key": "seed-005",
+        "title": "재귀 함수의 종료 조건과 호출 스택",
+        "post_id": "6b1bd1cf6860c3fcc30f857d",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.2764448823494958,
+        "chunk_id": "a10333e664038d9b8ef0e87685b9cd0f4c133aa35e53c5ffbdd60f6f7c83b277",
+        "seed_key": "seed-009",
+        "title": "동적 계획법과 메모이제이션",
+        "post_id": "6b1bd1cf6860c3fcc30f8581",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.2594610973963792,
+        "chunk_id": "4789b5982a97db461983275e8a511e29fb05c57e7b33f62e2549e8b2abc69282",
+        "seed_key": "seed-005",
+        "title": "재귀 함수의 종료 조건과 호출 스택",
+        "post_id": "6b1bd1cf6860c3fcc30f857d",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.16451643176819414,
+        "chunk_id": "b886e4fc81f8aa79222bfd11268e22508ac2f50d2bed992af5e2e4dadd7b2b49",
+        "seed_key": "chunking-016",
+        "title": "긴 본문과 코드 블록을 함께 다루는 청킹 설계",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c1",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.14053240890181862,
+        "chunk_id": "4a4e46903b87e542e1f1d40fc04e1847725d64ba6f6f2b3a6da5394596749ca7",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.13997465182125154,
+        "chunk_id": "3384eaab195b5e788de49f74fd01568668d33339b352aa346c9cbe9900d91111",
+        "seed_key": "seed-002",
+        "title": "Python 얕은 복사와 깊은 복사",
+        "post_id": "6b1bd1cf6860c3fcc30f857a",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.12907644973725932,
+        "chunk_id": "3635a1aabf73addeb4e2db2b81e2a9cf86ed0088dbd1e0e7facf1c9786c9f76f",
+        "seed_key": "chunking-008",
+        "title": "트랜스포머의 Self-Attention 계산 과정",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b9",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.12455440363749136,
+        "chunk_id": "aec0f4db7ed04f4af71a709d38b7bc3323e494b306b227a1f4d457f7e1fa664b",
+        "seed_key": "seed-011",
+        "title": "백트래킹과 DFS의 관계",
+        "post_id": "6b1bd1cf6860c3fcc30f8583",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.10651372389527425,
+        "chunk_id": "1d6dec5d0c878883ff0f1eead5e6e63e0c460cc7808cd8cc13c56d7018dcff35",
+        "seed_key": "seed-036",
+        "title": "벡터 검색에서 문장 간 의미 유사도 계산",
+        "post_id": "6b1cfef3b3b6480199428622",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "question": "여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?",
+    "relevant_seed_keys": [
+      "seed-015"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 723,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.5769914251576022,
+        "chunk_id": "b6e0695f71b1834ad75af2685d6e6705ed6424bb5da502c6fa4202f3aa7c8199",
+        "seed_key": "seed-015",
+        "title": "스레드의 공유 자원과 경쟁 상태",
+        "post_id": "6b1bd1cf6860c3fcc30f8587",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.39321418083660525,
+        "chunk_id": "faf65cec5258e268e77a1d38347fcf6f963caad673140b9f0482141709705b0b",
+        "seed_key": "seed-015",
+        "title": "스레드의 공유 자원과 경쟁 상태",
+        "post_id": "6b1bd1cf6860c3fcc30f8587",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.2996314224934006,
+        "chunk_id": "04b0a8e729fb029b8654056affdc9f58820f7f39e078630523d407bf3c905f40",
+        "seed_key": "seed-013",
+        "title": "프로세스와 스레드의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8585",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.2327193308865192,
+        "chunk_id": "bcc38ca777298d4feb1209ebbc74fe016bd26568c78338ba001cab238f95232f",
+        "seed_key": "seed-013",
+        "title": "프로세스와 스레드의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8585",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.205249393979799,
+        "chunk_id": "a8d8db9ba98723924bfece141af0145e0e3f28eb06ecd486450584d895fcc04b",
+        "seed_key": "seed-004",
+        "title": "Python 가변 객체와 불변 객체",
+        "post_id": "6b1bd1cf6860c3fcc30f857c",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.19166646012762048,
+        "chunk_id": "f65b50d7db76c36368d8d3b713100b53bf960c5a41157e819ee3525416ef9cc3",
+        "seed_key": "seed-017",
+        "title": "교착 상태가 발생하는 네 가지 조건",
+        "post_id": "6b1bd1cf6860c3fcc30f8589",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.17165597310872258,
+        "chunk_id": "553120743d2c77461296f598c2f40fa12a1e4e97d758309eea40497e99e20c7d",
+        "seed_key": "seed-017",
+        "title": "교착 상태가 발생하는 네 가지 조건",
+        "post_id": "6b1bd1cf6860c3fcc30f8589",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.16299680622278012,
+        "chunk_id": "347889979cc3d88d4d59d2f95e26f64cb7b9ee24137019995466d020d8b41447",
+        "seed_key": "chunking-013",
+        "title": "비동기 함수와 await의 실행 흐름",
+        "post_id": "6b1d0a4b0a6f7d62cebc21be",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.16058539881586292,
+        "chunk_id": "4a0a4e2965529af03339e5b5297824dfc1b878b9c7e260ada54f0f384b991ffb",
+        "seed_key": "chunking-013",
+        "title": "비동기 함수와 await의 실행 흐름",
+        "post_id": "6b1d0a4b0a6f7d62cebc21be",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.1408282157042669,
+        "chunk_id": "ee9a15dec8d9a8a52941b133123c8caee829eb7244ec7118267f5ffa35877d5f",
+        "seed_key": "seed-014",
+        "title": "문맥 교환(Context Switching)이란?",
+        "post_id": "6b1bd1cf6860c3fcc30f8586",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "question": "운영체제에서 Context Switching은 왜 발생하는가?",
+    "relevant_seed_keys": [
+      "seed-014"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 759,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.5195071826606404,
+        "chunk_id": "ee9a15dec8d9a8a52941b133123c8caee829eb7244ec7118267f5ffa35877d5f",
+        "seed_key": "seed-014",
+        "title": "문맥 교환(Context Switching)이란?",
+        "post_id": "6b1bd1cf6860c3fcc30f8586",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.42158528682011587,
+        "chunk_id": "d08f905cd71cffedf281e43358b91abd0b05a693b1de3fb1d6ac0e1316a7983a",
+        "seed_key": "seed-014",
+        "title": "문맥 교환(Context Switching)이란?",
+        "post_id": "6b1bd1cf6860c3fcc30f8586",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.2283575140017655,
+        "chunk_id": "553120743d2c77461296f598c2f40fa12a1e4e97d758309eea40497e99e20c7d",
+        "seed_key": "seed-017",
+        "title": "교착 상태가 발생하는 네 가지 조건",
+        "post_id": "6b1bd1cf6860c3fcc30f8589",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.22317417764224082,
+        "chunk_id": "f65b50d7db76c36368d8d3b713100b53bf960c5a41157e819ee3525416ef9cc3",
+        "seed_key": "seed-017",
+        "title": "교착 상태가 발생하는 네 가지 조건",
+        "post_id": "6b1bd1cf6860c3fcc30f8589",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.21222358291936028,
+        "chunk_id": "b6e0695f71b1834ad75af2685d6e6705ed6424bb5da502c6fa4202f3aa7c8199",
+        "seed_key": "seed-015",
+        "title": "스레드의 공유 자원과 경쟁 상태",
+        "post_id": "6b1bd1cf6860c3fcc30f8587",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.15364078324360886,
+        "chunk_id": "7a1b43d8d0b995868ddb66d7305289aa5c097f9d79d35ed7050d6a17c4ed7e89",
+        "seed_key": "seed-018",
+        "title": "CPU 스케줄링 알고리즘 비교",
+        "post_id": "6b1bd1cf6860c3fcc30f858a",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.13675539819216667,
+        "chunk_id": "9ce08f08dec335bfa50cbca3deecff7782e950235f2931961f21ab48ee39e73d",
+        "seed_key": "seed-018",
+        "title": "CPU 스케줄링 알고리즘 비교",
+        "post_id": "6b1bd1cf6860c3fcc30f858a",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.12344599254055626,
+        "chunk_id": "faf65cec5258e268e77a1d38347fcf6f963caad673140b9f0482141709705b0b",
+        "seed_key": "seed-015",
+        "title": "스레드의 공유 자원과 경쟁 상태",
+        "post_id": "6b1bd1cf6860c3fcc30f8587",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.11437834882881676,
+        "chunk_id": "bcc38ca777298d4feb1209ebbc74fe016bd26568c78338ba001cab238f95232f",
+        "seed_key": "seed-013",
+        "title": "프로세스와 스레드의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8585",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.11258533742641971,
+        "chunk_id": "04b0a8e729fb029b8654056affdc9f58820f7f39e078630523d407bf3c905f40",
+        "seed_key": "seed-013",
+        "title": "프로세스와 스레드의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8585",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "question": "가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?",
+    "relevant_seed_keys": [
+      "seed-016"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 771,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.4947563682632021,
+        "chunk_id": "98d89e9a642d445e2b794552597123abf24564fc29f5864e5dc1848bd14c0cf5",
+        "seed_key": "seed-016",
+        "title": "가상 메모리와 페이지 테이블",
+        "post_id": "6b1bd1cf6860c3fcc30f8588",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.30938422270993043,
+        "chunk_id": "6886c812263b20c5e54efa7b7e2f6dae2c3da3ea4727b89e6b00aee34571e2c0",
+        "seed_key": "seed-016",
+        "title": "가상 메모리와 페이지 테이블",
+        "post_id": "6b1bd1cf6860c3fcc30f8588",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.1346052225023181,
+        "chunk_id": "65580678c02402cb0df73c6b8c8ea74d7b8523d0e89f063617bd87bed9b171f0",
+        "seed_key": "chunking-004",
+        "title": "데이터베이스 인덱스가 조회 속도에 미치는 영향",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b5",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.12072305708692588,
+        "chunk_id": "0f9d2dee648add3b73c0ee3f98d717c8bd50c487476c094e73deafd10d57ff1d",
+        "seed_key": "chunking-011",
+        "title": "긴 기술 문서를 검색용 데이터로 변환한 과정",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bc",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.11417798192209934,
+        "chunk_id": "ee16f2aef2d4552411ce8f25eedca8cbbf22f37523fea20d8348ce659bebfae5",
+        "seed_key": "seed-001",
+        "title": "Python 리스트와 튜플의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8579",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.10686109243437313,
+        "chunk_id": "2cb88b2aed0f90252af48a9c99dd0dd8947f4bd185dca4a7b7966e2c18c98a57",
+        "seed_key": "seed-001",
+        "title": "Python 리스트와 튜플의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8579",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.10534313659437608,
+        "chunk_id": "29937419e9a6e1e15d34fee81b68a4e6de9fa8e728870e2844c2db04b48ee74f",
+        "seed_key": "chunking-019",
+        "title": "검색 결과에 원본 게시글과 댓글 출처를 연결하기",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c4",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.102487423056876,
+        "chunk_id": "e23de4ea6b2a97a205344523153241c03f7ca3baf7625c8a1a5b5d6b687b88ff",
+        "seed_key": "seed-022",
+        "title": "쿠키와 세션의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f858e",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.0914567132753012,
+        "chunk_id": "74ff52d732de54a5637ae9967194e81e2686b9e0a17e1ba3ff1988b988c2aec7",
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.0914295178011688,
+        "chunk_id": "2cb0f69c4e66e941a8207f277d2111f586fd484974618b52bf6c5f2754323914",
+        "seed_key": "chunking-010",
+        "title": "MongoDB 게시글과 댓글을 저장하는 데이터 모델",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bb",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "HTTPS 통신에서 TLS가 담당하는 역할은?",
+    "relevant_seed_keys": [
+      "seed-019",
+      "seed-039"
+    ],
+    "relevant_count": 2,
+    "status": 200,
+    "latency_ms": 672,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.5822719510773247,
+        "chunk_id": "6d8f25f2726210ce11f6f3262f5e5c6cfa04eace37f50bc3d1d99abdb81ea3ff",
+        "seed_key": "seed-019",
+        "title": "HTTP와 HTTPS의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f858b",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.5742080707564376,
+        "chunk_id": "7c434b4d2b1642cb67dbc4ac2a6b89bb16c825f39caff019d05239288a026c0e",
+        "seed_key": "seed-039",
+        "title": "HTTP와 HTTPS의 차이",
+        "post_id": "6b1cfef3b3b6480199428625",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.5653116364891351,
+        "chunk_id": "7d1d188d37c1c75a2f9ba701607579463dc552da980b8a25f2df806b01d8306c",
+        "seed_key": "seed-039",
+        "title": "HTTP와 HTTPS의 차이",
+        "post_id": "6b1cfef3b3b6480199428625",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.5652741674333754,
+        "chunk_id": "2d5fa2f7459484a46067c96de4e6182e07762ae5af71d0c649877faa4cbf4c36",
+        "seed_key": "seed-019",
+        "title": "HTTP와 HTTPS의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f858b",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.4716831923793384,
+        "chunk_id": "2c12421686996cae0daf12b8f0f68ae13238a989d00d9930276bcfb4e568df4a",
+        "seed_key": "seed-024",
+        "title": "브라우저에 URL을 입력하면 어떤 일이 일어날까?",
+        "post_id": "6b1bd1cf6860c3fcc30f8590",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.36176756350352585,
+        "chunk_id": "b780bf76280e24e07c50fd41703deda45d2355d298e3a94e4419c419f0c077a4",
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.2392124303234092,
+        "chunk_id": "58045058dda3963c19b4e071c8739d865868d530d17c567c1a4acefd0d9fd057",
+        "seed_key": "seed-024",
+        "title": "브라우저에 URL을 입력하면 어떤 일이 일어날까?",
+        "post_id": "6b1bd1cf6860c3fcc30f8590",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.2113900344772778,
+        "chunk_id": "08a5aa7e174863133a02b7394724b1e3ed86556ec05da5f3fbe447a100242e19",
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.1826505870121795,
+        "chunk_id": "22b9b2a8fa1e953ce025855a6a4de8dad2094c1a90ab8b16a40c6aff5e43577a",
+        "seed_key": "seed-028",
+        "title": "MCP Client와 MCP Server의 역할",
+        "post_id": "6b1bd1cf6860c3fcc30f8594",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.16197825646982175,
+        "chunk_id": "9e50a0e911334afc0779adf8729e4ea86e6f89cb610464d232c8114d64718130",
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "question": "HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?",
+    "relevant_seed_keys": [
+      "seed-023",
+      "chunking-002"
+    ],
+    "relevant_count": 2,
+    "status": 200,
+    "latency_ms": 755,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.4426939240486114,
+        "chunk_id": "9e50a0e911334afc0779adf8729e4ea86e6f89cb610464d232c8114d64718130",
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.4332195852033373,
+        "chunk_id": "414131c884e710b26c9b0454e250c19f0a38a4dff5ed1b1f9cfe50ff883814fb",
+        "seed_key": "seed-023",
+        "title": "REST API에서 GET과 POST의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f858f",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.28164746906910326,
+        "chunk_id": "b780bf76280e24e07c50fd41703deda45d2355d298e3a94e4419c419f0c077a4",
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.27080095359546075,
+        "chunk_id": "f718db71f97e2888d764edb873837956b0c1d419d534354453a01490fe20b4f9",
+        "seed_key": "chunking-017",
+        "title": "API 응답 상태 코드와 오류 계약 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c2",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.20482480917772014,
+        "chunk_id": "967170927d655884e1c42c86bf6c6c0bcbaefd6020f6739fee56937f38de77b5",
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.1938010887347163,
+        "chunk_id": "d9b4195666c8880c30649b985b5dc465f499b8c468abc698763602e1b3e7b559",
+        "seed_key": "seed-023",
+        "title": "REST API에서 GET과 POST의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f858f",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.19132813707460658,
+        "chunk_id": "08a5aa7e174863133a02b7394724b1e3ed86556ec05da5f3fbe447a100242e19",
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.16978855508129964,
+        "chunk_id": "2c12421686996cae0daf12b8f0f68ae13238a989d00d9930276bcfb4e568df4a",
+        "seed_key": "seed-024",
+        "title": "브라우저에 URL을 입력하면 어떤 일이 일어날까?",
+        "post_id": "6b1bd1cf6860c3fcc30f8590",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.1638793759850887,
+        "chunk_id": "fc86a3a877f0610af71bcb28490206bb487a92036d18aa0639f1f3b793c996bb",
+        "seed_key": "seed-022",
+        "title": "쿠키와 세션의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f858e",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.15246599613299675,
+        "chunk_id": "58045058dda3963c19b4e071c8739d865868d530d17c567c1a4acefd0d9fd057",
+        "seed_key": "seed-024",
+        "title": "브라우저에 URL을 입력하면 어떤 일이 일어날까?",
+        "post_id": "6b1bd1cf6860c3fcc30f8590",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "question": "MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?",
+    "relevant_seed_keys": [
+      "seed-031",
+      "seed-032"
+    ],
+    "relevant_count": 2,
+    "status": 200,
+    "latency_ms": 785,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.6243101660458337,
+        "chunk_id": "14fbcb2b57851f609f9300f730cd281d2358bf3cb411c150a96d49071eebfcef",
+        "seed_key": "seed-031",
+        "title": "MongoDB Atlas 연결 오류 해결 방법",
+        "post_id": "6b1cfef3b3b648019942861d",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.4994447158515993,
+        "chunk_id": "8ab809779bf12ac443523c131d080ca4bb98941fe39ef6b82b4d93adebd3f442",
+        "seed_key": "seed-032",
+        "title": "PyMongo와 MongoDB 연결 설정 확인",
+        "post_id": "6b1cfef3b3b648019942861e",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.4766764845058317,
+        "chunk_id": "e4d9eb073fdc19a3e1dd6e4fcaea4c986fb53c16df4616906c06717acf09fc79",
+        "seed_key": "seed-032",
+        "title": "PyMongo와 MongoDB 연결 설정 확인",
+        "post_id": "6b1cfef3b3b648019942861e",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.43527194812482645,
+        "chunk_id": "ae93ff88017d31a172021fa481d8a809fd1d513b05578a8ad43571f46de0e900",
+        "seed_key": "seed-031",
+        "title": "MongoDB Atlas 연결 오류 해결 방법",
+        "post_id": "6b1cfef3b3b648019942861d",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.17263734266498376,
+        "chunk_id": "34b13f6e2f9339e3d8769d96311243a8d436d2d2d148bc1a157924c5e4d303e3",
+        "seed_key": "chunking-009",
+        "title": "프로젝트에서 환경 변수와 비밀 정보 관리하기",
+        "post_id": "6b1d0a4b0a6f7d62cebc21ba",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.1275486367544292,
+        "chunk_id": "871ac960cdd409a05fbcd29d0daf7636f7e7fb304ef16f2c5fd253268c347437",
+        "seed_key": "chunking-007",
+        "title": "Flask 게시글 API의 요청 흐름 기록",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b8",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.1204311094358548,
+        "chunk_id": "ee0f29b4410654179d0f6d09cbbae336eb6c021fe35360a120b1f912cf522146",
+        "seed_key": "seed-030",
+        "title": "AI 게시판 도우미 프로젝트 회고",
+        "post_id": "6b1bd1cf6860c3fcc30f8596",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.11980335727789469,
+        "chunk_id": "fc8dc7eface70837d5e46d0a720beb83aff6c273311aad26b9cbe7fc176c781b",
+        "seed_key": "chunking-007",
+        "title": "Flask 게시글 API의 요청 흐름 기록",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b8",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.11737190874385868,
+        "chunk_id": "64c380d8652d7458750fe817df50e3dbb70e06074e16b144f9de044c81c8120c",
+        "seed_key": "chunking-007",
+        "title": "Flask 게시글 API의 요청 흐름 기록",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b8",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.11423775129370373,
+        "chunk_id": "f718db71f97e2888d764edb873837956b0c1d419d534354453a01490fe20b4f9",
+        "seed_key": "chunking-017",
+        "title": "API 응답 상태 코드와 오류 계약 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c2",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "question": "MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?",
+    "relevant_seed_keys": [
+      "seed-032"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 718,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.6363989735095509,
+        "chunk_id": "e4d9eb073fdc19a3e1dd6e4fcaea4c986fb53c16df4616906c06717acf09fc79",
+        "seed_key": "seed-032",
+        "title": "PyMongo와 MongoDB 연결 설정 확인",
+        "post_id": "6b1cfef3b3b648019942861e",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.33731121883970117,
+        "chunk_id": "14fbcb2b57851f609f9300f730cd281d2358bf3cb411c150a96d49071eebfcef",
+        "seed_key": "seed-031",
+        "title": "MongoDB Atlas 연결 오류 해결 방법",
+        "post_id": "6b1cfef3b3b648019942861d",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.27988438743337524,
+        "chunk_id": "8ab809779bf12ac443523c131d080ca4bb98941fe39ef6b82b4d93adebd3f442",
+        "seed_key": "seed-032",
+        "title": "PyMongo와 MongoDB 연결 설정 확인",
+        "post_id": "6b1cfef3b3b648019942861e",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.22308726124388986,
+        "chunk_id": "ae93ff88017d31a172021fa481d8a809fd1d513b05578a8ad43571f46de0e900",
+        "seed_key": "seed-031",
+        "title": "MongoDB Atlas 연결 오류 해결 방법",
+        "post_id": "6b1cfef3b3b648019942861d",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.2230059147142275,
+        "chunk_id": "34b13f6e2f9339e3d8769d96311243a8d436d2d2d148bc1a157924c5e4d303e3",
+        "seed_key": "chunking-009",
+        "title": "프로젝트에서 환경 변수와 비밀 정보 관리하기",
+        "post_id": "6b1d0a4b0a6f7d62cebc21ba",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.17639822857102314,
+        "chunk_id": "64c380d8652d7458750fe817df50e3dbb70e06074e16b144f9de044c81c8120c",
+        "seed_key": "chunking-007",
+        "title": "Flask 게시글 API의 요청 흐름 기록",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b8",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.16421987822941517,
+        "chunk_id": "8155d6eb284cd74e78f126259141cf3480da18d665f486021da055c90958691a",
+        "seed_key": "chunking-010",
+        "title": "MongoDB 게시글과 댓글을 저장하는 데이터 모델",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bb",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.1419005781743135,
+        "chunk_id": "ab38b706a8c8206e5bb2e1e7e03780f7c38b15ba0fa047060b9123c9d42b0d01",
+        "seed_key": "chunking-010",
+        "title": "MongoDB 게시글과 댓글을 저장하는 데이터 모델",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bb",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.13305616348560073,
+        "chunk_id": "d73984c193431511a19958520cfeea47bfa5ce2a6afa2f233941132b71c41d1d",
+        "seed_key": "chunking-009",
+        "title": "프로젝트에서 환경 변수와 비밀 정보 관리하기",
+        "post_id": "6b1d0a4b0a6f7d62cebc21ba",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.11966815304030846,
+        "chunk_id": "e222d7f073d73b387f9e42debeb9ea69eb47d29c56be9bd112ce7413931c4f9b",
+        "seed_key": "chunking-010",
+        "title": "MongoDB 게시글과 댓글을 저장하는 데이터 모델",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bb",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "question": "RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?",
+    "relevant_seed_keys": [
+      "seed-025",
+      "seed-033",
+      "seed-034",
+      "seed-037",
+      "chunking-006",
+      "chunking-016"
+    ],
+    "relevant_count": 6,
+    "status": 200,
+    "latency_ms": 851,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.6272298519203608,
+        "chunk_id": "97bac23157ddc3c07be1382b1362ae6e80eeb4b157e01df8afc3f4b3a10bdcc3",
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.576455075978629,
+        "chunk_id": "70dd9398ca798dca8719129cb93095df219d8fa16c5115ab08d7c04e750a0853",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.5604083009569827,
+        "chunk_id": "d942152ff6ef708b9f923e284675cc0ca202a5964192c8399223cadaa7887699",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.5332918403321905,
+        "chunk_id": "43146440eb2f3de5d75174953b50f9c082fdcbbed6b8d4e5fd6e4a8d47a100d8",
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.5040397434121217,
+        "chunk_id": "ae7f9d9b6a7ab6aa13f9ed0031c0319b8f8a99d3112140e452ecf614c7a49f62",
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.5040397434073733,
+        "chunk_id": "392721c570f70eaee86cab727073fec74d29ccf51e2d07bb66de95c22b85f14c",
+        "seed_key": "seed-037",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1cfef3b3b6480199428623",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.48763620760680976,
+        "chunk_id": "4a4e46903b87e542e1f1d40fc04e1847725d64ba6f6f2b3a6da5394596749ca7",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.4763821066024113,
+        "chunk_id": "a197952f163252d31d5ac692cf8e86a5edf308e2d8d1dbea330b1857dc23873a",
+        "seed_key": "chunking-016",
+        "title": "긴 본문과 코드 블록을 함께 다루는 청킹 설계",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c1",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.4430756668665153,
+        "chunk_id": "73d2708f4e073f3c7460184331ea11b12a70a91d34a9540dc257e9a65ea39781",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.44110617717835915,
+        "chunk_id": "32bf114c5a02ea4603cec026d881f0c90f5c353dacb9caf3b5f501545cda7fd7",
+        "seed_key": "chunking-020",
+        "title": "청킹 전략 비교 실험의 기록과 다음 단계",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c5",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "question": "RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?",
+    "relevant_seed_keys": [
+      "seed-025",
+      "seed-034",
+      "seed-037"
+    ],
+    "relevant_count": 3,
+    "status": 200,
+    "latency_ms": 740,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.5906639549676529,
+        "chunk_id": "e0fa5e924706ac28f728f282981bb63080e6642d43a96cfc93f3eb47fe7bdc64",
+        "seed_key": "seed-034",
+        "title": "문서 Chunking 크기와 검색 품질",
+        "post_id": "6b1cfef3b3b6480199428620",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.5709234633917515,
+        "chunk_id": "2a4cb95bb427cce9ebccac8db6d9a560c3638b6a2c9430a3eb7ddf36b8061bd9",
+        "seed_key": "seed-034",
+        "title": "문서 Chunking 크기와 검색 품질",
+        "post_id": "6b1cfef3b3b6480199428620",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.5094895928164694,
+        "chunk_id": "8efe3f80f85e90e52f89b92a638d21975ba3fc738a8b8fd755a0c32e9fe7bf4a",
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.5061164168056282,
+        "chunk_id": "392721c570f70eaee86cab727073fec74d29ccf51e2d07bb66de95c22b85f14c",
+        "seed_key": "seed-037",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1cfef3b3b6480199428623",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.506116416787361,
+        "chunk_id": "ae7f9d9b6a7ab6aa13f9ed0031c0319b8f8a99d3112140e452ecf614c7a49f62",
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.45269148657164815,
+        "chunk_id": "1d9848496812edd31a3a2eeb4d241ecdc9a4c8e54acf339a61381fac50222ae9",
+        "seed_key": "seed-037",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1cfef3b3b6480199428623",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.44680187210910993,
+        "chunk_id": "97bac23157ddc3c07be1382b1362ae6e80eeb4b157e01df8afc3f4b3a10bdcc3",
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.4455662574568611,
+        "chunk_id": "70dd9398ca798dca8719129cb93095df219d8fa16c5115ab08d7c04e750a0853",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.43183361011351235,
+        "chunk_id": "43146440eb2f3de5d75174953b50f9c082fdcbbed6b8d4e5fd6e4a8d47a100d8",
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.3480590456202,
+        "chunk_id": "4a4e46903b87e542e1f1d40fc04e1847725d64ba6f6f2b3a6da5394596749ca7",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "question": "질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?",
+    "relevant_seed_keys": [
+      "seed-026",
+      "seed-035",
+      "seed-036",
+      "seed-038"
+    ],
+    "relevant_count": 4,
+    "status": 200,
+    "latency_ms": 749,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.42771675127613895,
+        "chunk_id": "1d6dec5d0c878883ff0f1eead5e6e63e0c460cc7808cd8cc13c56d7018dcff35",
+        "seed_key": "seed-036",
+        "title": "벡터 검색에서 문장 간 의미 유사도 계산",
+        "post_id": "6b1cfef3b3b6480199428622",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.4222504382191219,
+        "chunk_id": "1feef6acdf45ed1cda208131eaf6e610bc8176b123119f56063539b6be64b118",
+        "seed_key": "seed-026",
+        "title": "Embedding은 어떤 역할을 하나요?",
+        "post_id": "6b1bd1cf6860c3fcc30f8592",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.3791734111500072,
+        "chunk_id": "a26641978ddb0c3824b711c7e171a6cc62a0124ad82bd39c382f41169b605749",
+        "seed_key": "seed-036",
+        "title": "벡터 검색에서 문장 간 의미 유사도 계산",
+        "post_id": "6b1cfef3b3b6480199428622",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.3322507095812709,
+        "chunk_id": "90528d59b444fd29981d686a6e8c5bd066f91375c409bf7c47f599c9097c6166",
+        "seed_key": "seed-035",
+        "title": "Embedding 기반 유사도 검색의 원리",
+        "post_id": "6b1cfef3b3b6480199428621",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.30171524589743626,
+        "chunk_id": "4a4e46903b87e542e1f1d40fc04e1847725d64ba6f6f2b3a6da5394596749ca7",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.2746826776978164,
+        "chunk_id": "a6d9be67c3b007c2f0b697d54dfc69fab416a94b0f1e169fea36a33d5ab3d7a3",
+        "seed_key": "seed-038",
+        "title": "Embedding은 어떤 역할을 하나요?",
+        "post_id": "6b1cfef3b3b6480199428624",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.27300420881626813,
+        "chunk_id": "84a1a380b6ebbeb232c78fec6cddc4157b0c49e7ebf1c1362e1f9cfda3f57a98",
+        "seed_key": "chunking-019",
+        "title": "검색 결과에 원본 게시글과 댓글 출처를 연결하기",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c4",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.25782316385301896,
+        "chunk_id": "25c3156d384c6789fbc945600f7f8b595ff63cfe0fcc048f225cb958877aed7e",
+        "seed_key": "seed-035",
+        "title": "Embedding 기반 유사도 검색의 원리",
+        "post_id": "6b1cfef3b3b6480199428621",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.25159409139795796,
+        "chunk_id": "2a4cb95bb427cce9ebccac8db6d9a560c3638b6a2c9430a3eb7ddf36b8061bd9",
+        "seed_key": "seed-034",
+        "title": "문서 Chunking 크기와 검색 품질",
+        "post_id": "6b1cfef3b3b6480199428620",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.2444824688546869,
+        "chunk_id": "f64be003a0e7420ce276c5a93e39904f3a2d80f1ab9cf374ee74c632a2e43aba",
+        "seed_key": "chunking-011",
+        "title": "긴 기술 문서를 검색용 데이터로 변환한 과정",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bc",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q17",
+    "question": "임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?",
+    "relevant_seed_keys": [
+      "seed-026",
+      "seed-035",
+      "seed-036",
+      "seed-038"
+    ],
+    "relevant_count": 4,
+    "status": 200,
+    "latency_ms": 789,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.4750914206199929,
+        "chunk_id": "25c3156d384c6789fbc945600f7f8b595ff63cfe0fcc048f225cb958877aed7e",
+        "seed_key": "seed-035",
+        "title": "Embedding 기반 유사도 검색의 원리",
+        "post_id": "6b1cfef3b3b6480199428621",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.3562156370964342,
+        "chunk_id": "1d6dec5d0c878883ff0f1eead5e6e63e0c460cc7808cd8cc13c56d7018dcff35",
+        "seed_key": "seed-036",
+        "title": "벡터 검색에서 문장 간 의미 유사도 계산",
+        "post_id": "6b1cfef3b3b6480199428622",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.3454348368974685,
+        "chunk_id": "a26641978ddb0c3824b711c7e171a6cc62a0124ad82bd39c382f41169b605749",
+        "seed_key": "seed-036",
+        "title": "벡터 검색에서 문장 간 의미 유사도 계산",
+        "post_id": "6b1cfef3b3b6480199428622",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.3383900115723697,
+        "chunk_id": "90528d59b444fd29981d686a6e8c5bd066f91375c409bf7c47f599c9097c6166",
+        "seed_key": "seed-035",
+        "title": "Embedding 기반 유사도 검색의 원리",
+        "post_id": "6b1cfef3b3b6480199428621",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.33604724402409714,
+        "chunk_id": "1feef6acdf45ed1cda208131eaf6e610bc8176b123119f56063539b6be64b118",
+        "seed_key": "seed-026",
+        "title": "Embedding은 어떤 역할을 하나요?",
+        "post_id": "6b1bd1cf6860c3fcc30f8592",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.31931540295238375,
+        "chunk_id": "a6d9be67c3b007c2f0b697d54dfc69fab416a94b0f1e169fea36a33d5ab3d7a3",
+        "seed_key": "seed-038",
+        "title": "Embedding은 어떤 역할을 하나요?",
+        "post_id": "6b1cfef3b3b6480199428624",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.2761680163542284,
+        "chunk_id": "4c938f0d514330887ecbd79c8973e89644ef107c06c94b2cb468724d8479b54e",
+        "seed_key": "seed-026",
+        "title": "Embedding은 어떤 역할을 하나요?",
+        "post_id": "6b1bd1cf6860c3fcc30f8592",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.27612703233364444,
+        "chunk_id": "93c599ea68d661cf47d7120685c49af9e03a2ada90375014a8b2cb9a7142c79d",
+        "seed_key": "seed-038",
+        "title": "Embedding은 어떤 역할을 하나요?",
+        "post_id": "6b1cfef3b3b6480199428624",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.25428709348091955,
+        "chunk_id": "cc787c0444646d58fa7e0922e88e492332ff78ed854fa8a1bcd79c55799f9d28",
+        "seed_key": "chunking-015",
+        "title": "임베딩 모델 비교 실험의 평가 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c0",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.2063636546669639,
+        "chunk_id": "2c0ff6047d719548cd8e42f27cb49577eed49f44908f1f64d73d3e305d53130c",
+        "seed_key": "chunking-015",
+        "title": "임베딩 모델 비교 실험의 평가 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c0",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q18",
+    "question": "RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?",
+    "relevant_seed_keys": [
+      "seed-027"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 848,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.6222399419096769,
+        "chunk_id": "57028b53ada04c385b3dd822ea3f57fb330e44a1355aab2541854f59f6f113b2",
+        "seed_key": "seed-027",
+        "title": "RAG와 파인튜닝의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8593",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.5489651527264124,
+        "chunk_id": "1d605282c689c2b5a0a840d490926608438e0be88223fd30838ca480d9922b6f",
+        "seed_key": "seed-027",
+        "title": "RAG와 파인튜닝의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8593",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.3377434769714111,
+        "chunk_id": "1d9848496812edd31a3a2eeb4d241ecdc9a4c8e54acf339a61381fac50222ae9",
+        "seed_key": "seed-037",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1cfef3b3b6480199428623",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.3282411404037574,
+        "chunk_id": "8efe3f80f85e90e52f89b92a638d21975ba3fc738a8b8fd755a0c32e9fe7bf4a",
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.30888343550694747,
+        "chunk_id": "97bac23157ddc3c07be1382b1362ae6e80eeb4b157e01df8afc3f4b3a10bdcc3",
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.30545557592999245,
+        "chunk_id": "392721c570f70eaee86cab727073fec74d29ccf51e2d07bb66de95c22b85f14c",
+        "seed_key": "seed-037",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1cfef3b3b6480199428623",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.30545557592907036,
+        "chunk_id": "ae7f9d9b6a7ab6aa13f9ed0031c0319b8f8a99d3112140e452ecf614c7a49f62",
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.29657668655365793,
+        "chunk_id": "43146440eb2f3de5d75174953b50f9c082fdcbbed6b8d4e5fd6e4a8d47a100d8",
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.29507603439688906,
+        "chunk_id": "1d6dec5d0c878883ff0f1eead5e6e63e0c460cc7808cd8cc13c56d7018dcff35",
+        "seed_key": "seed-036",
+        "title": "벡터 검색에서 문장 간 의미 유사도 계산",
+        "post_id": "6b1cfef3b3b6480199428622",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.27954688906898506,
+        "chunk_id": "2a4cb95bb427cce9ebccac8db6d9a560c3638b6a2c9430a3eb7ddf36b8061bd9",
+        "seed_key": "seed-034",
+        "title": "문서 Chunking 크기와 검색 품질",
+        "post_id": "6b1cfef3b3b6480199428620",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q19",
+    "question": "MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?",
+    "relevant_seed_keys": [
+      "seed-028"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 700,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.6165563551468636,
+        "chunk_id": "22b9b2a8fa1e953ce025855a6a4de8dad2094c1a90ab8b16a40c6aff5e43577a",
+        "seed_key": "seed-028",
+        "title": "MCP Client와 MCP Server의 역할",
+        "post_id": "6b1bd1cf6860c3fcc30f8594",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.5446001647393688,
+        "chunk_id": "d066075022ac974d94334c82c1d9d7cc7b2085a0548e9a76b08ebce36facb2b3",
+        "seed_key": "seed-028",
+        "title": "MCP Client와 MCP Server의 역할",
+        "post_id": "6b1bd1cf6860c3fcc30f8594",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.12284744092490883,
+        "chunk_id": "e23de4ea6b2a97a205344523153241c03f7ca3baf7625c8a1a5b5d6b687b88ff",
+        "seed_key": "seed-022",
+        "title": "쿠키와 세션의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f858e",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.10305174120315602,
+        "chunk_id": "ee0f29b4410654179d0f6d09cbbae336eb6c021fe35360a120b1f912cf522146",
+        "seed_key": "seed-030",
+        "title": "AI 게시판 도우미 프로젝트 회고",
+        "post_id": "6b1bd1cf6860c3fcc30f8596",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.10219186108923227,
+        "chunk_id": "ba70f5802722c2c7ad71830562ce9d276e7cba1a033c3a021fbdc23bba4f6d94",
+        "seed_key": "seed-020",
+        "title": "TCP와 UDP의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f858c",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.10153240631266644,
+        "chunk_id": "15f09453da1da2f124aff69e636ef13c5f31fef2753f0da795a2eba80981a381",
+        "seed_key": "seed-020",
+        "title": "TCP와 UDP의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f858c",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.0999057563339149,
+        "chunk_id": "e28f0edf111f0bccefc213304af5e36f0bebaa48ca4fb065cdf57e1f5ad51b0b",
+        "seed_key": "chunking-014",
+        "title": "서비스 로그에서 요청 단위 추적 정보를 남기는 방법",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bf",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.08817167946505841,
+        "chunk_id": "f718db71f97e2888d764edb873837956b0c1d419d534354453a01490fe20b4f9",
+        "seed_key": "chunking-017",
+        "title": "API 응답 상태 코드와 오류 계약 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c2",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.07326823947246347,
+        "chunk_id": "ee9a15dec8d9a8a52941b133123c8caee829eb7244ec7118267f5ffa35877d5f",
+        "seed_key": "seed-014",
+        "title": "문맥 교환(Context Switching)이란?",
+        "post_id": "6b1bd1cf6860c3fcc30f8586",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.06969389257242592,
+        "chunk_id": "ccfdaebc7ed52888bc5144fae87ff274f35bc317a20c52e99ec6d1cde777c2af",
+        "seed_key": "seed-030",
+        "title": "AI 게시판 도우미 프로젝트 회고",
+        "post_id": "6b1bd1cf6860c3fcc30f8596",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q20",
+    "question": "일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?",
+    "relevant_seed_keys": [
+      "seed-029"
+    ],
+    "relevant_count": 1,
+    "status": 200,
+    "latency_ms": 772,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.65116072253663,
+        "chunk_id": "b4f486bb109f47cdd3a9877b717c5068d07fe6c327e99c5e58d1fb3268f6ccd6",
+        "seed_key": "seed-029",
+        "title": "Agent와 일반적인 LLM 호출의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8595",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.6081725382716541,
+        "chunk_id": "0a4dbcb61e391b8add47c60e9605b766f4c1624846b7c983fd5a3c1d0dd7bc95",
+        "seed_key": "seed-029",
+        "title": "Agent와 일반적인 LLM 호출의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8595",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.27758677941535576,
+        "chunk_id": "57028b53ada04c385b3dd822ea3f57fb330e44a1355aab2541854f59f6f113b2",
+        "seed_key": "seed-027",
+        "title": "RAG와 파인튜닝의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8593",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.1556973828086418,
+        "chunk_id": "22b9b2a8fa1e953ce025855a6a4de8dad2094c1a90ab8b16a40c6aff5e43577a",
+        "seed_key": "seed-028",
+        "title": "MCP Client와 MCP Server의 역할",
+        "post_id": "6b1bd1cf6860c3fcc30f8594",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.15546609008656634,
+        "chunk_id": "d066075022ac974d94334c82c1d9d7cc7b2085a0548e9a76b08ebce36facb2b3",
+        "seed_key": "seed-028",
+        "title": "MCP Client와 MCP Server의 역할",
+        "post_id": "6b1bd1cf6860c3fcc30f8594",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.15509624804005404,
+        "chunk_id": "1d605282c689c2b5a0a840d490926608438e0be88223fd30838ca480d9922b6f",
+        "seed_key": "seed-027",
+        "title": "RAG와 파인튜닝의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f8593",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.14297128397328213,
+        "chunk_id": "ee0f29b4410654179d0f6d09cbbae336eb6c021fe35360a120b1f912cf522146",
+        "seed_key": "seed-030",
+        "title": "AI 게시판 도우미 프로젝트 회고",
+        "post_id": "6b1bd1cf6860c3fcc30f8596",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.13506299723400803,
+        "chunk_id": "ccfdaebc7ed52888bc5144fae87ff274f35bc317a20c52e99ec6d1cde777c2af",
+        "seed_key": "seed-030",
+        "title": "AI 게시판 도우미 프로젝트 회고",
+        "post_id": "6b1bd1cf6860c3fcc30f8596",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.12837092366467376,
+        "chunk_id": "2a4cb95bb427cce9ebccac8db6d9a560c3638b6a2c9430a3eb7ddf36b8061bd9",
+        "seed_key": "seed-034",
+        "title": "문서 Chunking 크기와 검색 품질",
+        "post_id": "6b1cfef3b3b6480199428620",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.1269402799635517,
+        "chunk_id": "43146440eb2f3de5d75174953b50f9c082fdcbbed6b8d4e5fd6e4a8d47a100d8",
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q21",
+    "question": "오늘 서울 날씨는 어때?",
+    "relevant_seed_keys": [],
+    "relevant_count": 0,
+    "status": 200,
+    "latency_ms": 719,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.05553678335846095,
+        "chunk_id": "f718db71f97e2888d764edb873837956b0c1d419d534354453a01490fe20b4f9",
+        "seed_key": "chunking-017",
+        "title": "API 응답 상태 코드와 오류 계약 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c2",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.05006686191580954,
+        "chunk_id": "9e50a0e911334afc0779adf8729e4ea86e6f89cb610464d232c8114d64718130",
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.04813014737404877,
+        "chunk_id": "c5c0d439da9131427a17a387814e8b85c911282c0dd813055cb2d47e786cb837",
+        "seed_key": "chunking-004",
+        "title": "데이터베이스 인덱스가 조회 속도에 미치는 영향",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b5",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.03910757074259307,
+        "chunk_id": "c604d2567752f5ffff59eeb3e77b441a6a9950a49461e12bc4b1f8dec2c3c6f1",
+        "seed_key": "chunking-003",
+        "title": "이진 탐색의 동작 원리와 경계 조건",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b4",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.03808918873963083,
+        "chunk_id": "2cb0f69c4e66e941a8207f277d2111f586fd484974618b52bf6c5f2754323914",
+        "seed_key": "chunking-010",
+        "title": "MongoDB 게시글과 댓글을 저장하는 데이터 모델",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bb",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.03806313535271309,
+        "chunk_id": "5502fab07d41c8e3169ae3ebcfb5190b2dd55969efc90a78fe84e608f0c3da1b",
+        "seed_key": "chunking-012",
+        "title": "모델 학습 데이터의 Train과 Validation 분리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bd",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.03732927274583102,
+        "chunk_id": "64c380d8652d7458750fe817df50e3dbb70e06074e16b144f9de044c81c8120c",
+        "seed_key": "chunking-007",
+        "title": "Flask 게시글 API의 요청 흐름 기록",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b8",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.035043036021320785,
+        "chunk_id": "871ac960cdd409a05fbcd29d0daf7636f7e7fb304ef16f2c5fd253268c347437",
+        "seed_key": "chunking-007",
+        "title": "Flask 게시글 API의 요청 흐름 기록",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b8",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.034704564121881554,
+        "chunk_id": "3635a1aabf73addeb4e2db2b81e2a9cf86ed0088dbd1e0e7facf1c9786c9f76f",
+        "seed_key": "chunking-008",
+        "title": "트랜스포머의 Self-Attention 계산 과정",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b9",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.03338355395440945,
+        "chunk_id": "22b9b2a8fa1e953ce025855a6a4de8dad2094c1a90ab8b16a40c6aff5e43577a",
+        "seed_key": "seed-028",
+        "title": "MCP Client와 MCP Server의 역할",
+        "post_id": "6b1bd1cf6860c3fcc30f8594",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q22",
+    "question": "김치찌개를 맛있게 끓이는 방법은?",
+    "relevant_seed_keys": [],
+    "relevant_count": 0,
+    "status": 200,
+    "latency_ms": 722,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.11253082826198656,
+        "chunk_id": "2a4cb95bb427cce9ebccac8db6d9a560c3638b6a2c9430a3eb7ddf36b8061bd9",
+        "seed_key": "seed-034",
+        "title": "문서 Chunking 크기와 검색 품질",
+        "post_id": "6b1cfef3b3b6480199428620",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.10187111660678783,
+        "chunk_id": "4a4e46903b87e542e1f1d40fc04e1847725d64ba6f6f2b3a6da5394596749ca7",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.0960741900671207,
+        "chunk_id": "8efe3f80f85e90e52f89b92a638d21975ba3fc738a8b8fd755a0c32e9fe7bf4a",
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.09019435849065563,
+        "chunk_id": "43146440eb2f3de5d75174953b50f9c082fdcbbed6b8d4e5fd6e4a8d47a100d8",
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.08161314021509396,
+        "chunk_id": "73d2708f4e073f3c7460184331ea11b12a70a91d34a9540dc257e9a65ea39781",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.08112381979508343,
+        "chunk_id": "d942152ff6ef708b9f923e284675cc0ca202a5964192c8399223cadaa7887699",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.06996408024995977,
+        "chunk_id": "2c0ff6047d719548cd8e42f27cb49577eed49f44908f1f64d73d3e305d53130c",
+        "seed_key": "chunking-015",
+        "title": "임베딩 모델 비교 실험의 평가 기준",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c0",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.06957476003971587,
+        "chunk_id": "e0fa5e924706ac28f728f282981bb63080e6642d43a96cfc93f3eb47fe7bdc64",
+        "seed_key": "seed-034",
+        "title": "문서 Chunking 크기와 검색 품질",
+        "post_id": "6b1cfef3b3b6480199428620",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.06847072797770985,
+        "chunk_id": "70dd9398ca798dca8719129cb93095df219d8fa16c5115ab08d7c04e750a0853",
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.06670396711805922,
+        "chunk_id": "84a1a380b6ebbeb232c78fec6cddc4157b0c49e7ebf1c1362e1f9cfda3f57a98",
+        "seed_key": "chunking-019",
+        "title": "검색 결과에 원본 게시글과 댓글 출처를 연결하기",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c4",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "question": "뉴욕 증시 마감 시황은 어떻게 됐어?",
+    "relevant_seed_keys": [],
+    "relevant_count": 0,
+    "status": 200,
+    "latency_ms": 962,
+    "attempts": 1,
+    "top10_results": [
+      {
+        "rank": 1,
+        "score": 0.0358845506008807,
+        "chunk_id": "56bcc3a16072851fc4823049a0bbeba41b5b2b0a3503d8757244b1d565bd03ae",
+        "seed_key": "chunking-019",
+        "title": "검색 결과에 원본 게시글과 댓글 출처를 연결하기",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c4",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 2,
+        "score": 0.03515113655823692,
+        "chunk_id": "c33ffef8144b26ec703c09a03c3bdffd8849180cd2a4aaa4e7d020642e08baf3",
+        "seed_key": "chunking-011",
+        "title": "긴 기술 문서를 검색용 데이터로 변환한 과정",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bc",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 3,
+        "score": 0.03481262046827117,
+        "chunk_id": "0f9d2dee648add3b73c0ee3f98d717c8bd50c487476c094e73deafd10d57ff1d",
+        "seed_key": "chunking-011",
+        "title": "긴 기술 문서를 검색용 데이터로 변환한 과정",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bc",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 4,
+        "score": 0.02867895105572314,
+        "chunk_id": "f65b50d7db76c36368d8d3b713100b53bf960c5a41157e819ee3525416ef9cc3",
+        "seed_key": "seed-017",
+        "title": "교착 상태가 발생하는 네 가지 조건",
+        "post_id": "6b1bd1cf6860c3fcc30f8589",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 5,
+        "score": 0.024065751434821217,
+        "chunk_id": "414131c884e710b26c9b0454e250c19f0a38a4dff5ed1b1f9cfe50ff883814fb",
+        "seed_key": "seed-023",
+        "title": "REST API에서 GET과 POST의 차이",
+        "post_id": "6b1bd1cf6860c3fcc30f858f",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 6,
+        "score": 0.023198795763613826,
+        "chunk_id": "f718db71f97e2888d764edb873837956b0c1d419d534354453a01490fe20b4f9",
+        "seed_key": "chunking-017",
+        "title": "API 응답 상태 코드와 오류 계약 정리",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c2",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 7,
+        "score": 0.022782653752423037,
+        "chunk_id": "9dd2685bab8b77abceee3c285906e08b5adce5f515149dd080eaca6914945330",
+        "seed_key": "chunking-013",
+        "title": "비동기 함수와 await의 실행 흐름",
+        "post_id": "6b1d0a4b0a6f7d62cebc21be",
+        "record_type": "comment",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 8,
+        "score": 0.021140200697385002,
+        "chunk_id": "347889979cc3d88d4d59d2f95e26f64cb7b9ee24137019995466d020d8b41447",
+        "seed_key": "chunking-013",
+        "title": "비동기 함수와 await의 실행 흐름",
+        "post_id": "6b1d0a4b0a6f7d62cebc21be",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 9,
+        "score": 0.020467646060434833,
+        "chunk_id": "865395a78abd9dcb091635b1596dfe1af54bee1c7fc43fa78d137e10d103c0ad",
+        "seed_key": "seed-005",
+        "title": "재귀 함수의 종료 조건과 호출 스택",
+        "post_id": "6b1bd1cf6860c3fcc30f857d",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      },
+      {
+        "rank": 10,
+        "score": 0.019953823776801688,
+        "chunk_id": "c604d2567752f5ffff59eeb3e77b441a6a9950a49461e12bc4b1f8dec2c3c6f1",
+        "seed_key": "chunking-003",
+        "title": "이진 탐색의 동작 원리와 경계 조건",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b4",
+        "record_type": "post",
+        "record_index": null,
+        "chunk_index": null
+      }
+    ]
+  }
+]

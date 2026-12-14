@@ -1,4 +1,6 @@
 import os
+import json
+import time
 from datetime import datetime, timezone
 # MongoDB 컬렉션 가져오기
 from pymongo.errors import PyMongoError
@@ -98,6 +100,11 @@ def rag_search():
 
     try:
         results = retrieve_chunks(question, k)
+        results, reranked = rerank_results(
+            question,
+            results,
+            limit=k
+        )
     except EmbeddingError as error:
         status_code = 502 if not error.retryable else 503
         return jsonify({
@@ -166,6 +173,96 @@ def llm_response_problem(response):
     return "ok", ""
 
 
+def generate_content_retry(contents, attempts=2, delay=0.7):
+    """LLM 호출이 일시 실패하면 짧게 재시도하고, 결과를 (response, problem, reason)으로 돌려준다."""
+    last_problem = "empty"
+    last_reason = "LLM 응답이 비어 있습니다."
+    for attempt in range(attempts):
+        try:
+            response = client.models.generate_content(
+                model=os.getenv("GEMINI_MODEL") or "",
+                contents=contents
+            )
+            problem, problem_reason = llm_response_problem(response)
+            if problem == "ok":
+                return response, "ok", ""
+            if problem in {"blocked", "truncated"}:
+                return response, problem, problem_reason
+            last_problem = problem
+            last_reason = problem_reason
+        except Exception as error:
+            last_problem = "error"
+            last_reason = str(error)
+        if attempt < attempts - 1:
+            time.sleep(delay)
+    return None, last_problem, last_reason
+
+
+def rerank_results(question, results, limit=5):
+    """검색 후보를 질문에 직접 답하는 순서로 재정렬한다.
+
+    LLM 판정이 실패하거나 형식이 깨지면 기존 순서를 그대로 쓴다.
+    """
+    if not results or len(results) <= 1:
+        return results, False
+
+    candidate_limit = min(len(results), max(10, limit))
+    candidates = []
+    for index, result in enumerate(results[:candidate_limit], start=1):
+        chunk = result.get("chunk", {})
+        text = (chunk.get("chunk_text", "") or "").replace("\n", " ")
+        if len(text) > 1200:
+            text = text[:1200] + " ..."
+        candidates.append(
+            f"{index}. id={chunk.get('_id')} | "
+            f"{chunk.get('record_type', '')} / {chunk.get('title', '')}\n"
+            f"{text}"
+        )
+
+    prompt = f"""
+질문: {question}
+
+아래 후보 중 질문에 직접 답하는 순서로 최대 {limit}개를 골라라.
+관련이 없거나 직접 답이 아니면 뒤로 보내거나 빼라.
+답변을 작성하지 말고, 선택한 id만 JSON 배열로 출력해라.
+예: ["id1", "id2"]
+
+{chr(10).join(candidates)}
+"""
+    response, problem, problem_reason = generate_content_retry(prompt)
+    if response is None or problem != "ok":
+        return results, False
+    text = (response.text or "").strip()
+    start = text.find("[")
+    end = text.rfind("]")
+    if start == -1 or end == -1 or end <= start:
+        return results, False
+    ordered_ids = json.loads(text[start:end + 1])
+    if not isinstance(ordered_ids, list):
+        return results, False
+    by_id = {str(result.get("chunk", {}).get("_id")): result for result in results}
+    selected = []
+    seen = set()
+    for item in ordered_ids:
+        if not isinstance(item, str):
+            continue
+        result = by_id.get(item)
+        if result is None or item in seen:
+            continue
+        selected.append(result)
+        seen.add(item)
+        if len(selected) >= limit:
+            break
+    if not selected:
+        return results, False
+    for result in results:
+        if len(selected) >= limit:
+            break
+        if result not in selected:
+            selected.append(result)
+    return selected[:limit], True
+
+
 @app.post("/api/rag/ask")
 def rag_ask():
     data = request.get_json(silent=True)
@@ -191,6 +288,11 @@ def rag_ask():
 
     try:
         results = retrieve_chunks(question, k)
+        results, reranked = rerank_results(
+            question,
+            results,
+            limit=min(5, k)
+        )
     except EmbeddingError as error:
         status_code = 502 if not error.retryable else 503
         return jsonify({
@@ -290,13 +392,9 @@ def rag_ask():
     if not model_name:
         return jsonify({"error": "GEMINI_MODEL이 설정되지 않았습니다."}), 500
     try:
-        response = client.models.generate_content(
-            model=model_name,
-            contents=prompt
-        )
-        problem, problem_reason = llm_response_problem(response)
-        if problem == "empty":
-            return jsonify({"error": "답변 생성이 비어 있습니다."}), 502
+        response, problem, problem_reason = generate_content_retry(prompt)
+        if response is None:
+            return jsonify({"error": "답변 생성에 실패했습니다."}), 502
         if problem in {"blocked", "truncated"}:
             return jsonify({
                 "answer": "제공된 문서에서 근거를 찾지 못했습니다.",
@@ -499,4 +597,4 @@ def create_comments(post_id):
 
 # flask 앱 객체를 생성한다. 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5001)

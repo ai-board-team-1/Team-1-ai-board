@@ -1,0 +1,416 @@
+[
+  {
+    "id": "Q01",
+    "question": "함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 111,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 2743.4,
+    "sources": [
+      "seed-004",
+      "seed-004",
+      "chunking-001",
+      "seed-001",
+      "seed-001"
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 202,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 4354.1,
+    "sources": [
+      "chunking-001",
+      "seed-004",
+      "seed-002",
+      "seed-002",
+      "chunking-001"
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 137,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 2653.8,
+    "sources": [
+      "seed-003",
+      "seed-003",
+      "seed-010",
+      "chunking-003",
+      "seed-010"
+    ]
+  },
+  {
+    "id": "Q04",
+    "question": "가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 105,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 6398.5,
+    "sources": [
+      "seed-007",
+      "seed-008",
+      "seed-008",
+      "seed-007",
+      "seed-018"
+    ]
+  },
+  {
+    "id": "Q05",
+    "question": "음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 134,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 2757.9,
+    "sources": [
+      "seed-008",
+      "seed-008",
+      "seed-007",
+      "seed-012",
+      "seed-007"
+    ]
+  },
+  {
+    "id": "Q06",
+    "question": "재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 150,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 3369.4,
+    "sources": [
+      "seed-009",
+      "seed-009",
+      "seed-005",
+      "seed-005",
+      "chunking-016"
+    ]
+  },
+  {
+    "id": "Q07",
+    "question": "여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 82,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 3087.8,
+    "sources": [
+      "seed-015",
+      "seed-015",
+      "seed-013",
+      "seed-013",
+      "seed-004"
+    ]
+  },
+  {
+    "id": "Q08",
+    "question": "운영체제에서 Context Switching은 왜 발생하는가?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 147,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 5837.2,
+    "sources": [
+      "seed-014",
+      "seed-014",
+      "seed-017",
+      "seed-017",
+      "seed-015"
+    ]
+  },
+  {
+    "id": "Q09",
+    "question": "가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 103,
+    "source_chunks": 5,
+    "unique_sources": 4,
+    "latency_ms": 4409.7,
+    "sources": [
+      "seed-016",
+      "seed-016",
+      "chunking-004",
+      "chunking-011",
+      "seed-001"
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "HTTPS 통신에서 TLS가 담당하는 역할은?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 86,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 3249.7,
+    "sources": [
+      "seed-019",
+      "seed-039",
+      "seed-039",
+      "seed-019",
+      "seed-024"
+    ]
+  },
+  {
+    "id": "Q11",
+    "question": "HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 175,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 3577.6,
+    "sources": [
+      "chunking-002",
+      "seed-023",
+      "seed-023",
+      "chunking-002",
+      "chunking-017"
+    ]
+  },
+  {
+    "id": "Q12",
+    "question": "MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 244,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 3638.4,
+    "sources": [
+      "seed-031",
+      "seed-032",
+      "seed-031",
+      "seed-032",
+      "chunking-009"
+    ]
+  },
+  {
+    "id": "Q13",
+    "question": "MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 82,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 2672.2,
+    "sources": [
+      "seed-032",
+      "seed-031",
+      "seed-032",
+      "seed-031",
+      "chunking-009"
+    ]
+  },
+  {
+    "id": "Q14",
+    "question": "RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 801,
+    "source_chunks": 5,
+    "unique_sources": 4,
+    "latency_ms": 4934.8,
+    "sources": [
+      "seed-033",
+      "chunking-006",
+      "chunking-006",
+      "seed-025",
+      "chunking-020"
+    ]
+  },
+  {
+    "id": "Q15",
+    "question": "RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 254,
+    "source_chunks": 5,
+    "unique_sources": 4,
+    "latency_ms": 4130.5,
+    "sources": [
+      "seed-034",
+      "seed-037",
+      "seed-025",
+      "seed-033",
+      "seed-034"
+    ]
+  },
+  {
+    "id": "Q16",
+    "question": "질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 307,
+    "source_chunks": 5,
+    "unique_sources": 4,
+    "latency_ms": 7048.1,
+    "sources": [
+      "seed-026",
+      "seed-038",
+      "seed-036",
+      "seed-035",
+      "seed-036"
+    ]
+  },
+  {
+    "id": "Q17",
+    "question": "임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 206,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 2888.8,
+    "sources": [
+      "seed-035",
+      "seed-036",
+      "seed-036",
+      "seed-035",
+      "seed-026"
+    ]
+  },
+  {
+    "id": "Q18",
+    "question": "RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 175,
+    "source_chunks": 5,
+    "unique_sources": 4,
+    "latency_ms": 5920.5,
+    "sources": [
+      "seed-027",
+      "seed-027",
+      "seed-037",
+      "seed-025",
+      "seed-033"
+    ]
+  },
+  {
+    "id": "Q19",
+    "question": "MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 135,
+    "source_chunks": 5,
+    "unique_sources": 4,
+    "latency_ms": 3190.7,
+    "sources": [
+      "seed-028",
+      "seed-028",
+      "seed-022",
+      "seed-030",
+      "seed-020"
+    ]
+  },
+  {
+    "id": "Q20",
+    "question": "일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?",
+    "status": 200,
+    "insufficient": false,
+    "reason": "",
+    "answer_len": 198,
+    "source_chunks": 5,
+    "unique_sources": 3,
+    "latency_ms": 3724.3,
+    "sources": [
+      "seed-029",
+      "seed-029",
+      "seed-027",
+      "seed-028",
+      "seed-028"
+    ]
+  },
+  {
+    "id": "Q21",
+    "question": "오늘 서울 날씨는 어때?",
+    "status": 200,
+    "insufficient": true,
+    "reason": "최고 검색 점수가 0.15 미만입니다.",
+    "answer_len": 22,
+    "source_chunks": 5,
+    "unique_sources": 5,
+    "latency_ms": 2004.4,
+    "sources": [
+      "chunking-017",
+      "chunking-002",
+      "chunking-004",
+      "chunking-003",
+      "chunking-010"
+    ]
+  },
+  {
+    "id": "Q22",
+    "question": "김치찌개를 맛있게 끓이는 방법은?",
+    "status": 200,
+    "insufficient": true,
+    "reason": "최고 검색 점수가 0.15 미만입니다.",
+    "answer_len": 22,
+    "source_chunks": 5,
+    "unique_sources": 4,
+    "latency_ms": 1959.6,
+    "sources": [
+      "seed-034",
+      "chunking-006",
+      "seed-025",
+      "seed-033",
+      "chunking-006"
+    ]
+  },
+  {
+    "id": "Q23",
+    "question": "뉴욕 증시 마감 시황은 어떻게 됐어?",
+    "status": 200,
+    "insufficient": true,
+    "reason": "최고 검색 점수가 0.15 미만입니다.",
+    "answer_len": 22,
+    "source_chunks": 5,
+    "unique_sources": 4,
+    "latency_ms": 2185.4,
+    "sources": [
+      "chunking-019",
+      "chunking-011",
+      "chunking-011",
+      "seed-017",
+      "seed-023"
+    ]
+  }
+]

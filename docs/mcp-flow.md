@@ -16,49 +16,36 @@
 
 ## 흐름도
 
-stdio 방식 기준입니다. HTTP 방식에서는 두 가지만 달라집니다.
-
-- **1번이 없습니다.** 서버를 미리 켜 두고, 클라이언트는 URL로 접속만 합니다.
-- **통로가 다릅니다.** 요청은 stdin 대신 `POST /mcp`의 본문으로 가고, 응답은 stdout 대신 HTTP 응답 본문으로 옵니다.
-
-나머지 흐름(`initialize` → `tools/list` → 모델의 결정 → `tools/call` → 검증과 재호출)은 같습니다.
+**모델은 결정하고, 클라이언트는 전달하고, 서버는 실행합니다.** 모델과 서버는 서로 직접 만나지 않고, 항상 클라이언트를 거칩니다.
 
 ```mermaid
-sequenceDiagram
-    autonumber
-    participant U as 사용자
-    participant M as AI 모델
-    participant C as 클라이언트
-    participant S as MCP 서버
-    participant B as 게시판<br/>(services · DB)
-
-    Note over C,S: ① 연결할 때 한 번
-    C->>S: 서버 실행 (python app/mcp_server.py)
-    C->>S: initialize 요청 (stdin)
-    S-->>C: 서버 이름 · 버전 · 지원 기능 · instructions (stdout)
-    C->>S: initialized 알림 (응답 없음)
-    C->>S: tools/list
-    S-->>C: 도구 3개의 이름 · 설명 · 입력 스키마 · annotations
-    Note over C: 도구 정보를 보관
-
-    Note over U,B: ② 질문할 때마다
-    U->>C: "코칭실 관련 글 찾아줘"
-    C->>M: 질문 + 보관해 둔 도구 정보 전체
-    M-->>C: search_posts를 {tags: ["코칭실"]}로 부를게
-    C->>S: tools/call (JSON-RPC)
-    S->>S: 입력값 검증 · 호출 로그(stderr)
-    alt 검증 통과
-        S->>B: posts.search_posts(...)
-        B-->>S: 글 목록
-        S-->>C: 결과 (isError: false)
-    else 검증 실패
-        S-->>C: isError: true + 고칠 방법
+flowchart TB
+    subgraph Once["① 연결할 때 한 번 (모델 없음)"]
+        direction LR
+        C1["클라이언트"] -- "서버 실행 → initialize<br/>→ tools/list" --> S1["MCP 서버"]
+        S1 -- "서버 정보 · 도구 설명서" --> C1
     end
-    C->>M: 도구 결과 전달
-    Note over M: 결과를 읽고 답하거나,<br/>값을 고쳐 다시 호출 (→ 9번으로)
-    M-->>C: 최종 답변
-    C->>U: 답변 표시
+
+    subgraph Every["② 질문할 때마다"]
+        direction LR
+        U(["사용자"]) --> C2["클라이언트<br/>(전달)"]
+        C2 -- "질문 + 도구 설명서" --> M["AI 모델<br/>(결정)"]
+        M -- "이 도구를 이 값으로" --> C2
+        C2 -- "tools/call" --> S2["MCP 서버<br/>(검증 · 실행)"]
+        S2 --> B[("게시판")]
+        S2 -- "결과 또는 isError" --> C2
+    end
+
+    Once ~~~ Every
 ```
+
+- **① 연결:** 클라이언트 앱이 켜질 때 스스로 합니다. 서버를 실행하고 인사(`initialize`)한 뒤, 도구 설명서(`tools/list`)를 받아 보관합니다. 모델은 아직 등장하지 않습니다.
+- **② 질문:** 클라이언트가 질문과 보관해 둔 도구 설명서를 모델에게 넘깁니다. 모델이 "이 도구를 이 값으로 부르자"고 정하면, 클라이언트가 `tools/call`로 서버에 전달합니다. 결과(또는 `isError`)는 다시 클라이언트를 거쳐 모델에게 갑니다. 모델은 결과를 보고 답하거나, 값을 고쳐 다시 부릅니다.
+
+stdio 방식 기준입니다. HTTP 방식에서는 두 가지만 달라집니다.
+
+- **서버 실행 단계가 없습니다.** 서버를 미리 켜 두고, 클라이언트는 URL로 접속만 합니다.
+- **통로가 다릅니다.** 요청은 stdin 대신 `POST /mcp`의 본문으로 가고, 응답은 stdout 대신 HTTP 응답 본문으로 옵니다.
 
 ## ① 연결: 클라이언트 ↔ MCP 서버
 
@@ -98,6 +85,26 @@ HTTP 방식에서는 클라이언트가 서버를 실행하지 않습니다. 우
 - **파라미터를 만드는 건 AI 모델입니다.** "적절한 개수 가져와"라고 하면 모델이 `limit`의 설명과 범위(1~20, 기본값 10)를 보고 값을 고릅니다. 이유가 없으면 `limit`을 빼서 기본값이 쓰이기도 합니다.
 - **클라이언트는 모델의 결정을 JSON-RPC `tools/call`로 바꿔 보낼 뿐**입니다. 값을 고치거나 판단하지 않습니다.
 - 서버가 `isError: true`를 돌려주면 그 메시지가 모델에게 갑니다. 모델은 "고칠 방법"을 읽고 값을 고쳐 다시 부릅니다. 그래서 오류 메시지에는 무엇이 틀렸고 어떻게 고치면 되는지 적습니다.
+
+## 오류 처리 흐름
+
+도구 호출은 **문 두 개를 지나 실행**됩니다. 어디서 막히든 실패는 모델에게 "실패한 결과"로 돌아가고, 모델이 고칠 수 있는 실패에만 이유를 알려 줍니다.
+
+```mermaid
+flowchart LR
+    Call(["tools/call"]) --> G1["문 1<br/>SDK 검증<br/>(타입 · 범위)"]
+    G1 --> G2["문 2<br/>우리 검증<br/>(ToolError)"]
+    G2 --> Run["실행<br/>(services)"]
+    Run --> Ok(["성공 결과"])
+
+    G1 -. 막힘 .-> Fix(["실패 + 이유<br/>모델이 고쳐서 재호출"])
+    G2 -. 막힘 .-> Fix
+    Run -. 예상 못 한 예외 .-> Hide(["실패, 이유는 숨김<br/>원인은 stderr 로그에"])
+```
+
+- **고칠 수 있는 실패** → 이유를 말해 줍니다. 모델이 값을 고쳐 다시 부릅니다.
+- **고칠 수 없는 실패** → 이유를 숨기고 로그에만 남깁니다. 내부 정보를 지키기 위해서입니다.
+- **둘 다 연결 오류가 아니라 `isError: true`인 결과**입니다. 연결이나 형식이 깨진 경우(프로토콜 오류)만 클라이언트 선에서 처리됩니다.
 
 ## 도구 정의 읽는 법: `search_posts`
 

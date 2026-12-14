@@ -1,0 +1,126 @@
+"""게시판 MCP 서버입니다. Claude 같은 MCP 클라이언트가 게시판 글을 찾고 읽을 수 있게 도구를 내줍니다.
+
+실행: python app/mcp_server.py
+클라이언트가 이 명령으로 서버를 하위 프로세스로 띄우고 stdin/stdout으로 JSON-RPC를 주고받습니다(stdio).
+그래서 stdout에는 아무것도 print하면 안 됩니다. 로그는 모두 stderr로 보냅니다.
+"""
+
+import logging
+import time
+from datetime import date
+from typing import Annotated
+
+from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
+from pydantic import Field
+
+from services import posts
+from services.rag import DUPLICATE_DISTANCE, find_similar_posts
+
+# logging은 기본으로 stderr에 씁니다. 클라이언트가 이 로그를 따로 보여 주거나 파일로 남깁니다.
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [board-mcp] %(message)s")
+log = logging.getLogger("board-mcp")
+
+PREVIEW_LENGTH = 200  # 검색 결과에 보여 줄 본문 앞부분 글자 수. 전체 본문은 get_post로 읽습니다.
+READ_ONLY = ToolAnnotations(readOnlyHint=True)  # 세 도구 모두 게시판을 바꾸지 않는다고 클라이언트에 알립니다.
+
+mcp = MCPServer(
+    "jungle-board",
+    instructions=(
+        "크래프톤 정글 생활을 다루는 게시판입니다. "
+        "글을 찾을 때는 search_posts, 글 전체와 댓글을 읽을 때는 get_post, "
+        "새 글을 쓰기 전에 비슷한 글이 있는지 볼 때는 detect_duplicate를 쓰세요."
+    ),
+)
+
+
+def log_call(name, started, **details):
+    # 어떤 도구를 어떤 값으로 불렀고 얼마나 걸렸는지 남깁니다.
+    values = " ".join(f"{key}={value}" for key, value in details.items())
+    log.info("%s %s (%.0fms)", name, values, (time.perf_counter() - started) * 1000)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def search_posts(
+    keyword: Annotated[str | None, Field(description="제목이나 본문에 들어 있는 글자. 대소문자는 구분하지 않습니다.")] = None,
+    tags: Annotated[list[str] | None, Field(description="이 태그를 모두 가진 글만 찾습니다. 예: [\"코칭실\", \"예약\"]")] = None,
+    start_date: Annotated[date | None, Field(description="이 날짜부터 쓴 글 (YYYY-MM-DD, 그날 포함)")] = None,
+    end_date: Annotated[date | None, Field(description="이 날짜까지 쓴 글 (YYYY-MM-DD, 그날 포함)")] = None,
+    limit: Annotated[int, Field(ge=1, le=posts.SEARCH_LIMIT, description="돌려받을 최대 글 개수")] = 10,
+) -> dict:
+    """키워드, 태그, 기간으로 게시글을 찾아 최신 글부터 돌려줍니다.
+
+    준 조건만 쓰고, 여러 조건을 주면 모두 맞는 글만 찾습니다. 조건을 하나도 주지 않으면 최신 글 목록입니다.
+    키워드는 글자가 그대로 들어 있어야 찾습니다. 결과의 본문은 앞부분만 있으니 전체는 get_post로 읽으세요.
+    """
+    started = time.perf_counter()
+    keyword = keyword.strip() if keyword else None
+    tags = [tag.strip() for tag in tags or [] if tag.strip()]
+    if start_date and end_date and start_date > end_date:
+        raise ToolError(f"start_date({start_date})가 end_date({end_date})보다 늦습니다. 두 날짜를 바꿔서 다시 호출하세요.")
+
+    found = posts.search_posts(keyword, tags, start_date, end_date, limit)
+    log_call("search_posts", started, keyword=keyword, tags=tags, start=start_date, end=end_date, found=len(found))
+    return {
+        "count": len(found),
+        "posts": [
+            {
+                "post_id": post["_id"],
+                "title": post["title"],
+                "author": post["author"],
+                "tags": post["tags"],
+                "created_at": post["created_at"],
+                "preview": post["content"][:PREVIEW_LENGTH],
+            }
+            for post in found
+        ],
+    }
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_post(
+    post_id: Annotated[str, Field(description="search_posts나 detect_duplicate 결과에 있는 post_id (24자리)")],
+) -> dict:
+    """게시글 ID로 글의 본문 전체와 댓글을 돌려줍니다. 댓글은 먼저 쓴 것부터 옵니다."""
+    started = time.perf_counter()
+    if posts.to_object_id(post_id) is None:
+        raise ToolError(f"post_id '{post_id}'는 형식이 틀렸습니다. search_posts 결과의 post_id(24자리 16진수)를 그대로 넣으세요.")
+    post = posts.get_post(post_id)
+    if post is None:
+        raise ToolError(f"post_id '{post_id}'인 글이 없습니다. 지워졌을 수 있으니 search_posts로 다시 찾으세요.")
+    log_call("get_post", started, post_id=post_id, comments=len(post["comments"]))
+    post["post_id"] = post.pop("_id")  # 다른 도구와 같은 이름으로 맞춥니다.
+    return post
+
+
+@mcp.tool(annotations=READ_ONLY)
+def detect_duplicate(
+    title: Annotated[str, Field(min_length=1, description="새로 쓰려는 글의 제목")],
+    content: Annotated[str, Field(min_length=1, description="새로 쓰려는 글의 본문")],
+    count: Annotated[int, Field(ge=1, le=10, description="돌려받을 비슷한 글 개수")] = 3,
+) -> dict:
+    """새로 쓰려는 글과 뜻이 비슷한 기존 게시글을 찾아 중복인지 알려 줍니다.
+
+    distance는 0에 가까울수록 비슷합니다. duplicate가 true인 글은 같은 내용일 가능성이 높으니,
+    새 글을 쓰기 전에 get_post로 읽어 보고 그 글에 댓글을 다는 편이 나은지 판단하세요.
+    """
+    started = time.perf_counter()
+    if not title.strip() or not content.strip():
+        raise ToolError("title과 content에 공백이 아닌 글자를 넣어 주세요.")
+    try:
+        similar = find_similar_posts(title.strip(), content.strip(), count)
+    except Exception as error:
+        # Gemini 임베딩 호출 실패(키 오류, 한도 초과 등)입니다. 자세한 내용은 서버 로그에만 남깁니다.
+        log.exception("detect_duplicate 임베딩 실패")
+        raise ToolError("지금은 글을 비교할 수 없습니다(임베딩 API 오류). 잠시 후 다시 시도하세요.") from error
+    log_call("detect_duplicate", started, title=title[:30], duplicates=sum(post["duplicate"] for post in similar))
+    return {
+        "has_duplicate": any(post["duplicate"] for post in similar),
+        "threshold": DUPLICATE_DISTANCE,  # distance가 이보다 작으면 중복으로 봅니다.
+        "similar_posts": [{**post, "distance": round(post["distance"], 3)} for post in similar],
+    }
+
+
+if __name__ == "__main__":
+    mcp.run()  # 기본 전송 방식은 stdio입니다.

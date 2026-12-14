@@ -3,3 +3,4 @@ pymongo
 google-genai
 python-dotenv
 chromadb
+mcp>=2  # 2.x부터 FastMCP가 MCPServer로 바뀌었습니다.

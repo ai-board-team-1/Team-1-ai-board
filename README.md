@@ -36,6 +36,7 @@ app/
   db.py          # MongoDB 연결
   seed.py        # 더미 게시글 추가 스크립트
   index.py       # 게시글을 Chroma에 저장하는 스크립트
+  mcp_server.py  # 게시판 MCP 서버 (search_posts, get_post, detect_duplicate)
   services/      # 순수 로직 (게시글 CRUD, 검색, AI 질문 등)
   routes/        # JSON API 입구
   static/        # HTML, CSS, JS (화면)
@@ -62,3 +63,25 @@ python app/app.py
 브라우저에서 http://127.0.0.1:5001 을 열면 게시글 목록이 보입니다. 위쪽의 **실험실**에서 검색 결과와 Gemini가 참고한 청크를 확인할 수 있습니다.
 
 글과 댓글을 쓰거나 고치거나 지우면 서버가 검색 색인도 바로 고칩니다. 서버를 켠 채 `index.py`를 따로 실행했을 때만 서버를 다시 시작하세요. 켜져 있던 서버는 다른 프로세스가 바꾼 색인을 바로 알지 못합니다.
+
+## MCP 서버
+
+Claude 같은 MCP 클라이언트가 게시판을 직접 찾아 읽을 수 있게 도구 3개를 내줍니다. 세 도구 모두 게시판을 바꾸지 않습니다.
+
+| 도구 | 하는 일 |
+|---|---|
+| `search_posts` | 키워드, 태그, 기간으로 글 찾기 (최신 글부터, 본문은 앞부분만) |
+| `get_post` | 글 ID로 본문 전체와 댓글 읽기 |
+| `detect_duplicate` | 새로 쓰려는 글과 비슷한 기존 글 찾기 (임베딩 거리로 중복 판정) |
+
+클라이언트가 서버를 하위 프로세스로 띄우고 stdin/stdout으로 주고받습니다(stdio). Flask 서버를 켜지 않아도 되지만 MongoDB는 켜져 있어야 합니다. 프로젝트 폴더에서 실행하세요.
+
+```bash
+# Claude Code에 등록하기
+claude mcp add jungle-board -- .venv/bin/python app/mcp_server.py
+
+# MCP Inspector로 도구를 하나씩 불러 보기 (Node.js 필요)
+npx @modelcontextprotocol/inspector .venv/bin/python app/mcp_server.py
+```
+
+MCP 서버도 Flask 서버와 다른 프로세스입니다. MCP 서버를 켠 채 웹에서 글을 쓰면 `detect_duplicate`가 그 글을 못 볼 수 있으니 MCP 서버를 다시 시작하세요.

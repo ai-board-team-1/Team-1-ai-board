@@ -1,0 +1,2125 @@
+[
+  {
+    "id": "Q01",
+    "question": "함수 인자로 전달한 리스트를 함수 내부에서 수정하면 원본 리스트에도 반영되는 이유는?",
+    "relevant_seed_keys": [
+      "seed-004"
+    ],
+    "status": 200,
+    "latency_ms": 1828,
+    "answer": "함수 인자로 전달한 리스트를 함수 내부에서 수정할 때 원본 리스트에도 반영되는 이유는 \"리스트 객체 자체를 공유하기 때문에 내부 요소를 수정하면 호출한 쪽에서도 변경 결과가 보이기\" 때문입니다 [1].",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-004",
+      "seed-004",
+      "chunking-001",
+      "seed-001",
+      "seed-001"
+    ],
+    "source_titles": [
+      "Python 가변 객체와 불변 객체",
+      "Python 가변 객체와 불변 객체",
+      "Python의 얕은 복사와 깊은 복사 정리",
+      "Python 리스트와 튜플의 차이",
+      "Python 리스트와 튜플의 차이"
+    ],
+    "sources": [
+      {
+        "chunk_id": "a8d8db9ba98723924bfece141af0145e0e3f28eb06ecd486450584d895fcc04b",
+        "chunk_index": null,
+        "chunk_text": "리스트 객체 자체를 공유하기 때문에 내부 요소를 수정하면 호출한 쪽에서도 변경 결과가 보입니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857c",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.4349387100588096,
+        "seed_key": "seed-004",
+        "title": "Python 가변 객체와 불변 객체"
+      },
+      {
+        "chunk_id": "a30beef2f15ddd61a87bbfdcb5add2df47656cda45ed02067974e84747fca18f",
+        "chunk_index": null,
+        "chunk_text": "정수와 문자열은 불변 객체이고 리스트와 딕셔너리는 가변 객체라고 배웠습니다. 함수의 인자로 전달한 리스트를 함수 내부에서 수정하면 외부 변수에도 영향을 주는 이유가 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857c",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.41580915699861903,
+        "seed_key": "seed-004",
+        "title": "Python 가변 객체와 불변 객체"
+      },
+      {
+        "chunk_id": "89c3e1e1ae0fad1f9019cacec0cba920d0edac3bb8e0fb5d15a8f3f3b9187d8c",
+        "chunk_index": null,
+        "chunk_text": "## 얕은 복사란?\n얕은 복사(shallow copy)는 새로운 최상위 객체를 만들지만 내부에 있는 중첩 객체까지 새로 복사하지는 않는다. 따라서 원본과 복사본이 내부 객체를 함께 참조할 수 있다.\n\n```python\noriginal = [[1, 2], [3, 4]]\ncopied = original.copy()\n\ncopied[0][0] = 100\nprint(original)\n```\n\n최상위 리스트는 서로 다르지만 첫 번째 내부 리스트는 같은 객체이기 때문에 원본에도 변경이 반영된다.\n\n## 깊은 복사란?\n깊은 복사(deep copy)는 내부에 포함된 객체까지 재귀적으로 복사한다.\n\n```python\nimport copy\n\noriginal = [[1, 2], [3, 4]]\ncopied = copy.deepcopy(original)\n\ncopied[0][0] = 100\nprint(original)\n```\n\n중첩된 리스트나 딕셔너리를 독립적으로 수정해야 할 때 사용할 수 있다.\n\n## 선택 기준\n얕은 복사는 내부 객체를 공유해도 되는 경우에 적합하다. 깊은 복사는 중첩 객체의 변경이 원본에 영향을 주지 않아야 하는 경우에 적합하다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.27255480651611347,
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리"
+      },
+      {
+        "chunk_id": "2cb88b2aed0f90252af48a9c99dd0dd8947f4bd185dca4a7b7966e2c18c98a57",
+        "chunk_index": null,
+        "chunk_text": "데이터를 수정해야 한다면 리스트를 사용하고 변경하지 않을 데이터라면 튜플을 사용하면 됩니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8579",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.24256251994278322,
+        "seed_key": "seed-001",
+        "title": "Python 리스트와 튜플의 차이"
+      },
+      {
+        "chunk_id": "ee16f2aef2d4552411ce8f25eedca8cbbf22f37523fea20d8348ce659bebfae5",
+        "chunk_index": null,
+        "chunk_text": "리스트는 요소를 추가하거나 수정할 수 있는 가변 자료형이고 튜플은 생성 후 요소를 변경할 수 없는 불변 자료형입니다. 두 자료형의 사용 목적과 차이를 알고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8579",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.23043147905394581,
+        "seed_key": "seed-001",
+        "title": "Python 리스트와 튜플의 차이"
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는?",
+    "relevant_seed_keys": [
+      "seed-002",
+      "chunking-001"
+    ],
+    "status": 200,
+    "latency_ms": 1712,
+    "answer": "중첩 리스트를 얕은 복사한 뒤 내부 리스트를 수정하면 원본에도 영향을 주는 이유는 얕은 복사가 새로운 최상위 객체를 만들기는 하지만 \"내부에 있는 중첩 객체까지 새로 복사하지는 않\"고 \"원본과 복사본이 내부 객체를 함께 참조\"하기 때문입니다 [1]. \n\n구체적인 근거는 다음과 같습니다:\n- \"얕은 복사(shallow copy)는 새로운 최상위 객체를 만들지만 내부에 있는 중첩 객체까지 새로 복사하지는 않는다. 따라서 원본과 복사본이 내부 객체를 함께 참조할 수 있다.\" [1]\n- \"최상위 리스트는 서로 다르지만 첫 번째 내부 리스트는 같은 객체이기 때문에 원본에도 변경이 반영된다.\" [1]",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "chunking-001",
+      "seed-002",
+      "seed-002",
+      "chunking-001",
+      "seed-004"
+    ],
+    "source_titles": [
+      "Python의 얕은 복사와 깊은 복사 정리",
+      "Python 얕은 복사와 깊은 복사",
+      "Python 얕은 복사와 깊은 복사",
+      "Python의 얕은 복사와 깊은 복사 정리",
+      "Python 가변 객체와 불변 객체"
+    ],
+    "sources": [
+      {
+        "chunk_id": "89c3e1e1ae0fad1f9019cacec0cba920d0edac3bb8e0fb5d15a8f3f3b9187d8c",
+        "chunk_index": null,
+        "chunk_text": "## 얕은 복사란?\n얕은 복사(shallow copy)는 새로운 최상위 객체를 만들지만 내부에 있는 중첩 객체까지 새로 복사하지는 않는다. 따라서 원본과 복사본이 내부 객체를 함께 참조할 수 있다.\n\n```python\noriginal = [[1, 2], [3, 4]]\ncopied = original.copy()\n\ncopied[0][0] = 100\nprint(original)\n```\n\n최상위 리스트는 서로 다르지만 첫 번째 내부 리스트는 같은 객체이기 때문에 원본에도 변경이 반영된다.\n\n## 깊은 복사란?\n깊은 복사(deep copy)는 내부에 포함된 객체까지 재귀적으로 복사한다.\n\n```python\nimport copy\n\noriginal = [[1, 2], [3, 4]]\ncopied = copy.deepcopy(original)\n\ncopied[0][0] = 100\nprint(original)\n```\n\n중첩된 리스트나 딕셔너리를 독립적으로 수정해야 할 때 사용할 수 있다.\n\n## 선택 기준\n얕은 복사는 내부 객체를 공유해도 되는 경우에 적합하다. 깊은 복사는 중첩 객체의 변경이 원본에 영향을 주지 않아야 하는 경우에 적합하다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.5356184230555534,
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리"
+      },
+      {
+        "chunk_id": "3384eaab195b5e788de49f74fd01568668d33339b352aa346c9cbe9900d91111",
+        "chunk_index": null,
+        "chunk_text": "얕은 복사는 내부 객체의 참조를 공유할 수 있고 깊은 복사는 내부 객체까지 재귀적으로 복사합니다. 중첩 리스트에서 두 방식의 차이가 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857a",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.43869604469201323,
+        "seed_key": "seed-002",
+        "title": "Python 얕은 복사와 깊은 복사"
+      },
+      {
+        "chunk_id": "ab290e6193f342cbe2a9c8382c025ccfd28c2228abb06a4afda617d11008b607",
+        "chunk_index": null,
+        "chunk_text": "copy 모듈의 copy와 deepcopy를 중첩 리스트로 비교해 보세요.",
+        "post_id": "6b1bd1cf6860c3fcc30f857a",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.37306793970056634,
+        "seed_key": "seed-002",
+        "title": "Python 얕은 복사와 깊은 복사"
+      },
+      {
+        "chunk_id": "74ff52d732de54a5637ae9967194e81e2686b9e0a17e1ba3ff1988b988c2aec7",
+        "chunk_index": null,
+        "chunk_text": "딕셔너리 안에 리스트가 있는 경우에도 같은 원리가 적용되나요?",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b2",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.32117105190465756,
+        "seed_key": "chunking-001",
+        "title": "Python의 얕은 복사와 깊은 복사 정리"
+      },
+      {
+        "chunk_id": "a8d8db9ba98723924bfece141af0145e0e3f28eb06ecd486450584d895fcc04b",
+        "chunk_index": null,
+        "chunk_text": "리스트 객체 자체를 공유하기 때문에 내부 요소를 수정하면 호출한 쪽에서도 변경 결과가 보입니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857c",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.315093657906991,
+        "seed_key": "seed-004",
+        "title": "Python 가변 객체와 불변 객체"
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면 실행 시간은 어떻게 증가하는가?",
+    "relevant_seed_keys": [
+      "seed-003"
+    ],
+    "status": 200,
+    "latency_ms": 1419,
+    "answer": "시간 복잡도가 O(n log n)인 알고리즘에서 입력 크기가 증가하면, \"입력 크기 n이 커질 때 실행 시간이 n log n 비율로 늘어난다\" [1]. 구체적으로 \"n이 2배가 되면 대략 2배 정도로 늘지만, 로그 항 때문에 정확한 2배보다 조금 더 늘 수 있다\" [1].",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-003",
+      "seed-003",
+      "seed-010",
+      "chunking-003",
+      "seed-010"
+    ],
+    "source_titles": [
+      "시간 복잡도 O(n log n)의 의미",
+      "시간 복잡도 O(n log n)의 의미",
+      "이진 탐색의 조건과 시간 복잡도",
+      "이진 탐색의 동작 원리와 경계 조건",
+      "이진 탐색의 조건과 시간 복잡도"
+    ],
+    "sources": [
+      {
+        "chunk_id": "880207a0713ae494f0902f3475b3e57ff92663b924111c3132f5b9667ee2f560",
+        "chunk_index": null,
+        "chunk_text": "O(n log n)은 입력 크기 n이 커질 때 실행 시간이 n log n 비율로 늘어난다는 뜻이야. n이 2배가 되면 대략 2배 정도로 늘지만, 로그 항 때문에 정확한 2배보다 조금 더 늘 수 있어. 병합 정렬과 힙 정렬은 배열을 나누어 정렬한 뒤 합치기 때문에 이 복잡도가 나와. 참고로 O(n)은 약 2배, O(log n)은 약 1단계만 늘어나는 식이야.",
+        "post_id": "6b1bd1cf6860c3fcc30f857b",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.6706235149769495,
+        "seed_key": "seed-003",
+        "title": "시간 복잡도 O(n log n)의 의미"
+      },
+      {
+        "chunk_id": "a6430752075f2f508c2bb87cb4aa6c7d867366200ea39ce95dfb53225274be36",
+        "chunk_index": null,
+        "chunk_text": "알고리즘을 공부하면서 O(n), O(log n), O(n log n)이라는 시간 복잡도를 접했습니다. 입력 데이터가 증가할 때 각 복잡도의 실행 시간이 어떻게 달라지는지 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857b",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.6466546530758351,
+        "seed_key": "seed-003",
+        "title": "시간 복잡도 O(n log n)의 의미"
+      },
+      {
+        "chunk_id": "0af2d1f89267d2cc4a2b5e382f6afa86485c4131995c9420d8fa6cad29cf8dd0",
+        "chunk_index": null,
+        "chunk_text": "탐색 범위가 매번 절반으로 줄어들기 때문에 시간 복잡도는 O(log n)입니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8582",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.32882874964756803,
+        "seed_key": "seed-010",
+        "title": "이진 탐색의 조건과 시간 복잡도"
+      },
+      {
+        "chunk_id": "ebf4529cf2dd8696edb12e403eb8cd692921d70d38bc31c2c591f3a93847bd75",
+        "chunk_index": null,
+        "chunk_text": "목표 값이 존재하지 않으면 탐색 범위가 좁아지다가 반복문이 종료되고 -1을 반환한다.\n\n## 시간 복잡도\n매 반복마다 탐색 범위가 절반으로 줄어들기 때문에 시간 복잡도는 O(log N)이다.\n\n단, 정렬되지 않은 배열에 이진 탐색을 적용하면 올바른 결과를 보장할 수 없다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b4",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.2733073521300657,
+        "seed_key": "chunking-003",
+        "title": "이진 탐색의 동작 원리와 경계 조건"
+      },
+      {
+        "chunk_id": "54d987a7fa88442ef3310ed32a9275715167bc5ab745fd2c8e21f9c5c89352b9",
+        "chunk_index": null,
+        "chunk_text": "이진 탐색은 탐색 범위를 절반씩 줄이는 알고리즘입니다. 정렬된 데이터가 필요한 이유와 left, right, mid를 갱신하는 방법이 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8582",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.17288492541425615,
+        "seed_key": "seed-010",
+        "title": "이진 탐색의 조건과 시간 복잡도"
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "question": "가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은?",
+    "relevant_seed_keys": [
+      "seed-007"
+    ],
+    "status": 200,
+    "latency_ms": 1361,
+    "answer": "가중치가 없는 그래프에서 최단 경로를 찾을 때 사용하는 알고리즘은 BFS입니다 [1]. \n\n관련 근거:\n> \"무가중치 그래프에서 최단 경로를 구할 때 BFS를 사용할 수 있습니다.\" [1]",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-007",
+      "seed-008",
+      "seed-008",
+      "seed-007",
+      "seed-018"
+    ],
+    "source_titles": [
+      "DFS와 BFS의 탐색 순서",
+      "다익스트라 알고리즘과 음수 가중치",
+      "다익스트라 알고리즘과 음수 가중치",
+      "DFS와 BFS의 탐색 순서",
+      "CPU 스케줄링 알고리즘 비교"
+    ],
+    "sources": [
+      {
+        "chunk_id": "b9edc105c178f70f1095a27c7c8264b23c0778b22caf4ef574438b056b41c5c5",
+        "chunk_index": null,
+        "chunk_text": "무가중치 그래프에서 최단 경로를 구할 때 BFS를 사용할 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857f",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.5046058019089907,
+        "seed_key": "seed-007",
+        "title": "DFS와 BFS의 탐색 순서"
+      },
+      {
+        "chunk_id": "aa8b3c2cb127b252d9c9ed3d462a3750ade89be433a388a06231244f62e2ed3a",
+        "chunk_index": null,
+        "chunk_text": "다익스트라 알고리즘은 현재까지 발견한 최단 거리가 가장 짧은 노드를 선택합니다. 음수 가중치가 존재하면 이 방식이 올바른 최단 거리를 보장하지 못하는 이유가 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8580",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.40364806509773415,
+        "seed_key": "seed-008",
+        "title": "다익스트라 알고리즘과 음수 가중치"
+      },
+      {
+        "chunk_id": "58089abe8fdeb9a8b4bc009a0b5640d15d6a1c8e7b10e97b1f95523c1eb7058a",
+        "chunk_index": null,
+        "chunk_text": "음수 간선이 있는 그래프에서는 벨만-포드 알고리즘을 고려할 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8580",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.3389874604886177,
+        "seed_key": "seed-008",
+        "title": "다익스트라 알고리즘과 음수 가중치"
+      },
+      {
+        "chunk_id": "7517db4cf9a3d51158d8d6a5c3d6ce720adb702fbc0a5c94899021fbfa8e93b3",
+        "chunk_index": null,
+        "chunk_text": "DFS는 깊이를 우선으로 탐색하고 BFS는 가까운 노드부터 탐색합니다. 각각 스택과 큐를 사용하는 이유와 적합한 문제 유형이 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857f",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.16410797310066574,
+        "seed_key": "seed-007",
+        "title": "DFS와 BFS의 탐색 순서"
+      },
+      {
+        "chunk_id": "9ce08f08dec335bfa50cbca3deecff7782e950235f2931961f21ab48ee39e73d",
+        "chunk_index": null,
+        "chunk_text": "Round Robin은 시간 할당량을 사용해 프로세스에 CPU를 번갈아 할당합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f858a",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.15568236394213797,
+        "seed_key": "seed-018",
+        "title": "CPU 스케줄링 알고리즘 비교"
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "question": "음수 가중치가 있는 그래프에서 다익스트라 알고리즘을 사용하면 문제가 발생하는 이유와 대안은?",
+    "relevant_seed_keys": [
+      "seed-008"
+    ],
+    "status": 200,
+    "latency_ms": 1610,
+    "answer": "제공된 문서에 따르면, 음수 가중치가 존재할 경우 다익스트라 알고리즘이 올바른 최단 거리를 보장하지 못하는 이유는 \"현재까지 발견한 최단 거리가 가장 짧은 노드를 선택\"하는 방식 때문입니다 [2]. \n\n이러한 경우에 대한 대안으로는 \"음수 간선이 있는 그래프에서는 벨만-포드 알고리즘을 고려할 수 있습니다\" [1].",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-008",
+      "seed-008",
+      "seed-007",
+      "seed-012",
+      "seed-007"
+    ],
+    "source_titles": [
+      "다익스트라 알고리즘과 음수 가중치",
+      "다익스트라 알고리즘과 음수 가중치",
+      "DFS와 BFS의 탐색 순서",
+      "그리디 알고리즘은 항상 최적해를 보장할까?",
+      "DFS와 BFS의 탐색 순서"
+    ],
+    "sources": [
+      {
+        "chunk_id": "58089abe8fdeb9a8b4bc009a0b5640d15d6a1c8e7b10e97b1f95523c1eb7058a",
+        "chunk_index": null,
+        "chunk_text": "음수 간선이 있는 그래프에서는 벨만-포드 알고리즘을 고려할 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8580",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.5614238501085987,
+        "seed_key": "seed-008",
+        "title": "다익스트라 알고리즘과 음수 가중치"
+      },
+      {
+        "chunk_id": "aa8b3c2cb127b252d9c9ed3d462a3750ade89be433a388a06231244f62e2ed3a",
+        "chunk_index": null,
+        "chunk_text": "다익스트라 알고리즘은 현재까지 발견한 최단 거리가 가장 짧은 노드를 선택합니다. 음수 가중치가 존재하면 이 방식이 올바른 최단 거리를 보장하지 못하는 이유가 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8580",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.543007396061409,
+        "seed_key": "seed-008",
+        "title": "다익스트라 알고리즘과 음수 가중치"
+      },
+      {
+        "chunk_id": "b9edc105c178f70f1095a27c7c8264b23c0778b22caf4ef574438b056b41c5c5",
+        "chunk_index": null,
+        "chunk_text": "무가중치 그래프에서 최단 경로를 구할 때 BFS를 사용할 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857f",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.18782392973863893,
+        "seed_key": "seed-007",
+        "title": "DFS와 BFS의 탐색 순서"
+      },
+      {
+        "chunk_id": "919dae1c2483bea202219eb0abcb4247ae7221370a117965005e3c961b00d944",
+        "chunk_index": null,
+        "chunk_text": "모든 문제에서 최적해를 보장하지 않으므로 탐욕 선택 속성과 최적 부분 구조를 확인해야 합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8584",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.13960692328458058,
+        "seed_key": "seed-012",
+        "title": "그리디 알고리즘은 항상 최적해를 보장할까?"
+      },
+      {
+        "chunk_id": "7517db4cf9a3d51158d8d6a5c3d6ce720adb702fbc0a5c94899021fbfa8e93b3",
+        "chunk_index": null,
+        "chunk_text": "DFS는 깊이를 우선으로 탐색하고 BFS는 가까운 노드부터 탐색합니다. 각각 스택과 큐를 사용하는 이유와 적합한 문제 유형이 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857f",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.09171222817148725,
+        "seed_key": "seed-007",
+        "title": "DFS와 BFS의 탐색 순서"
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "question": "재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은?",
+    "relevant_seed_keys": [
+      "seed-009"
+    ],
+    "status": 200,
+    "latency_ms": 1615,
+    "answer": "재귀 함수에서 동일한 계산이 반복되는 문제를 줄이는 방법은 이미 계산한 결과를 저장해 두었다가 같은 입력이 들어오면 재사용하는 \"메모이제이션\"을 사용하는 것입니다 [1, 3].\n\n관련 근거:\n- \"피보나치 수열을 단순 재귀로 구현하면 같은 계산이 반복됩니다. 메모이제이션이 중복 계산을 줄이는 원리와 동적 계획법의 관계를 알고 싶습니다.\" [1]\n- \"이미 계산한 결과를 저장해 두었다가 같은 입력이 들어오면 재사용하는 방식입니다.\" [3]",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-009",
+      "seed-005",
+      "seed-009",
+      "seed-005",
+      "chunking-016"
+    ],
+    "source_titles": [
+      "동적 계획법과 메모이제이션",
+      "재귀 함수의 종료 조건과 호출 스택",
+      "동적 계획법과 메모이제이션",
+      "재귀 함수의 종료 조건과 호출 스택",
+      "긴 본문과 코드 블록을 함께 다루는 청킹 설계"
+    ],
+    "sources": [
+      {
+        "chunk_id": "7894ee70ef47177491f63c23d61c1ca58783baf569f45f579772f41513a266bb",
+        "chunk_index": null,
+        "chunk_text": "피보나치 수열을 단순 재귀로 구현하면 같은 계산이 반복됩니다. 메모이제이션이 중복 계산을 줄이는 원리와 동적 계획법의 관계를 알고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8581",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.36231198704686507,
+        "seed_key": "seed-009",
+        "title": "동적 계획법과 메모이제이션"
+      },
+      {
+        "chunk_id": "865395a78abd9dcb091635b1596dfe1af54bee1c7fc43fa78d137e10d103c0ad",
+        "chunk_index": null,
+        "chunk_text": "재귀 함수는 자기 자신을 다시 호출하는 함수입니다. 종료 조건이 없으면 호출이 계속 쌓이는 이유와 호출 스택 및 RecursionError의 관계를 알고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857d",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.27684877012689774,
+        "seed_key": "seed-005",
+        "title": "재귀 함수의 종료 조건과 호출 스택"
+      },
+      {
+        "chunk_id": "a10333e664038d9b8ef0e87685b9cd0f4c133aa35e53c5ffbdd60f6f7c83b277",
+        "chunk_index": null,
+        "chunk_text": "이미 계산한 결과를 저장해 두었다가 같은 입력이 들어오면 재사용하는 방식입니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8581",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.2764448823494958,
+        "seed_key": "seed-009",
+        "title": "동적 계획법과 메모이제이션"
+      },
+      {
+        "chunk_id": "4789b5982a97db461983275e8a511e29fb05c57e7b33f62e2549e8b2abc69282",
+        "chunk_index": null,
+        "chunk_text": "재귀 호출마다 스택 프레임이 생성되므로 호출이 과도하게 쌓이면 재귀 깊이 제한에 도달합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857d",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.2594610973963792,
+        "seed_key": "seed-005",
+        "title": "재귀 함수의 종료 조건과 호출 스택"
+      },
+      {
+        "chunk_id": "b886e4fc81f8aa79222bfd11268e22508ac2f50d2bed992af5e2e4dadd7b2b49",
+        "chunk_index": null,
+        "chunk_text": "## 긴 구조 단위의 재귀적 분할\n소제목 아래에 긴 설명이 있거나 코드 블록이 목표 토큰 수를 크게 초과하면 해당 구조 단위만 재귀적으로 분할한다.\n\n우선 문단 경계를 확인하고 문단 내부가 여전히 길면 문장 경계를 활용한다.\n\n코드라면 함수나 클래스, 논리적으로 독립된 블록을 우선 고려한다.\n\n## 분할 시 주의할 점\n코드 블록을 무조건 줄 단위로 나누면 함수의 선언부와 본문이 분리될 수 있다.\n\n설명 문단도 문장 중간에서 끊으면 지시 대상이나 원인과 결과가 분리될 수 있다.\n\n따라서 토큰 수 제한뿐 아니라 의미 단위 보존 여부를 함께 확인해야 한다.\n\n## 검증\n최종 청크를 원래 순서대로 결합했을 때 원문이 복원되는지, 코드 펜스와 문단이 누락되지 않았는지 확인한다.\n\n청크마다 원본 게시글 ID, 구조 경로, 순서 번호를 저장하면 추적이 가능하다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c1",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.16451643176819414,
+        "seed_key": "chunking-016",
+        "title": "긴 본문과 코드 블록을 함께 다루는 청킹 설계"
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "question": "여러 스레드가 공유 변수에 동시에 접근하면 어떤 문제가 발생할 수 있는가?",
+    "relevant_seed_keys": [
+      "seed-015"
+    ],
+    "status": 200,
+    "latency_ms": 1311,
+    "answer": "여러 스레드가 같은 변수에 동시에 접근하면 \"예상하지 못한 결과가 발생할 수 있습니다\" [1].\n\n사용된 근거:\n[1]",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-015",
+      "seed-015",
+      "seed-013",
+      "seed-013",
+      "seed-004"
+    ],
+    "source_titles": [
+      "스레드의 공유 자원과 경쟁 상태",
+      "스레드의 공유 자원과 경쟁 상태",
+      "프로세스와 스레드의 차이",
+      "프로세스와 스레드의 차이",
+      "Python 가변 객체와 불변 객체"
+    ],
+    "sources": [
+      {
+        "chunk_id": "b6e0695f71b1834ad75af2685d6e6705ed6424bb5da502c6fa4202f3aa7c8199",
+        "chunk_index": null,
+        "chunk_text": "여러 스레드가 같은 변수에 동시에 접근하면 예상하지 못한 결과가 발생할 수 있습니다. 경쟁 상태가 발생하는 조건과 뮤텍스의 역할을 알고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8587",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.5769914251576022,
+        "seed_key": "seed-015",
+        "title": "스레드의 공유 자원과 경쟁 상태"
+      },
+      {
+        "chunk_id": "faf65cec5258e268e77a1d38347fcf6f963caad673140b9f0482141709705b0b",
+        "chunk_index": null,
+        "chunk_text": "공유 자원에 접근하는 임계 영역을 뮤텍스로 보호할 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8587",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.39321418083660525,
+        "seed_key": "seed-015",
+        "title": "스레드의 공유 자원과 경쟁 상태"
+      },
+      {
+        "chunk_id": "04b0a8e729fb029b8654056affdc9f58820f7f39e078630523d407bf3c905f40",
+        "chunk_index": null,
+        "chunk_text": "스레드는 같은 프로세스의 코드, 데이터, 힙 영역을 공유하고 스택은 개별적으로 가집니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8585",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.2996314224934006,
+        "seed_key": "seed-013",
+        "title": "프로세스와 스레드의 차이"
+      },
+      {
+        "chunk_id": "bcc38ca777298d4feb1209ebbc74fe016bd26568c78338ba001cab238f95232f",
+        "chunk_index": null,
+        "chunk_text": "프로세스는 실행 중인 프로그램이고 스레드는 프로세스 내부의 실행 흐름입니다. 메모리 공간을 공유하는 범위와 자원 관리 측면의 차이가 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8585",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.2327193308865192,
+        "seed_key": "seed-013",
+        "title": "프로세스와 스레드의 차이"
+      },
+      {
+        "chunk_id": "a8d8db9ba98723924bfece141af0145e0e3f28eb06ecd486450584d895fcc04b",
+        "chunk_index": null,
+        "chunk_text": "리스트 객체 자체를 공유하기 때문에 내부 요소를 수정하면 호출한 쪽에서도 변경 결과가 보입니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f857c",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.205249393979799,
+        "seed_key": "seed-004",
+        "title": "Python 가변 객체와 불변 객체"
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "question": "운영체제에서 Context Switching은 왜 발생하는가?",
+    "relevant_seed_keys": [
+      "seed-014"
+    ],
+    "status": 200,
+    "latency_ms": 1737,
+    "answer": "운영체제에서 Context Switching(문맥 교환)은 **CPU가 실행 중인 프로세스나 스레드를 바꿀 때** 발생합니다 [1]. 또한, **중단된 작업을 나중에 이어서 실행하기 위해** 현재 실행 상태를 저장하고 복원하는 과정에서 발생합니다 [2]. \n\n관련 문장 인용:\n- \"CPU가 실행 중인 프로세스나 스레드를 바꿀 때 문맥 교환이 발생합니다.\" [1]\n- \"중단된 작업을 나중에 이어서 실행하기 위해 현재 실행 상태를 저장하고 복원합니다.\" [2]",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-014",
+      "seed-014",
+      "seed-017",
+      "seed-017",
+      "seed-015"
+    ],
+    "source_titles": [
+      "문맥 교환(Context Switching)이란?",
+      "문맥 교환(Context Switching)이란?",
+      "교착 상태가 발생하는 네 가지 조건",
+      "교착 상태가 발생하는 네 가지 조건",
+      "스레드의 공유 자원과 경쟁 상태"
+    ],
+    "sources": [
+      {
+        "chunk_id": "ee9a15dec8d9a8a52941b133123c8caee829eb7244ec7118267f5ffa35877d5f",
+        "chunk_index": null,
+        "chunk_text": "CPU가 실행 중인 프로세스나 스레드를 바꿀 때 문맥 교환이 발생합니다. 레지스터와 프로그램 카운터를 저장하고 복원하는 이유가 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8586",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.5195071826606404,
+        "seed_key": "seed-014",
+        "title": "문맥 교환(Context Switching)이란?"
+      },
+      {
+        "chunk_id": "d08f905cd71cffedf281e43358b91abd0b05a693b1de3fb1d6ac0e1316a7983a",
+        "chunk_index": null,
+        "chunk_text": "중단된 작업을 나중에 이어서 실행하기 위해 현재 실행 상태를 저장하고 복원합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8586",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.42158528682011587,
+        "seed_key": "seed-014",
+        "title": "문맥 교환(Context Switching)이란?"
+      },
+      {
+        "chunk_id": "553120743d2c77461296f598c2f40fa12a1e4e97d758309eea40497e99e20c7d",
+        "chunk_index": null,
+        "chunk_text": "네 가지 조건이 동시에 성립해야 교착 상태가 발생할 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8589",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.2283575140017655,
+        "seed_key": "seed-017",
+        "title": "교착 상태가 발생하는 네 가지 조건"
+      },
+      {
+        "chunk_id": "f65b50d7db76c36368d8d3b713100b53bf960c5a41157e819ee3525416ef9cc3",
+        "chunk_index": null,
+        "chunk_text": "교착 상태는 여러 프로세스가 서로 자원을 기다리며 진행하지 못하는 상태입니다. 상호 배제, 점유와 대기, 비선점, 순환 대기의 의미를 정리하고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8589",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.22317417764224082,
+        "seed_key": "seed-017",
+        "title": "교착 상태가 발생하는 네 가지 조건"
+      },
+      {
+        "chunk_id": "b6e0695f71b1834ad75af2685d6e6705ed6424bb5da502c6fa4202f3aa7c8199",
+        "chunk_index": null,
+        "chunk_text": "여러 스레드가 같은 변수에 동시에 접근하면 예상하지 못한 결과가 발생할 수 있습니다. 경쟁 상태가 발생하는 조건과 뮤텍스의 역할을 알고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8587",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.21222358291936028,
+        "seed_key": "seed-015",
+        "title": "스레드의 공유 자원과 경쟁 상태"
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "question": "가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는?",
+    "relevant_seed_keys": [
+      "seed-016"
+    ],
+    "status": 200,
+    "latency_ms": 1932,
+    "answer": "가상 주소와 물리 주소의 대응 관계를 관리하는 자료구조는 페이지 테이블입니다 [1]. \n\n근거가 되는 문장은 다음과 같습니다:\n- \"페이지 테이블은 가상 페이지와 물리 프레임의 대응 관계를 관리합니다.\" [1]",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-016",
+      "seed-016",
+      "chunking-004",
+      "chunking-011",
+      "seed-001"
+    ],
+    "source_titles": [
+      "가상 메모리와 페이지 테이블",
+      "가상 메모리와 페이지 테이블",
+      "데이터베이스 인덱스가 조회 속도에 미치는 영향",
+      "긴 기술 문서를 검색용 데이터로 변환한 과정",
+      "Python 리스트와 튜플의 차이"
+    ],
+    "sources": [
+      {
+        "chunk_id": "98d89e9a642d445e2b794552597123abf24564fc29f5864e5dc1848bd14c0cf5",
+        "chunk_index": null,
+        "chunk_text": "페이지 테이블은 가상 페이지와 물리 프레임의 대응 관계를 관리합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8588",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.4947563682632021,
+        "seed_key": "seed-016",
+        "title": "가상 메모리와 페이지 테이블"
+      },
+      {
+        "chunk_id": "6886c812263b20c5e54efa7b7e2f6dae2c3da3ea4727b89e6b00aee34571e2c0",
+        "chunk_index": null,
+        "chunk_text": "가상 메모리는 프로세스마다 독립적인 주소 공간을 제공합니다. 가상 주소를 물리 주소로 변환하는 과정과 페이지 테이블의 역할이 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8588",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.30938422270993043,
+        "seed_key": "seed-016",
+        "title": "가상 메모리와 페이지 테이블"
+      },
+      {
+        "chunk_id": "65580678c02402cb0df73c6b8c8ea74d7b8523d0e89f063617bd87bed9b171f0",
+        "chunk_index": null,
+        "chunk_text": "## 인덱스의 목적\n데이터베이스 인덱스는 특정 컬럼의 값을 기준으로 데이터를 빠르게 찾기 위한 자료구조다.\n\n인덱스가 없으면 조건에 맞는 행을 찾기 위해 테이블의 많은 행을 순차적으로 확인할 수 있다.\n\n## 인덱스가 있는 경우\nB-tree 계열 인덱스는 정렬된 탐색 구조를 이용해 검색 범위를 줄인다.\n\n```sql\nCREATE INDEX idx_users_email ON users(email);\n\nSELECT id, email\nFROM users\nWHERE email = 'user@example.com';\n```\n\n## 인덱스의 비용\n인덱스는 조회 성능을 개선할 수 있지만 저장 공간을 추가로 사용한다.\n\nINSERT, UPDATE, DELETE가 발생하면 관련 인덱스도 함께 갱신해야 하므로 쓰기 작업의 비용이 증가할 수 있다.\n\n모든 컬럼에 인덱스를 생성하는 방식은 적절하지 않다.\n\n실제 쿼리의 WHERE, JOIN, ORDER BY 조건과 데이터 분포를 확인하고 실행 계획을 기준으로 판단해야 한다.\n\n## 복합 인덱스\n여러 컬럼으로 구성된 복합 인덱스는 컬럼의 순서가 중요하다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b5",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.1346052225023181,
+        "seed_key": "chunking-004",
+        "title": "데이터베이스 인덱스가 조회 속도에 미치는 영향"
+      },
+      {
+        "chunk_id": "0f9d2dee648add3b73c0ee3f98d717c8bd50c487476c094e73deafd10d57ff1d",
+        "chunk_index": null,
+        "chunk_text": "## 원본 데이터 확인\n검색용 데이터를 만들기 전에 원본 게시글의 필드와 자료형을 확인했다.\n\n제목, 본문, 태그, 작성자, 작성일, 댓글은 역할이 다르므로 하나의 문자열로 무작정 합치지 않고 필드별로 관리하기로 했다.\n\n## 임베딩 입력 구성\n게시글 본문을 임베딩할 때 제목과 태그를 함께 포함하면 본문만으로는 드러나지 않는 주제를 보완할 수 있다.\n\n다만 검색 결과를 화면에 표시할 때 사용할 원본 제목, 작성자, 날짜 등의 메타데이터는 별도로 보존한다.\n\n예를 들어 임베딩 입력은 다음처럼 구성할 수 있다.\n\n```text\n제목: MongoDB 인덱스 설계\n태그: Database, MongoDB\n본문:\n인덱스는 조회 조건에 맞는 데이터를 빠르게 찾기 위한 자료구조다.\n...\n```\n\n## 댓글 처리\n댓글은 게시글 본문과 다른 사용자의 질문이나 보충 설명을 담을 수 있다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bc",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.12072305708692588,
+        "seed_key": "chunking-011",
+        "title": "긴 기술 문서를 검색용 데이터로 변환한 과정"
+      },
+      {
+        "chunk_id": "ee16f2aef2d4552411ce8f25eedca8cbbf22f37523fea20d8348ce659bebfae5",
+        "chunk_index": null,
+        "chunk_text": "리스트는 요소를 추가하거나 수정할 수 있는 가변 자료형이고 튜플은 생성 후 요소를 변경할 수 없는 불변 자료형입니다. 두 자료형의 사용 목적과 차이를 알고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8579",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.11417798192209934,
+        "seed_key": "seed-001",
+        "title": "Python 리스트와 튜플의 차이"
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "HTTPS 통신에서 TLS가 담당하는 역할은?",
+    "relevant_seed_keys": [
+      "seed-019",
+      "seed-039"
+    ],
+    "status": 200,
+    "latency_ms": 1551,
+    "answer": "제공된 검색 결과에 따르면, HTTPS 통신에서 TLS가 담당하는 역할은 \"통신 상대 인증과 전송 데이터의 기밀성 및 무결성을 제공\"하는 것입니다 [1].",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-019",
+      "seed-039",
+      "seed-039",
+      "seed-019",
+      "seed-024"
+    ],
+    "source_titles": [
+      "HTTP와 HTTPS의 차이",
+      "HTTP와 HTTPS의 차이",
+      "HTTP와 HTTPS의 차이",
+      "HTTP와 HTTPS의 차이",
+      "브라우저에 URL을 입력하면 어떤 일이 일어날까?"
+    ],
+    "sources": [
+      {
+        "chunk_id": "6d8f25f2726210ce11f6f3262f5e5c6cfa04eace37f50bc3d1d99abdb81ea3ff",
+        "chunk_index": null,
+        "chunk_text": "TLS는 통신 상대 인증과 전송 데이터의 기밀성 및 무결성을 제공합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f858b",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.5822719510773247,
+        "seed_key": "seed-019",
+        "title": "HTTP와 HTTPS의 차이"
+      },
+      {
+        "chunk_id": "7c434b4d2b1642cb67dbc4ac2a6b89bb16c825f39caff019d05239288a026c0e",
+        "chunk_index": null,
+        "chunk_text": "HTTPS는 TLS를 통해 통신을 보호합니다.",
+        "post_id": "6b1cfef3b3b6480199428625",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.5742080707564376,
+        "seed_key": "seed-039",
+        "title": "HTTP와 HTTPS의 차이"
+      },
+      {
+        "chunk_id": "7d1d188d37c1c75a2f9ba701607579463dc552da980b8a25f2df806b01d8306c",
+        "chunk_index": null,
+        "chunk_text": "HTTP는 웹에서 데이터를 주고받는 프로토콜이고 HTTPS는 TLS를 통해 통신을 보호합니다. HTTPS에서 인증서와 암호화가 어떤 역할을 하는지 궁금합니다.",
+        "post_id": "6b1cfef3b3b6480199428625",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.5653116364891351,
+        "seed_key": "seed-039",
+        "title": "HTTP와 HTTPS의 차이"
+      },
+      {
+        "chunk_id": "2d5fa2f7459484a46067c96de4e6182e07762ae5af71d0c649877faa4cbf4c36",
+        "chunk_index": null,
+        "chunk_text": "HTTP는 웹에서 데이터를 주고받는 프로토콜이고 HTTPS는 TLS를 통해 통신을 보호합니다. HTTPS에서 인증서와 암호화가 어떤 역할을 하는지 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f858b",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.5652741674333754,
+        "seed_key": "seed-019",
+        "title": "HTTP와 HTTPS의 차이"
+      },
+      {
+        "chunk_id": "2c12421686996cae0daf12b8f0f68ae13238a989d00d9930276bcfb4e568df4a",
+        "chunk_index": null,
+        "chunk_text": "HTTPS에서는 TCP 연결 이후 TLS 핸드셰이크를 거쳐 HTTP 통신을 시작합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8590",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.4716831923793384,
+        "seed_key": "seed-024",
+        "title": "브라우저에 URL을 입력하면 어떤 일이 일어날까?"
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "question": "HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는?",
+    "relevant_seed_keys": [
+      "seed-023",
+      "chunking-002"
+    ],
+    "status": 200,
+    "latency_ms": 1568,
+    "answer": "HTTP에서 새로운 리소스를 생성할 때 사용하는 메서드는 POST입니다.\n\n근거:\n- \"POST는 서버에 데이터를 제출해 새로운 리소스를 생성하거나 서버 측 처리를 요청할 때 사용한다.\" [1]\n- \"GET은 리소스를 조회하고 POST는 데이터를 제출하거나 새로운 리소스를 생성할 때 사용합니다.\" [2]",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 6,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "chunking-002",
+      "chunking-002",
+      "seed-023",
+      "chunking-002",
+      "chunking-017",
+      "seed-023"
+    ],
+    "source_titles": [
+      "HTTP 요청에서 GET과 POST를 구분하는 기준",
+      "HTTP 요청에서 GET과 POST를 구분하는 기준",
+      "REST API에서 GET과 POST의 차이",
+      "HTTP 요청에서 GET과 POST를 구분하는 기준",
+      "API 응답 상태 코드와 오류 계약 정리",
+      "REST API에서 GET과 POST의 차이"
+    ],
+    "sources": [
+      {
+        "chunk_id": "9e50a0e911334afc0779adf8729e4ea86e6f89cb610464d232c8114d64718130",
+        "chunk_index": null,
+        "chunk_text": "## GET 요청\nGET은 서버에 저장된 리소스를 조회할 때 사용하는 HTTP 메서드다. 일반적으로 요청 데이터는 URL의 query string에 포함된다.\n\n```http\nGET /api/posts?page=2&limit=10 HTTP/1.1\nHost: example.com\n```\n\nGET 요청은 동일한 요청을 반복해도 서버의 상태를 변경하지 않는 안전한 메서드로 설계되어 있다.\n\n## POST 요청\nPOST는 서버에 데이터를 제출해 새로운 리소스를 생성하거나 서버 측 처리를 요청할 때 사용한다.\n\n```http\nPOST /api/posts HTTP/1.1\nContent-Type: application/json\n\n{\n  \"title\": \"HTTP 메서드 정리\",\n  \"body\": \"GET과 POST의 차이\"\n}\n```\n\n요청 본문에 데이터를 담을 수 있지만 POST라고 해서 자동으로 데이터가 암호화되는 것은 아니다. 전송 구간의 보호는 HTTPS가 담당한다.\n\n## API 설계 시 고려 사항\n조회 기능은 GET, 새로운 게시글 생성은 POST로 구분하는 것이 일반적이다.\n\n메서드의 의미를 일관되게 사용하면 API를 호출하는 클라이언트가 요청의 목적을 예측하기 쉽다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.4426939240486114,
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준"
+      },
+      {
+        "chunk_id": "967170927d655884e1c42c86bf6c6c0bcbaefd6020f6739fee56937f38de77b5",
+        "chunk_index": null,
+        "chunk_text": "GET 요청에 상태 변경 로직을 넣지 않아야 브라우저나 프록시의 캐시, 크롤러 등의 동작으로 예기치 않은 변경이 발생하는 일을 줄일 수 있다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.20482480917772014,
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준"
+      },
+      {
+        "chunk_id": "414131c884e710b26c9b0454e250c19f0a38a4dff5ed1b1f9cfe50ff883814fb",
+        "chunk_index": null,
+        "chunk_text": "GET은 리소스를 조회하고 POST는 데이터를 제출하거나 새로운 리소스를 생성할 때 사용합니다. 요청 본문과 멱등성 측면의 차이를 알고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f858f",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.4332195852033373,
+        "seed_key": "seed-023",
+        "title": "REST API에서 GET과 POST의 차이"
+      },
+      {
+        "chunk_id": "b780bf76280e24e07c50fd41703deda45d2355d298e3a94e4419c419f0c077a4",
+        "chunk_index": null,
+        "chunk_text": "네. HTTP 메서드와 암호화는 별개의 개념이고 전송 구간 암호화는 HTTPS가 담당합니다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.28164746906910326,
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준"
+      },
+      {
+        "chunk_id": "f718db71f97e2888d764edb873837956b0c1d419d534354453a01490fe20b4f9",
+        "chunk_index": null,
+        "chunk_text": "## 성공 응답\nAPI는 요청이 정상적으로 처리되었는지 상태 코드로 표현한다.\n\n조회 성공은 일반적으로 200, 리소스 생성 성공은 201을 사용할 수 있다.\n\n## 클라이언트 오류\n잘못된 입력은 400, 인증 정보가 없거나 유효하지 않은 경우는 401, 접근 권한이 없는 경우는 403, 리소스를 찾지 못한 경우는 404로 표현할 수 있다.\n\n## 서버 및 외부 의존성 오류\n서버 내부의 예상하지 못한 오류는 500으로 표현한다.\n\n외부 서비스의 응답을 정상적으로 처리할 수 없는 경우에는 상황에 따라 502, 응답 시간 초과에는 504를 고려할 수 있다.\n\n## 일관된 오류 응답\n```json\n{\n  \"error\": {\n    \"code\": \"POST_NOT_FOUND\",\n    \"message\": \"게시글을 찾을 수 없습니다.\"\n  }\n}\n```\n\n오류 응답에는 클라이언트가 처리할 수 있는 안정적인 오류 코드와 사용자에게 표시할 메시지를 분리해 두는 것이 좋다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c2",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.27080095359546075,
+        "seed_key": "chunking-017",
+        "title": "API 응답 상태 코드와 오류 계약 정리"
+      },
+      {
+        "chunk_id": "d9b4195666c8880c30649b985b5dc465f499b8c468abc698763602e1b3e7b559",
+        "chunk_index": null,
+        "chunk_text": "GET은 일반적으로 조회에 사용하고 POST는 요청 본문에 데이터를 담아 전달할 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f858f",
+        "rank": 6,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.1938010887347163,
+        "seed_key": "seed-023",
+        "title": "REST API에서 GET과 POST의 차이"
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "question": "MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI에서 확인해야 할 사항은?",
+    "relevant_seed_keys": [
+      "seed-031",
+      "seed-032"
+    ],
+    "status": 200,
+    "latency_ms": 2658,
+    "answer": "MongoDB Atlas 연결에 실패했을 때 IP 허용 목록과 연결 URI(문자열)에서 확인해야 할 사항은 다음과 같습니다.\n\n* **IP 허용 목록:** Network Access의 IP 허용 목록을 확인해야 합니다 [1].\n* **연결 URI:** 연결 문자열의 비밀번호를 확인해야 하며 [1], 특히 \"URI의 비밀번호에 특수문자가 있다면 URL 인코딩 여부도 확인해야 합니다\" [3].",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-031",
+      "seed-032",
+      "seed-032",
+      "seed-031",
+      "chunking-009"
+    ],
+    "source_titles": [
+      "MongoDB Atlas 연결 오류 해결 방법",
+      "PyMongo와 MongoDB 연결 설정 확인",
+      "PyMongo와 MongoDB 연결 설정 확인",
+      "MongoDB Atlas 연결 오류 해결 방법",
+      "프로젝트에서 환경 변수와 비밀 정보 관리하기"
+    ],
+    "sources": [
+      {
+        "chunk_id": "14fbcb2b57851f609f9300f730cd281d2358bf3cb411c150a96d49071eebfcef",
+        "chunk_index": null,
+        "chunk_text": "연결 문자열의 비밀번호와 Network Access의 IP 허용 목록을 확인해 보세요.",
+        "post_id": "6b1cfef3b3b648019942861d",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.6243101660458337,
+        "seed_key": "seed-031",
+        "title": "MongoDB Atlas 연결 오류 해결 방법"
+      },
+      {
+        "chunk_id": "8ab809779bf12ac443523c131d080ca4bb98941fe39ef6b82b4d93adebd3f442",
+        "chunk_index": null,
+        "chunk_text": "Python 애플리케이션에서 MongoDB Atlas 데이터베이스를 사용하고 있습니다. MongoDB URI의 인증 정보와 네트워크 접근 설정 중 어떤 부분이 연결 실패의 원인이 될 수 있는지 알고 싶습니다.",
+        "post_id": "6b1cfef3b3b648019942861e",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.4994447158515993,
+        "seed_key": "seed-032",
+        "title": "PyMongo와 MongoDB 연결 설정 확인"
+      },
+      {
+        "chunk_id": "e4d9eb073fdc19a3e1dd6e4fcaea4c986fb53c16df4616906c06717acf09fc79",
+        "chunk_index": null,
+        "chunk_text": "URI의 비밀번호에 특수문자가 있다면 URL 인코딩 여부도 확인해야 합니다.",
+        "post_id": "6b1cfef3b3b648019942861e",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.4766764845058317,
+        "seed_key": "seed-032",
+        "title": "PyMongo와 MongoDB 연결 설정 확인"
+      },
+      {
+        "chunk_id": "ae93ff88017d31a172021fa481d8a809fd1d513b05578a8ad43571f46de0e900",
+        "chunk_index": null,
+        "chunk_text": "Flask 프로젝트에서 PyMongo를 사용해 MongoDB Atlas에 연결하려고 합니다. 연결 문자열과 인증 정보를 확인했는데도 연결 오류가 발생합니다. Atlas 연결 설정에서 확인해야 할 항목이 궁금합니다.",
+        "post_id": "6b1cfef3b3b648019942861d",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.43527194812482645,
+        "seed_key": "seed-031",
+        "title": "MongoDB Atlas 연결 오류 해결 방법"
+      },
+      {
+        "chunk_id": "34b13f6e2f9339e3d8769d96311243a8d436d2d2d148bc1a157924c5e4d303e3",
+        "chunk_index": null,
+        "chunk_text": "## 환경 변수의 역할\n환경 변수는 실행 환경에 따라 달라지는 설정값을 코드와 분리하는 방법이다.\n\n데이터베이스 접속 URI, 외부 API 키, 디버그 모드 등을 소스 코드에 직접 작성하지 않고 실행 환경에서 주입할 수 있다.\n\n## 로컬 개발 환경\n`.env` 파일을 사용하면 로컬에서 필요한 값을 관리하기 편하다.\n\n```env\nMONGODB_URI=mongodb+srv://...\nGEMINI_API_KEY=...\n```\n\nPython에서는 python-dotenv의 load_dotenv()로 파일의 값을 환경 변수에 로드할 수 있다.\n\n```python\nimport os\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\nmongo_uri = os.getenv(\"MONGODB_URI\")\n\nif not mongo_uri:\n    raise RuntimeError(\n        \"MONGODB_URI 환경 변수가 설정되지 않았습니다.\"\n    )\n```\n\n## 저장소에 포함하지 않기\n`.env` 파일은 Git에 커밋하지 않아야 한다.\n\n`.gitignore`에 파일명을 추가하고, 이미 원격 저장소에 비밀 정보가 올라갔다면 파일에서 지우는 것만으로 충분하지 않다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21ba",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.17263734266498376,
+        "seed_key": "chunking-009",
+        "title": "프로젝트에서 환경 변수와 비밀 정보 관리하기"
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "question": "MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?",
+    "relevant_seed_keys": [
+      "seed-032"
+    ],
+    "status": 200,
+    "latency_ms": 1647,
+    "answer": "제공된 검색 결과에 따르면, MongoDB 연결 URI의 비밀번호에 특수문자가 포함되어 있는 경우 \"URL 인코딩 여부도 확인해야 합니다\" [1].",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-032",
+      "seed-031",
+      "seed-032",
+      "seed-031",
+      "chunking-009"
+    ],
+    "source_titles": [
+      "PyMongo와 MongoDB 연결 설정 확인",
+      "MongoDB Atlas 연결 오류 해결 방법",
+      "PyMongo와 MongoDB 연결 설정 확인",
+      "MongoDB Atlas 연결 오류 해결 방법",
+      "프로젝트에서 환경 변수와 비밀 정보 관리하기"
+    ],
+    "sources": [
+      {
+        "chunk_id": "e4d9eb073fdc19a3e1dd6e4fcaea4c986fb53c16df4616906c06717acf09fc79",
+        "chunk_index": null,
+        "chunk_text": "URI의 비밀번호에 특수문자가 있다면 URL 인코딩 여부도 확인해야 합니다.",
+        "post_id": "6b1cfef3b3b648019942861e",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.6363989735095509,
+        "seed_key": "seed-032",
+        "title": "PyMongo와 MongoDB 연결 설정 확인"
+      },
+      {
+        "chunk_id": "14fbcb2b57851f609f9300f730cd281d2358bf3cb411c150a96d49071eebfcef",
+        "chunk_index": null,
+        "chunk_text": "연결 문자열의 비밀번호와 Network Access의 IP 허용 목록을 확인해 보세요.",
+        "post_id": "6b1cfef3b3b648019942861d",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.33731121883970117,
+        "seed_key": "seed-031",
+        "title": "MongoDB Atlas 연결 오류 해결 방법"
+      },
+      {
+        "chunk_id": "8ab809779bf12ac443523c131d080ca4bb98941fe39ef6b82b4d93adebd3f442",
+        "chunk_index": null,
+        "chunk_text": "Python 애플리케이션에서 MongoDB Atlas 데이터베이스를 사용하고 있습니다. MongoDB URI의 인증 정보와 네트워크 접근 설정 중 어떤 부분이 연결 실패의 원인이 될 수 있는지 알고 싶습니다.",
+        "post_id": "6b1cfef3b3b648019942861e",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.27988438743337524,
+        "seed_key": "seed-032",
+        "title": "PyMongo와 MongoDB 연결 설정 확인"
+      },
+      {
+        "chunk_id": "ae93ff88017d31a172021fa481d8a809fd1d513b05578a8ad43571f46de0e900",
+        "chunk_index": null,
+        "chunk_text": "Flask 프로젝트에서 PyMongo를 사용해 MongoDB Atlas에 연결하려고 합니다. 연결 문자열과 인증 정보를 확인했는데도 연결 오류가 발생합니다. Atlas 연결 설정에서 확인해야 할 항목이 궁금합니다.",
+        "post_id": "6b1cfef3b3b648019942861d",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.22308726124388986,
+        "seed_key": "seed-031",
+        "title": "MongoDB Atlas 연결 오류 해결 방법"
+      },
+      {
+        "chunk_id": "34b13f6e2f9339e3d8769d96311243a8d436d2d2d148bc1a157924c5e4d303e3",
+        "chunk_index": null,
+        "chunk_text": "## 환경 변수의 역할\n환경 변수는 실행 환경에 따라 달라지는 설정값을 코드와 분리하는 방법이다.\n\n데이터베이스 접속 URI, 외부 API 키, 디버그 모드 등을 소스 코드에 직접 작성하지 않고 실행 환경에서 주입할 수 있다.\n\n## 로컬 개발 환경\n`.env` 파일을 사용하면 로컬에서 필요한 값을 관리하기 편하다.\n\n```env\nMONGODB_URI=mongodb+srv://...\nGEMINI_API_KEY=...\n```\n\nPython에서는 python-dotenv의 load_dotenv()로 파일의 값을 환경 변수에 로드할 수 있다.\n\n```python\nimport os\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\nmongo_uri = os.getenv(\"MONGODB_URI\")\n\nif not mongo_uri:\n    raise RuntimeError(\n        \"MONGODB_URI 환경 변수가 설정되지 않았습니다.\"\n    )\n```\n\n## 저장소에 포함하지 않기\n`.env` 파일은 Git에 커밋하지 않아야 한다.\n\n`.gitignore`에 파일명을 추가하고, 이미 원격 저장소에 비밀 정보가 올라갔다면 파일에서 지우는 것만으로 충분하지 않다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21ba",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.2230059147142275,
+        "seed_key": "chunking-009",
+        "title": "프로젝트에서 환경 변수와 비밀 정보 관리하기"
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "question": "RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?",
+    "relevant_seed_keys": [
+      "seed-025",
+      "seed-033",
+      "seed-034",
+      "seed-037",
+      "chunking-006",
+      "chunking-016"
+    ],
+    "status": 200,
+    "latency_ms": 1737,
+    "answer": "제공된 검색 결과에 따르면, RAG에서 긴 문서를 청크로 분할하는 이유는 \"청크가 너무 작으면 문맥이 끊기고 너무 크면 검색 정확도가 떨어질 수\" 있기 때문이며, 검색 품질에 영향을 미치기 때문입니다 [1, 5].\n\n적절한 분할 기준 및 방법은 다음과 같습니다:\n- \"예를 들어 긴 소제목 아래에 여러 문단이 있다면 문단 경계부터 활용한다.\" [2]\n- \"하나의 문단 자체가 너무 길면 문장이나 더 작은 텍스트 단위로 분할한다.\" [2]\n- \"구조 기반 분할을 먼저 하고 긴 구간에만 재귀 분할을 적용한다\" [3]\n- \"문장이나 문단의 의미 단위를 기준으로 나누고 검색 결과를 평가해 보세요.\" [4]\n- \"목표 크기와 overlap은 임의로 고정하기보다 실제 데이터 분포와 검색 평가 결과를 바탕으로 결정하는 편이 타당하다.\" [2]",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-033",
+      "chunking-006",
+      "chunking-006",
+      "seed-033",
+      "seed-025"
+    ],
+    "source_titles": [
+      "RAG 문서를 적절한 크기로 분할하는 방법",
+      "RAG 검색에서 문서 청킹이 필요한 이유",
+      "RAG 검색에서 문서 청킹이 필요한 이유",
+      "RAG 문서를 적절한 크기로 분할하는 방법",
+      "RAG에서 chunk size는 어떻게 정하나요?"
+    ],
+    "sources": [
+      {
+        "chunk_id": "97bac23157ddc3c07be1382b1362ae6e80eeb4b157e01df8afc3f4b3a10bdcc3",
+        "chunk_index": null,
+        "chunk_text": "RAG 시스템을 구현하기 위해 긴 문서를 여러 chunk로 나누려고 합니다. chunk가 너무 작으면 문맥이 끊기고 너무 크면 검색 정확도가 떨어질 수 있다고 이해했습니다. 적절한 분할 기준이 궁금합니다.",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.6272298519203608,
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법"
+      },
+      {
+        "chunk_id": "70dd9398ca798dca8719129cb93095df219d8fa16c5115ab08d7c04e750a0853",
+        "chunk_index": null,
+        "chunk_text": "예를 들어 긴 소제목 아래에 여러 문단이 있다면 문단 경계부터 활용한다.\n\n하나의 문단 자체가 너무 길면 문장이나 더 작은 텍스트 단위로 분할한다.\n\n## 청킹 결과 검증\n분할 결과에서 원문 누락이나 중복이 발생하지 않는지 확인해야 한다.\n\n또한 청크별 토큰 수, 청크 개수, 문서별 청크 분포를 측정해야 한다.\n\n목표 크기와 overlap은 임의로 고정하기보다 실제 데이터 분포와 검색 평가 결과를 바탕으로 결정하는 편이 타당하다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.576455075978629,
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유"
+      },
+      {
+        "chunk_id": "d942152ff6ef708b9f923e284675cc0ca202a5964192c8399223cadaa7887699",
+        "chunk_index": null,
+        "chunk_text": "구조 기반 분할을 먼저 하고 긴 구간에만 재귀 분할을 적용한다는 순서가 핵심이네요.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.5604083009569827,
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유"
+      },
+      {
+        "chunk_id": "43146440eb2f3de5d75174953b50f9c082fdcbbed6b8d4e5fd6e4a8d47a100d8",
+        "chunk_index": null,
+        "chunk_text": "문장이나 문단의 의미 단위를 기준으로 나누고 검색 결과를 평가해 보세요.",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.5332918403321905,
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법"
+      },
+      {
+        "chunk_id": "ae7f9d9b6a7ab6aa13f9ed0031c0319b8f8a99d3112140e452ecf614c7a49f62",
+        "chunk_index": null,
+        "chunk_text": "긴 문서를 일정한 크기의 chunk로 분할한 뒤 embedding을 생성하려고 합니다. chunk size가 너무 크거나 작을 때 검색 품질에 어떤 영향이 있는지 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.5040397434121217,
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?"
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "question": "RAG에서 chunk size와 overlap 설정은 검색 결과에 어떤 영향을 주는가?",
+    "relevant_seed_keys": [
+      "seed-025",
+      "seed-034",
+      "seed-037"
+    ],
+    "status": 200,
+    "latency_ms": 2338,
+    "answer": "제공된 검색 결과에 따르면, chunk size와 overlap 설정은 \"검색되는 문맥의 범위가 달라질 것 같습니다\" [1]. \n\n또한, \"질문 유형에 따라 chunk 크기와 overlap을 조정하고 검색 결과를 비교하는 것이 좋습니다\" [2].\n\n그러나 검색 결과에는 \"chunk size와 overlap 설정이 검색 결과에 구체적으로 어떤 영향을 주는지\"에 대한 상세한 영향(예: 너무 클 때/작을 때의 구체적인 결과 양상 등)은 언급되어 있지 않으며, 질문자는 이에 대해 \"chunk size가 너무 크거나 작을 때 검색 품질에 어떤 영향이 있는지 궁금합니다\"라고 의문을 제기하고 있습니다 [4], [5].\n\n따라서 명확한 영향에 대한 설명은 제공된 문서에서 찾을 수 없습니다.\n\n제공된 문서에서 근거를 찾지 못했습니다.",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-034",
+      "seed-034",
+      "seed-025",
+      "seed-037",
+      "seed-025"
+    ],
+    "source_titles": [
+      "문서 Chunking 크기와 검색 품질",
+      "문서 Chunking 크기와 검색 품질",
+      "RAG에서 chunk size는 어떻게 정하나요?",
+      "RAG에서 chunk size는 어떻게 정하나요?",
+      "RAG에서 chunk size는 어떻게 정하나요?"
+    ],
+    "sources": [
+      {
+        "chunk_id": "e0fa5e924706ac28f728f282981bb63080e6642d43a96cfc93f3eb47fe7bdc64",
+        "chunk_index": null,
+        "chunk_text": "벡터 검색을 위해 문서를 일정한 길이로 분할하려고 합니다. chunk size와 overlap 설정에 따라 검색되는 문맥의 범위가 달라질 것 같습니다. 검색 품질을 높이려면 어떤 기준으로 설정해야 하나요?",
+        "post_id": "6b1cfef3b3b6480199428620",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.5906639549676529,
+        "seed_key": "seed-034",
+        "title": "문서 Chunking 크기와 검색 품질"
+      },
+      {
+        "chunk_id": "2a4cb95bb427cce9ebccac8db6d9a560c3638b6a2c9430a3eb7ddf36b8061bd9",
+        "chunk_index": null,
+        "chunk_text": "질문 유형에 따라 chunk 크기와 overlap을 조정하고 검색 결과를 비교하는 것이 좋습니다.",
+        "post_id": "6b1cfef3b3b6480199428620",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.5709234633917515,
+        "seed_key": "seed-034",
+        "title": "문서 Chunking 크기와 검색 품질"
+      },
+      {
+        "chunk_id": "8efe3f80f85e90e52f89b92a638d21975ba3fc738a8b8fd755a0c32e9fe7bf4a",
+        "chunk_index": null,
+        "chunk_text": "문서의 의미 단위를 고려하고 실제 질문으로 검색 결과를 평가하면서 조정하는 것이 좋습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.5094895928164694,
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?"
+      },
+      {
+        "chunk_id": "392721c570f70eaee86cab727073fec74d29ccf51e2d07bb66de95c22b85f14c",
+        "chunk_index": null,
+        "chunk_text": "긴 문서를 일정한 크기의 chunk로 분할한 뒤 embedding을 생성하려고 합니다. chunk size가 너무 크거나 작을 때 검색 품질에 어떤 영향이 있는지 궁금합니다.",
+        "post_id": "6b1cfef3b3b6480199428623",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.5061164168056282,
+        "seed_key": "seed-037",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?"
+      },
+      {
+        "chunk_id": "ae7f9d9b6a7ab6aa13f9ed0031c0319b8f8a99d3112140e452ecf614c7a49f62",
+        "chunk_index": null,
+        "chunk_text": "긴 문서를 일정한 크기의 chunk로 분할한 뒤 embedding을 생성하려고 합니다. chunk size가 너무 크거나 작을 때 검색 품질에 어떤 영향이 있는지 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.506116416787361,
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?"
+      }
+    ],
+    "retry_count": 1
+  },
+  {
+    "id": "Q16",
+    "question": "질문과 문서에 사용된 단어가 서로 달라도 의미적으로 관련된 문서를 검색할 수 있는 이유는?",
+    "relevant_seed_keys": [
+      "seed-026",
+      "seed-035",
+      "seed-036",
+      "seed-038"
+    ],
+    "status": 200,
+    "latency_ms": 1781,
+    "answer": "제공된 문서에 따르면, 질문과 문서의 embedding을 비교하여 의미적으로 유사한 문서를 찾을 수 있기 때문입니다 [2]. 구체적으로는 \"질문과 문서를 같은 embedding 모델로 변환한 뒤 코사인 유사도를 계산\"하는 방식을 활용합니다 [3].",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-036",
+      "seed-026",
+      "seed-036",
+      "seed-035",
+      "chunking-006"
+    ],
+    "source_titles": [
+      "벡터 검색에서 문장 간 의미 유사도 계산",
+      "Embedding은 어떤 역할을 하나요?",
+      "벡터 검색에서 문장 간 의미 유사도 계산",
+      "Embedding 기반 유사도 검색의 원리",
+      "RAG 검색에서 문서 청킹이 필요한 이유"
+    ],
+    "sources": [
+      {
+        "chunk_id": "1d6dec5d0c878883ff0f1eead5e6e63e0c460cc7808cd8cc13c56d7018dcff35",
+        "chunk_index": null,
+        "chunk_text": "RAG 검색 기능을 구현하면서 질문 벡터와 문서 벡터를 비교하려고 합니다. 단어가 다르더라도 의미가 비슷한 문장을 검색하려면 embedding과 벡터 유사도를 어떻게 활용해야 하는지 궁금합니다.",
+        "post_id": "6b1cfef3b3b6480199428622",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.42771675127613895,
+        "seed_key": "seed-036",
+        "title": "벡터 검색에서 문장 간 의미 유사도 계산"
+      },
+      {
+        "chunk_id": "1feef6acdf45ed1cda208131eaf6e610bc8176b123119f56063539b6be64b118",
+        "chunk_index": null,
+        "chunk_text": "질문과 문서의 embedding을 비교해 의미적으로 유사한 문서를 찾을 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8592",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.4222504382191219,
+        "seed_key": "seed-026",
+        "title": "Embedding은 어떤 역할을 하나요?"
+      },
+      {
+        "chunk_id": "a26641978ddb0c3824b711c7e171a6cc62a0124ad82bd39c382f41169b605749",
+        "chunk_index": null,
+        "chunk_text": "질문과 문서를 같은 embedding 모델로 변환한 뒤 코사인 유사도를 계산할 수 있습니다.",
+        "post_id": "6b1cfef3b3b6480199428622",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.3791734111500072,
+        "seed_key": "seed-036",
+        "title": "벡터 검색에서 문장 간 의미 유사도 계산"
+      },
+      {
+        "chunk_id": "90528d59b444fd29981d686a6e8c5bd066f91375c409bf7c47f599c9097c6166",
+        "chunk_index": null,
+        "chunk_text": "사용자의 질문과 게시글을 embedding으로 변환한 다음 벡터 간 유사도를 계산해 관련 게시글을 찾으려고 합니다. 코사인 유사도가 의미적으로 비슷한 문장을 찾는 데 사용되는 이유가 궁금합니다.",
+        "post_id": "6b1cfef3b3b6480199428621",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.3322507095812709,
+        "seed_key": "seed-035",
+        "title": "Embedding 기반 유사도 검색의 원리"
+      },
+      {
+        "chunk_id": "4a4e46903b87e542e1f1d40fc04e1847725d64ba6f6f2b3a6da5394596749ca7",
+        "chunk_index": null,
+        "chunk_text": "## 문서 전체를 한 번에 임베딩하는 문제\n게시글 하나를 긴 문자열로 합쳐 임베딩하면 문서의 여러 주제가 하나의 벡터에 섞일 수 있다.\n\n사용자의 질문이 게시글의 특정 문단이나 코드 설명에 관한 것이라면 전체 문서 벡터만으로는 관련 구간을 정확하게 찾기 어려울 수 있다.\n\n## 청크 단위 검색\n문서를 의미 있는 구간으로 나누고 각 구간을 독립적으로 임베딩하면 검색 결과가 질문과 관련된 부분을 더 구체적으로 가리킬 수 있다.\n\n검색 결과에는 원본 게시글 ID와 청크 순서 등의 메타데이터를 함께 저장할 수 있다.\n\n## 구조 기반 청킹\n문서에 제목, 소제목, 문단, 목록, 코드 블록이 있다면 먼저 문서 구조를 기준으로 나눈다.\n\n문단의 의미를 유지하고 코드 블록이 설명과 분리되지 않도록 하는 것이 중요하다.\n\n## 재귀적 청킹\n구조를 기준으로 나눈 구간 중 목표 토큰 수를 초과하는 구간은 다시 작은 단위로 나눈다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.30171524589743626,
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유"
+      }
+    ]
+  },
+  {
+    "id": "Q17",
+    "question": "임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은?",
+    "relevant_seed_keys": [
+      "seed-026",
+      "seed-035",
+      "seed-036",
+      "seed-038"
+    ],
+    "status": 200,
+    "latency_ms": 1606,
+    "answer": "임베딩 벡터의 유사도를 계산할 때 벡터의 방향을 비교하는 방법은 코사인 유사도를 사용하는 것입니다 [1]. 근거에 따르면 \"코사인 유사도는 벡터의 방향을 비교해 의미적으로 가까운 텍스트를 찾는 데 활용됩니다\" [1].",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-035",
+      "seed-036",
+      "seed-036",
+      "seed-035",
+      "seed-026"
+    ],
+    "source_titles": [
+      "Embedding 기반 유사도 검색의 원리",
+      "벡터 검색에서 문장 간 의미 유사도 계산",
+      "벡터 검색에서 문장 간 의미 유사도 계산",
+      "Embedding 기반 유사도 검색의 원리",
+      "Embedding은 어떤 역할을 하나요?"
+    ],
+    "sources": [
+      {
+        "chunk_id": "25c3156d384c6789fbc945600f7f8b595ff63cfe0fcc048f225cb958877aed7e",
+        "chunk_index": null,
+        "chunk_text": "코사인 유사도는 벡터의 방향을 비교해 의미적으로 가까운 텍스트를 찾는 데 활용됩니다.",
+        "post_id": "6b1cfef3b3b6480199428621",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.4750914206199929,
+        "seed_key": "seed-035",
+        "title": "Embedding 기반 유사도 검색의 원리"
+      },
+      {
+        "chunk_id": "1d6dec5d0c878883ff0f1eead5e6e63e0c460cc7808cd8cc13c56d7018dcff35",
+        "chunk_index": null,
+        "chunk_text": "RAG 검색 기능을 구현하면서 질문 벡터와 문서 벡터를 비교하려고 합니다. 단어가 다르더라도 의미가 비슷한 문장을 검색하려면 embedding과 벡터 유사도를 어떻게 활용해야 하는지 궁금합니다.",
+        "post_id": "6b1cfef3b3b6480199428622",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.3562156370964342,
+        "seed_key": "seed-036",
+        "title": "벡터 검색에서 문장 간 의미 유사도 계산"
+      },
+      {
+        "chunk_id": "a26641978ddb0c3824b711c7e171a6cc62a0124ad82bd39c382f41169b605749",
+        "chunk_index": null,
+        "chunk_text": "질문과 문서를 같은 embedding 모델로 변환한 뒤 코사인 유사도를 계산할 수 있습니다.",
+        "post_id": "6b1cfef3b3b6480199428622",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.3454348368974685,
+        "seed_key": "seed-036",
+        "title": "벡터 검색에서 문장 간 의미 유사도 계산"
+      },
+      {
+        "chunk_id": "90528d59b444fd29981d686a6e8c5bd066f91375c409bf7c47f599c9097c6166",
+        "chunk_index": null,
+        "chunk_text": "사용자의 질문과 게시글을 embedding으로 변환한 다음 벡터 간 유사도를 계산해 관련 게시글을 찾으려고 합니다. 코사인 유사도가 의미적으로 비슷한 문장을 찾는 데 사용되는 이유가 궁금합니다.",
+        "post_id": "6b1cfef3b3b6480199428621",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.3383900115723697,
+        "seed_key": "seed-035",
+        "title": "Embedding 기반 유사도 검색의 원리"
+      },
+      {
+        "chunk_id": "1feef6acdf45ed1cda208131eaf6e610bc8176b123119f56063539b6be64b118",
+        "chunk_index": null,
+        "chunk_text": "질문과 문서의 embedding을 비교해 의미적으로 유사한 문서를 찾을 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8592",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.33604724402409714,
+        "seed_key": "seed-026",
+        "title": "Embedding은 어떤 역할을 하나요?"
+      }
+    ],
+    "retry_count": 1
+  },
+  {
+    "id": "Q18",
+    "question": "RAG와 Fine-tuning의 차이는 무엇이며 각각 어떤 상황에 사용하는가?",
+    "relevant_seed_keys": [
+      "seed-027"
+    ],
+    "status": 200,
+    "latency_ms": 1498,
+    "answer": "제공된 검색 결과에 따른 RAG와 파인튜닝의 차이 및 사용 상황은 다음과 같습니다.\n\n* **차이점**: \"RAG는 외부 문서를 검색해 LLM에 제공하고 파인튜닝은 모델의 가중치를 학습합니다 [1].\"\n* **사용 상황**: \"자주 바뀌는 외부 지식은 RAG로 제공하는 것이 관리하기 편리할 수 있습니다 [2].\"",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-027",
+      "seed-027",
+      "seed-037",
+      "seed-025",
+      "seed-033"
+    ],
+    "source_titles": [
+      "RAG와 파인튜닝의 차이",
+      "RAG와 파인튜닝의 차이",
+      "RAG에서 chunk size는 어떻게 정하나요?",
+      "RAG에서 chunk size는 어떻게 정하나요?",
+      "RAG 문서를 적절한 크기로 분할하는 방법"
+    ],
+    "sources": [
+      {
+        "chunk_id": "57028b53ada04c385b3dd822ea3f57fb330e44a1355aab2541854f59f6f113b2",
+        "chunk_index": null,
+        "chunk_text": "RAG는 외부 문서를 검색해 LLM에 제공하고 파인튜닝은 모델의 가중치를 학습합니다. 최신 지식 반영과 비용 측면에서 어떤 방식을 선택해야 하는지 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8593",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.6222399419096769,
+        "seed_key": "seed-027",
+        "title": "RAG와 파인튜닝의 차이"
+      },
+      {
+        "chunk_id": "1d605282c689c2b5a0a840d490926608438e0be88223fd30838ca480d9922b6f",
+        "chunk_index": null,
+        "chunk_text": "자주 바뀌는 외부 지식은 RAG로 제공하는 것이 관리하기 편리할 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8593",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.5489651527264124,
+        "seed_key": "seed-027",
+        "title": "RAG와 파인튜닝의 차이"
+      },
+      {
+        "chunk_id": "1d9848496812edd31a3a2eeb4d241ecdc9a4c8e54acf339a61381fac50222ae9",
+        "chunk_index": null,
+        "chunk_text": "문서의 길이와 질문 유형에 따라 chunk size를 조정해 보세요.",
+        "post_id": "6b1cfef3b3b6480199428623",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.3377434769714111,
+        "seed_key": "seed-037",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?"
+      },
+      {
+        "chunk_id": "8efe3f80f85e90e52f89b92a638d21975ba3fc738a8b8fd755a0c32e9fe7bf4a",
+        "chunk_index": null,
+        "chunk_text": "문서의 의미 단위를 고려하고 실제 질문으로 검색 결과를 평가하면서 조정하는 것이 좋습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.3282411404037574,
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?"
+      },
+      {
+        "chunk_id": "97bac23157ddc3c07be1382b1362ae6e80eeb4b157e01df8afc3f4b3a10bdcc3",
+        "chunk_index": null,
+        "chunk_text": "RAG 시스템을 구현하기 위해 긴 문서를 여러 chunk로 나누려고 합니다. chunk가 너무 작으면 문맥이 끊기고 너무 크면 검색 정확도가 떨어질 수 있다고 이해했습니다. 적절한 분할 기준이 궁금합니다.",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.30888343550694747,
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법"
+      }
+    ],
+    "retry_count": 1
+  },
+  {
+    "id": "Q19",
+    "question": "MCP Client와 MCP Server는 각각 어떤 역할을 수행하는가?",
+    "relevant_seed_keys": [
+      "seed-028"
+    ],
+    "status": 200,
+    "latency_ms": 1422,
+    "answer": "제공된 검색 결과에 따르면, MCP Client와 MCP Server의 역할은 다음과 같습니다.\n\n* **MCP Client**: \"Server와 통신\"하는 역할을 수행합니다 [1].\n* **MCP Server**: \"도구와 리소스 등을 제공\"하는 역할을 수행합니다 [1].",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-028",
+      "seed-028",
+      "seed-022",
+      "seed-030",
+      "seed-020"
+    ],
+    "source_titles": [
+      "MCP Client와 MCP Server의 역할",
+      "MCP Client와 MCP Server의 역할",
+      "쿠키와 세션의 차이",
+      "AI 게시판 도우미 프로젝트 회고",
+      "TCP와 UDP의 차이"
+    ],
+    "sources": [
+      {
+        "chunk_id": "22b9b2a8fa1e953ce025855a6a4de8dad2094c1a90ab8b16a40c6aff5e43577a",
+        "chunk_index": null,
+        "chunk_text": "Client는 Server와 통신하고 Server는 도구와 리소스 등을 제공합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8594",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.6165563551468636,
+        "seed_key": "seed-028",
+        "title": "MCP Client와 MCP Server의 역할"
+      },
+      {
+        "chunk_id": "d066075022ac974d94334c82c1d9d7cc7b2085a0548e9a76b08ebce36facb2b3",
+        "chunk_index": null,
+        "chunk_text": "MCP는 AI 애플리케이션과 외부 도구 및 데이터 소스를 연결하는 프로토콜입니다. MCP Client와 MCP Server가 각각 어떤 역할을 담당하는지 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8594",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.5446001647393688,
+        "seed_key": "seed-028",
+        "title": "MCP Client와 MCP Server의 역할"
+      },
+      {
+        "chunk_id": "e23de4ea6b2a97a205344523153241c03f7ca3baf7625c8a1a5b5d6b687b88ff",
+        "chunk_index": null,
+        "chunk_text": "쿠키는 주로 클라이언트에 저장하고 세션 데이터는 일반적으로 서버에서 관리합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f858e",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.12284744092490883,
+        "seed_key": "seed-022",
+        "title": "쿠키와 세션의 차이"
+      },
+      {
+        "chunk_id": "ee0f29b4410654179d0f6d09cbbae336eb6c021fe35360a120b1f912cf522146",
+        "chunk_index": null,
+        "chunk_text": "Flask와 MongoDB를 이용해 게시판을 만들고 RAG, MCP, Agent를 연결하는 프로젝트를 진행하고 있습니다. 게시판 CRUD 구현과 AI 기능을 통합할 때 데이터 구조를 처음부터 고려해야 하는 이유를 정리하고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8596",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.10305174120315602,
+        "seed_key": "seed-030",
+        "title": "AI 게시판 도우미 프로젝트 회고"
+      },
+      {
+        "chunk_id": "ba70f5802722c2c7ad71830562ce9d276e7cba1a033c3a021fbdc23bba4f6d94",
+        "chunk_index": null,
+        "chunk_text": "TCP는 연결 지향적이고 UDP는 비연결형 프로토콜입니다. 신뢰성, 순서 보장, 속도 측면에서 어떤 차이가 있는지 알고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f858c",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.10219186108923227,
+        "seed_key": "seed-020",
+        "title": "TCP와 UDP의 차이"
+      }
+    ],
+    "retry_count": 1
+  },
+  {
+    "id": "Q20",
+    "question": "일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?",
+    "relevant_seed_keys": [
+      "seed-029"
+    ],
+    "status": 200,
+    "latency_ms": 1914,
+    "answer": "일반적인 LLM 호출과 AI Agent의 차이는 다음과 같습니다.\n\n* **일반적인 LLM 호출**: \"질문에 대한 답변을 생성합니다\" [1].\n* **AI Agent**: \"요청을 분석하고 필요한 도구를 선택해 실행할 수\" 있으며, \"도구 실행 결과를 확인하고 추가 작업을 결정하는 단계를 포함할 수 있습니다\" [1, 2].",
+    "insufficient": false,
+    "reason": "",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-029",
+      "seed-029",
+      "seed-027",
+      "seed-028",
+      "seed-028"
+    ],
+    "source_titles": [
+      "Agent와 일반적인 LLM 호출의 차이",
+      "Agent와 일반적인 LLM 호출의 차이",
+      "RAG와 파인튜닝의 차이",
+      "MCP Client와 MCP Server의 역할",
+      "MCP Client와 MCP Server의 역할"
+    ],
+    "sources": [
+      {
+        "chunk_id": "b4f486bb109f47cdd3a9877b717c5068d07fe6c327e99c5e58d1fb3268f6ccd6",
+        "chunk_index": null,
+        "chunk_text": "일반적인 LLM 호출은 질문에 대한 답변을 생성합니다. Agent는 요청을 분석하고 필요한 도구를 선택해 실행할 수 있다고 이해했습니다. 두 방식의 실행 흐름이 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8595",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.65116072253663,
+        "seed_key": "seed-029",
+        "title": "Agent와 일반적인 LLM 호출의 차이"
+      },
+      {
+        "chunk_id": "0a4dbcb61e391b8add47c60e9605b766f4c1624846b7c983fd5a3c1d0dd7bc95",
+        "chunk_index": null,
+        "chunk_text": "Agent는 도구 실행 결과를 확인하고 추가 작업을 결정하는 단계를 포함할 수 있습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8595",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.6081725382716541,
+        "seed_key": "seed-029",
+        "title": "Agent와 일반적인 LLM 호출의 차이"
+      },
+      {
+        "chunk_id": "57028b53ada04c385b3dd822ea3f57fb330e44a1355aab2541854f59f6f113b2",
+        "chunk_index": null,
+        "chunk_text": "RAG는 외부 문서를 검색해 LLM에 제공하고 파인튜닝은 모델의 가중치를 학습합니다. 최신 지식 반영과 비용 측면에서 어떤 방식을 선택해야 하는지 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8593",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.27758677941535576,
+        "seed_key": "seed-027",
+        "title": "RAG와 파인튜닝의 차이"
+      },
+      {
+        "chunk_id": "22b9b2a8fa1e953ce025855a6a4de8dad2094c1a90ab8b16a40c6aff5e43577a",
+        "chunk_index": null,
+        "chunk_text": "Client는 Server와 통신하고 Server는 도구와 리소스 등을 제공합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8594",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.1556973828086418,
+        "seed_key": "seed-028",
+        "title": "MCP Client와 MCP Server의 역할"
+      },
+      {
+        "chunk_id": "d066075022ac974d94334c82c1d9d7cc7b2085a0548e9a76b08ebce36facb2b3",
+        "chunk_index": null,
+        "chunk_text": "MCP는 AI 애플리케이션과 외부 도구 및 데이터 소스를 연결하는 프로토콜입니다. MCP Client와 MCP Server가 각각 어떤 역할을 담당하는지 궁금합니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8594",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.15546609008656634,
+        "seed_key": "seed-028",
+        "title": "MCP Client와 MCP Server의 역할"
+      }
+    ],
+    "retry_count": 1
+  },
+  {
+    "id": "Q21",
+    "question": "오늘 서울 날씨는 어때?",
+    "relevant_seed_keys": [],
+    "status": 200,
+    "latency_ms": 801,
+    "answer": "제공된 문서에서 근거를 찾지 못했습니다.",
+    "insufficient": true,
+    "reason": "최고 검색 점수가 0.15 미만입니다.",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "chunking-017",
+      "chunking-002",
+      "chunking-004",
+      "chunking-003",
+      "chunking-010"
+    ],
+    "source_titles": [
+      "API 응답 상태 코드와 오류 계약 정리",
+      "HTTP 요청에서 GET과 POST를 구분하는 기준",
+      "데이터베이스 인덱스가 조회 속도에 미치는 영향",
+      "이진 탐색의 동작 원리와 경계 조건",
+      "MongoDB 게시글과 댓글을 저장하는 데이터 모델"
+    ],
+    "sources": [
+      {
+        "chunk_id": "f718db71f97e2888d764edb873837956b0c1d419d534354453a01490fe20b4f9",
+        "chunk_index": null,
+        "chunk_text": "## 성공 응답\nAPI는 요청이 정상적으로 처리되었는지 상태 코드로 표현한다.\n\n조회 성공은 일반적으로 200, 리소스 생성 성공은 201을 사용할 수 있다.\n\n## 클라이언트 오류\n잘못된 입력은 400, 인증 정보가 없거나 유효하지 않은 경우는 401, 접근 권한이 없는 경우는 403, 리소스를 찾지 못한 경우는 404로 표현할 수 있다.\n\n## 서버 및 외부 의존성 오류\n서버 내부의 예상하지 못한 오류는 500으로 표현한다.\n\n외부 서비스의 응답을 정상적으로 처리할 수 없는 경우에는 상황에 따라 502, 응답 시간 초과에는 504를 고려할 수 있다.\n\n## 일관된 오류 응답\n```json\n{\n  \"error\": {\n    \"code\": \"POST_NOT_FOUND\",\n    \"message\": \"게시글을 찾을 수 없습니다.\"\n  }\n}\n```\n\n오류 응답에는 클라이언트가 처리할 수 있는 안정적인 오류 코드와 사용자에게 표시할 메시지를 분리해 두는 것이 좋다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c2",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.05553678335846095,
+        "seed_key": "chunking-017",
+        "title": "API 응답 상태 코드와 오류 계약 정리"
+      },
+      {
+        "chunk_id": "9e50a0e911334afc0779adf8729e4ea86e6f89cb610464d232c8114d64718130",
+        "chunk_index": null,
+        "chunk_text": "## GET 요청\nGET은 서버에 저장된 리소스를 조회할 때 사용하는 HTTP 메서드다. 일반적으로 요청 데이터는 URL의 query string에 포함된다.\n\n```http\nGET /api/posts?page=2&limit=10 HTTP/1.1\nHost: example.com\n```\n\nGET 요청은 동일한 요청을 반복해도 서버의 상태를 변경하지 않는 안전한 메서드로 설계되어 있다.\n\n## POST 요청\nPOST는 서버에 데이터를 제출해 새로운 리소스를 생성하거나 서버 측 처리를 요청할 때 사용한다.\n\n```http\nPOST /api/posts HTTP/1.1\nContent-Type: application/json\n\n{\n  \"title\": \"HTTP 메서드 정리\",\n  \"body\": \"GET과 POST의 차이\"\n}\n```\n\n요청 본문에 데이터를 담을 수 있지만 POST라고 해서 자동으로 데이터가 암호화되는 것은 아니다. 전송 구간의 보호는 HTTPS가 담당한다.\n\n## API 설계 시 고려 사항\n조회 기능은 GET, 새로운 게시글 생성은 POST로 구분하는 것이 일반적이다.\n\n메서드의 의미를 일관되게 사용하면 API를 호출하는 클라이언트가 요청의 목적을 예측하기 쉽다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.05006686191580954,
+        "seed_key": "chunking-002",
+        "title": "HTTP 요청에서 GET과 POST를 구분하는 기준"
+      },
+      {
+        "chunk_id": "c5c0d439da9131427a17a387814e8b85c911282c0dd813055cb2d47e786cb837",
+        "chunk_index": null,
+        "chunk_text": "`(status, created_at)` 인덱스는 status 조건을 먼저 사용하는 쿼리에서 유리할 수 있다.\n\n하지만 created_at만 단독으로 조건에 사용하는 쿼리까지 항상 효율적으로 처리한다고 볼 수는 없다.\n\n인덱스 생성 전후의 실행 계획과 실제 응답 시간을 함께 비교하는 것이 좋다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b5",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.04813014737404877,
+        "seed_key": "chunking-004",
+        "title": "데이터베이스 인덱스가 조회 속도에 미치는 영향"
+      },
+      {
+        "chunk_id": "c604d2567752f5ffff59eeb3e77b441a6a9950a49461e12bc4b1f8dec2c3c6f1",
+        "chunk_index": null,
+        "chunk_text": "## 이진 탐색의 전제 조건\n이진 탐색(binary search)은 정렬된 배열에서 특정 값을 찾는 알고리즘이다. 탐색 범위의 중간 원소와 목표 값을 비교해 절반의 범위를 제거한다.\n\n## 반복문 구현\n```python\ndef binary_search(values, target):\n    left = 0\n    right = len(values) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n\n        if values[mid] == target:\n            return mid\n\n        if values[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n\n    return -1\n```\n\n`left`와 `right`는 현재 탐색 구간의 양 끝 인덱스다.\n\n`left <= right` 조건은 탐색 구간에 원소가 하나만 남은 경우도 검사하기 위해 필요하다.\n\n## 경계 조건 확인\n빈 배열에서는 처음부터 left가 right보다 크므로 반복문에 진입하지 않는다.\n\n목표 값이 배열의 첫 원소나 마지막 원소인 경우도 정상적으로 처리해야 한다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b4",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.03910757074259307,
+        "seed_key": "chunking-003",
+        "title": "이진 탐색의 동작 원리와 경계 조건"
+      },
+      {
+        "chunk_id": "2cb0f69c4e66e941a8207f277d2111f586fd484974618b52bf6c5f2754323914",
+        "chunk_index": null,
+        "chunk_text": "이 경우 댓글 문서에 게시글 ID를 저장하고 필요한 시점에 별도 조회하거나 aggregation으로 결합할 수 있다.\n\n## 데이터 모델 결정 기준\n데이터 모델은 관계형 데이터베이스의 정규화 규칙만으로 결정하지 않는다.\n\n실제 조회 패턴, 문서 크기 제한, 갱신 빈도, 동시성, 페이지네이션 요구를 함께 살펴야 한다.\n\n현재 프로젝트의 seed 데이터처럼 게시글마다 소수의 댓글을 함께 저장하고 상세 화면에서 함께 조회한다면 임베디드 댓글 구조가 구현을 단순하게 만들 수 있다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bb",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.03808918873963083,
+        "seed_key": "chunking-010",
+        "title": "MongoDB 게시글과 댓글을 저장하는 데이터 모델"
+      }
+    ]
+  },
+  {
+    "id": "Q22",
+    "question": "김치찌개를 맛있게 끓이는 방법은?",
+    "relevant_seed_keys": [],
+    "status": 200,
+    "latency_ms": 766,
+    "answer": "제공된 문서에서 근거를 찾지 못했습니다.",
+    "insufficient": true,
+    "reason": "최고 검색 점수가 0.15 미만입니다.",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "seed-034",
+      "chunking-006",
+      "seed-025",
+      "seed-033",
+      "chunking-006"
+    ],
+    "source_titles": [
+      "문서 Chunking 크기와 검색 품질",
+      "RAG 검색에서 문서 청킹이 필요한 이유",
+      "RAG에서 chunk size는 어떻게 정하나요?",
+      "RAG 문서를 적절한 크기로 분할하는 방법",
+      "RAG 검색에서 문서 청킹이 필요한 이유"
+    ],
+    "sources": [
+      {
+        "chunk_id": "2a4cb95bb427cce9ebccac8db6d9a560c3638b6a2c9430a3eb7ddf36b8061bd9",
+        "chunk_index": null,
+        "chunk_text": "질문 유형에 따라 chunk 크기와 overlap을 조정하고 검색 결과를 비교하는 것이 좋습니다.",
+        "post_id": "6b1cfef3b3b6480199428620",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.11253082826198656,
+        "seed_key": "seed-034",
+        "title": "문서 Chunking 크기와 검색 품질"
+      },
+      {
+        "chunk_id": "4a4e46903b87e542e1f1d40fc04e1847725d64ba6f6f2b3a6da5394596749ca7",
+        "chunk_index": null,
+        "chunk_text": "## 문서 전체를 한 번에 임베딩하는 문제\n게시글 하나를 긴 문자열로 합쳐 임베딩하면 문서의 여러 주제가 하나의 벡터에 섞일 수 있다.\n\n사용자의 질문이 게시글의 특정 문단이나 코드 설명에 관한 것이라면 전체 문서 벡터만으로는 관련 구간을 정확하게 찾기 어려울 수 있다.\n\n## 청크 단위 검색\n문서를 의미 있는 구간으로 나누고 각 구간을 독립적으로 임베딩하면 검색 결과가 질문과 관련된 부분을 더 구체적으로 가리킬 수 있다.\n\n검색 결과에는 원본 게시글 ID와 청크 순서 등의 메타데이터를 함께 저장할 수 있다.\n\n## 구조 기반 청킹\n문서에 제목, 소제목, 문단, 목록, 코드 블록이 있다면 먼저 문서 구조를 기준으로 나눈다.\n\n문단의 의미를 유지하고 코드 블록이 설명과 분리되지 않도록 하는 것이 중요하다.\n\n## 재귀적 청킹\n구조를 기준으로 나눈 구간 중 목표 토큰 수를 초과하는 구간은 다시 작은 단위로 나눈다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.10187111660678783,
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유"
+      },
+      {
+        "chunk_id": "8efe3f80f85e90e52f89b92a638d21975ba3fc738a8b8fd755a0c32e9fe7bf4a",
+        "chunk_index": null,
+        "chunk_text": "문서의 의미 단위를 고려하고 실제 질문으로 검색 결과를 평가하면서 조정하는 것이 좋습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8591",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.0960741900671207,
+        "seed_key": "seed-025",
+        "title": "RAG에서 chunk size는 어떻게 정하나요?"
+      },
+      {
+        "chunk_id": "43146440eb2f3de5d75174953b50f9c082fdcbbed6b8d4e5fd6e4a8d47a100d8",
+        "chunk_index": null,
+        "chunk_text": "문장이나 문단의 의미 단위를 기준으로 나누고 검색 결과를 평가해 보세요.",
+        "post_id": "6b1cfef3b3b648019942861f",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.09019435849065563,
+        "seed_key": "seed-033",
+        "title": "RAG 문서를 적절한 크기로 분할하는 방법"
+      },
+      {
+        "chunk_id": "73d2708f4e073f3c7460184331ea11b12a70a91d34a9540dc257e9a65ea39781",
+        "chunk_index": null,
+        "chunk_text": "청크에 제목이나 상위 소제목 정보를 함께 넣을지도 검색 실험에서 비교하면 좋겠습니다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21b7",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.08161314021509396,
+        "seed_key": "chunking-006",
+        "title": "RAG 검색에서 문서 청킹이 필요한 이유"
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "question": "뉴욕 증시 마감 시황은 어떻게 됐어?",
+    "relevant_seed_keys": [],
+    "status": 200,
+    "latency_ms": 817,
+    "answer": "제공된 문서에서 근거를 찾지 못했습니다.",
+    "insufficient": true,
+    "reason": "최고 검색 점수가 0.15 미만입니다.",
+    "error": "",
+    "source_count": 5,
+    "unique_source_count": 5,
+    "source_seed_keys": [
+      "chunking-019",
+      "chunking-011",
+      "chunking-011",
+      "seed-017",
+      "seed-023"
+    ],
+    "source_titles": [
+      "검색 결과에 원본 게시글과 댓글 출처를 연결하기",
+      "긴 기술 문서를 검색용 데이터로 변환한 과정",
+      "긴 기술 문서를 검색용 데이터로 변환한 과정",
+      "교착 상태가 발생하는 네 가지 조건",
+      "REST API에서 GET과 POST의 차이"
+    ],
+    "sources": [
+      {
+        "chunk_id": "56bcc3a16072851fc4823049a0bbeba41b5b2b0a3503d8757244b1d565bd03ae",
+        "chunk_index": null,
+        "chunk_text": "## 검색 결과와 원본 데이터\n벡터 검색 결과에는 임베딩에 사용한 텍스트뿐 아니라 원본 문서의 식별 정보가 필요하다.\n\n검색된 청크가 어떤 게시글이나 댓글에서 생성되었는지 알아야 상세 화면으로 이동하거나 주변 문맥을 추가로 조회할 수 있다.\n\n## 메타데이터 예시\n```python\nmetadata = {\n    \"record_type\": \"comment\",\n    \"post_id\": \"65f000000000000000000001\",\n    \"comment_index\": 2,\n    \"author\": \"developer_b\",\n    \"created_at\": \"2026-12-10T10:30:00+00:00\",\n    \"chunk_index\": 0,\n}\n```\n\n게시글 청크라면 record_type을 post로 구분하고 댓글 청크라면 comment로 구분할 수 있다.\n\n댓글은 post_id를 통해 부모 게시글과 연결한다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21c4",
+        "rank": 1,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.0358845506008807,
+        "seed_key": "chunking-019",
+        "title": "검색 결과에 원본 게시글과 댓글 출처를 연결하기"
+      },
+      {
+        "chunk_id": "c33ffef8144b26ec703c09a03c3bdffd8849180cd2a4aaa4e7d020642e08baf3",
+        "chunk_index": null,
+        "chunk_text": "네. 댓글 자체의 작성자와 작성일도 메타데이터로 유지할 계획입니다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bc",
+        "rank": 2,
+        "record_index": null,
+        "record_type": "comment",
+        "score": 0.03515113655823692,
+        "seed_key": "chunking-011",
+        "title": "긴 기술 문서를 검색용 데이터로 변환한 과정"
+      },
+      {
+        "chunk_id": "0f9d2dee648add3b73c0ee3f98d717c8bd50c487476c094e73deafd10d57ff1d",
+        "chunk_index": null,
+        "chunk_text": "## 원본 데이터 확인\n검색용 데이터를 만들기 전에 원본 게시글의 필드와 자료형을 확인했다.\n\n제목, 본문, 태그, 작성자, 작성일, 댓글은 역할이 다르므로 하나의 문자열로 무작정 합치지 않고 필드별로 관리하기로 했다.\n\n## 임베딩 입력 구성\n게시글 본문을 임베딩할 때 제목과 태그를 함께 포함하면 본문만으로는 드러나지 않는 주제를 보완할 수 있다.\n\n다만 검색 결과를 화면에 표시할 때 사용할 원본 제목, 작성자, 날짜 등의 메타데이터는 별도로 보존한다.\n\n예를 들어 임베딩 입력은 다음처럼 구성할 수 있다.\n\n```text\n제목: MongoDB 인덱스 설계\n태그: Database, MongoDB\n본문:\n인덱스는 조회 조건에 맞는 데이터를 빠르게 찾기 위한 자료구조다.\n...\n```\n\n## 댓글 처리\n댓글은 게시글 본문과 다른 사용자의 질문이나 보충 설명을 담을 수 있다.",
+        "post_id": "6b1d0a4b0a6f7d62cebc21bc",
+        "rank": 3,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.03481262046827117,
+        "seed_key": "chunking-011",
+        "title": "긴 기술 문서를 검색용 데이터로 변환한 과정"
+      },
+      {
+        "chunk_id": "f65b50d7db76c36368d8d3b713100b53bf960c5a41157e819ee3525416ef9cc3",
+        "chunk_index": null,
+        "chunk_text": "교착 상태는 여러 프로세스가 서로 자원을 기다리며 진행하지 못하는 상태입니다. 상호 배제, 점유와 대기, 비선점, 순환 대기의 의미를 정리하고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f8589",
+        "rank": 4,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.02867895105572314,
+        "seed_key": "seed-017",
+        "title": "교착 상태가 발생하는 네 가지 조건"
+      },
+      {
+        "chunk_id": "414131c884e710b26c9b0454e250c19f0a38a4dff5ed1b1f9cfe50ff883814fb",
+        "chunk_index": null,
+        "chunk_text": "GET은 리소스를 조회하고 POST는 데이터를 제출하거나 새로운 리소스를 생성할 때 사용합니다. 요청 본문과 멱등성 측면의 차이를 알고 싶습니다.",
+        "post_id": "6b1bd1cf6860c3fcc30f858f",
+        "rank": 5,
+        "record_index": null,
+        "record_type": "post",
+        "score": 0.024065751434821217,
+        "seed_key": "seed-023",
+        "title": "REST API에서 GET과 POST의 차이"
+      }
+    ]
+  }
+]

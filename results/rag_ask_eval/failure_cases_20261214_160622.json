@@ -1,0 +1,99 @@
+{
+  "tested_at": "2026-12-14T16:06:22",
+  "method": "Flask test client + monkeypatch (실제 외부 장애를 유발하지 않음)",
+  "cases": [
+    {
+      "name": "llm_exception",
+      "expected": "502 JSON error",
+      "status": 502,
+      "body": {
+        "error": "답변 생성에 실패했습니다."
+      },
+      "pass": true
+    },
+    {
+      "name": "empty_answer",
+      "expected": "502 JSON error",
+      "status": 502,
+      "body": {
+        "error": "답변 생성이 비어 있습니다."
+      },
+      "pass": true
+    },
+    {
+      "name": "truncated_max_tokens",
+      "expected": "200 insufficient true, sources []",
+      "status": 200,
+      "body": {
+        "answer": "제공된 문서에서 근거를 찾지 못했습니다.",
+        "insufficient": true,
+        "reason": "LLM 답변이 잘렸거나 형식 오류입니다.",
+        "sources": []
+      },
+      "pass": true
+    },
+    {
+      "name": "blocked_safety",
+      "expected": "200 insufficient true, sources []",
+      "status": 200,
+      "body": {
+        "answer": "제공된 문서에서 근거를 찾지 못했습니다.",
+        "insufficient": true,
+        "reason": "LLM 응답이 차단되었습니다.",
+        "sources": []
+      },
+      "pass": true
+    },
+    {
+      "name": "blocked_empty_safety",
+      "expected": "200 insufficient true, sources []",
+      "status": 200,
+      "body": {
+        "answer": "제공된 문서에서 근거를 찾지 못했습니다.",
+        "insufficient": true,
+        "reason": "LLM 응답이 차단되었습니다.",
+        "sources": []
+      },
+      "pass": true
+    },
+    {
+      "name": "embedding_502",
+      "expected": "502 JSON error, retryable false",
+      "status": 502,
+      "body": {
+        "error": "임베딩 요청에 실패했습니다.",
+        "retryable": false
+      },
+      "pass": true
+    },
+    {
+      "name": "embedding_503",
+      "expected": "503 JSON error, retryable true",
+      "status": 503,
+      "body": {
+        "error": "임베딩 요청에 실패했습니다.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "empty_question",
+      "expected": "400 JSON error",
+      "status": 400,
+      "body": {
+        "error": "질문을 입력해 주세요."
+      },
+      "pass": true
+    },
+    {
+      "name": "question_over_1000",
+      "expected": "400 JSON error",
+      "status": 400,
+      "body": {
+        "error": "질문이 너무 깁니다. 1000자 이하로 입력해 주세요."
+      },
+      "pass": true
+    }
+  ],
+  "summary": "9/9 pass, 서버 예외/행 없음"
+}

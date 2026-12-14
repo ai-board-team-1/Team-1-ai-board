@@ -17,6 +17,9 @@ db = client["ai_board"]
 posts_collection = db["posts"]
 # rag 검색용 chunks 컬렉션 선택
 chunks_collection = db["chunks"] 
+# MCP 도구 호출 기록용 컬렉션"
+tool_logs_collection = db["tool_logs"]
 # MongoDB 서버에 ping 명령을 보내 연결 상태를 확인한다. 
 client.admin.command("ping")
-print("MongoDB 연결 성공!")
+import sys
+print("MongoDB 연결 성공!", file=sys.stderr)

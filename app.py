@@ -136,6 +136,36 @@ def rag_search():
     }), 200
 
 # RAG 답변 API: 검색 결과를 출처 단위로 묶어 Gemini에 넘기고 답변/출처를 반환한다.
+def llm_response_problem(response):
+    try:
+        text = (response.text or "").strip()
+    except Exception:
+        text = ""
+
+    reasons = []
+    for candidate in getattr(response, "candidates", None) or []:
+        finish_reason = getattr(candidate, "finish_reason", None)
+        value = getattr(finish_reason, "value", finish_reason)
+        reasons.append(str(value).upper())
+
+    blocked_reasons = (
+        "SAFETY", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII",
+        "IMAGE_SAFETY", "IMAGE_PROHIBITED_CONTENT", "IMAGE_OTHER",
+        "IMAGE_RECITATION", "MODEL_ARMOR"
+    )
+    truncated_reasons = ("MAX_TOKENS", "MALFORMED_RESPONSE", "MALFORMED_FUNCTION_CALL")
+
+    if any(reason in blocked_reasons for reason in reasons):
+        return "blocked", "LLM 응답이 차단되었습니다."
+    if any(reason in truncated_reasons for reason in reasons):
+        return "truncated", "LLM 답변이 잘렸거나 형식 오류입니다."
+    if not text:
+        if reasons:
+            return "blocked", "LLM 응답이 차단되었습니다."
+        return "empty", "LLM 응답이 비어 있습니다."
+    return "ok", ""
+
+
 @app.post("/api/rag/ask")
 def rag_ask():
     data = request.get_json(silent=True)
@@ -264,6 +294,16 @@ def rag_ask():
             model=model_name,
             contents=prompt
         )
+        problem, problem_reason = llm_response_problem(response)
+        if problem == "empty":
+            return jsonify({"error": "답변 생성이 비어 있습니다."}), 502
+        if problem in {"blocked", "truncated"}:
+            return jsonify({
+                "answer": "제공된 문서에서 근거를 찾지 못했습니다.",
+                "insufficient": True,
+                "reason": problem_reason,
+                "sources": []
+            }), 200
         answer = (response.text or "").strip()
         if not answer:
             return jsonify({"error": "답변 생성이 비어 있습니다."}), 502

@@ -198,7 +198,7 @@ def create_chunks(documents):
             nonlocal chunk_index
             if not selected_units:
                 return
-            chunk_index += 1
+            chunk_index += 1  # 이 줄을 이동해야 함
             chunk_body = "\n\n".join(
                 unit["text"]
                 for unit in selected_units
@@ -277,7 +277,7 @@ def create_chunks(documents):
         )
     return chunks
 # --------------------------------------------------
-# 7. KURE-v3 임베딩 생성
+# 7-1. KURE-v3 임베딩 생성
 # --------------------------------------------------
 def create_embeddings(chunks):
     vectors = []
@@ -300,6 +300,7 @@ def create_embeddings(chunks):
             raise RuntimeError(
                 "요청한 문서 수와 임베딩 응답 수가 다릅니다."
             )
+        # item은 Kure api가 반환한 임베딩 결과 객체 하나임
         for item in response.data:
             vector = item.embedding
             if len(vector) != DIMENSION:
@@ -316,6 +317,31 @@ def create_embeddings(chunks):
         )
         time.sleep(TOKEN_REQUEST_DELAY)
     return vectors
+# --------------------------------------------------
+# 7-2. 사용자 질문 임베딩 생성
+# --------------------------------------------------
+def create_query_embedding(query):
+    response = client.embeddings.create(
+        model=MODEL,
+        input=[query],
+        extra_body={
+            "input_type": "query"
+        }
+    )
+    vector = np.asarray(
+        response.data[0].embedding,
+        dtype=np.float64
+    )
+    if len(vector) != DIMENSION:
+        raise ValueError(
+            f"임베딩 차원 불일치: {len(vector)}"
+        )
+    norm = np.linalg.norm(vector)
+    print("질문:", query)
+    print("모델:", MODEL)
+    print("차원:", len(vector))
+    print("L2 norm:", norm)
+    return vector
 # --------------------------------------------------
 # 8. MongoDB 저장
 # --------------------------------------------------

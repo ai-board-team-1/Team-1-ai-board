@@ -19,6 +19,8 @@
       <div class="options">
         <!-- 켜면 Gemini가 질문을 검색어로 고친 뒤 검색합니다. 답변은 원래 질문으로 만듭니다. -->
         <label class="option"><input name="rewrite" type="checkbox"> 질문 다듬기</label>
+        <!-- 켜면 "크래프톤 정글"처럼 게시판 전체에 해당하는 말을 질문에서 빼고 검색합니다. Gemini를 부르지 않습니다. -->
+        <label class="option"><input name="strip" type="checkbox"> 흔한 단어 빼기</label>
       </div>
       <div class="question">
         <label for="question">질문</label>
@@ -55,10 +57,10 @@
       return link;
     }
 
-    function showAnswer(data, rewrite) {
+    function showAnswer(data, showQuery) {
       answerBox.replaceChildren();
-      // 질문 다듬기를 켰을 때만 실제로 검색한 문장을 보여 줍니다.
-      if (rewrite) answerBox.append(element("p", `검색한 문장: ${data.query}`, "query"));
+      // 검색 옵션을 하나라도 켰을 때만 실제로 검색한 문장을 보여 줍니다.
+      if (showQuery) answerBox.append(element("p", `검색한 문장: ${data.query}`, "query"));
       answerBox.append(element("h2", "Gemini 답변"), element("p", data.answer));
       const sources = element("div", "참고한 글", "sources");
       if (data.sources.length === 0) sources.append(" 없음");
@@ -106,17 +108,18 @@
       button.textContent = "확인 중…";
       error.textContent = "";
       const rewrite = form.rewrite.checked;
+      const strip = form.strip.checked;
       try {
         const response = await fetch("/api/inspect", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: form.question.value.trim(), count: Number(form.count.value), rewrite }),
+          body: JSON.stringify({ question: form.question.value.trim(), count: Number(form.count.value), rewrite, strip }),
         });
         const data = await response.json();
         if (!response.ok) {
           error.textContent = data.error;
         } else {
-          showAnswer(data, rewrite);
+          showAnswer(data, rewrite || strip);
           showChunks(data.chunks);
         }
       } catch {

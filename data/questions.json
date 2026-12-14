@@ -64,7 +64,7 @@
     "question": "MongoDB 연결 URI에 비밀번호의 특수문자가 포함되어 있으면 어떻게 처리해야 하는가?",
     "relevant_seed_keys": ["seed-032"]
   },
-    {
+  {
     "id": "Q14",
     "question": "RAG에서 긴 문서를 청크로 분할하는 이유와 적절한 분할 기준은?",
     "relevant_seed_keys": [
@@ -105,5 +105,20 @@
     "id": "Q20",
     "question": "일반적인 LLM 호출과 AI Agent의 차이는 무엇인가?",
     "relevant_seed_keys": ["seed-029"]
+  },
+  {
+    "id": "Q21",
+    "question": "오늘 서울 날씨는 어때?",
+    "relevant_seed_keys": []
+  },
+  {
+    "id": "Q22",
+    "question": "김치찌개를 맛있게 끓이는 방법은?",
+    "relevant_seed_keys": []
+  },
+  {
+    "id": "Q23",
+    "question": "뉴욕 증시 마감 시황은 어떻게 됐어?",
+    "relevant_seed_keys": []
   }
 ]

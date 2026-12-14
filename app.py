@@ -1,12 +1,22 @@
 import os
 from datetime import datetime, timezone
 # MongoDB 컬렉션 가져오기
+from pymongo.errors import PyMongoError
 from database import posts_collection
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request, render_template
 from bson import ObjectId
 from bson.errors import InvalidId
 from google import genai
+from document import EmbeddingError, create_query_embedding
+from search import calculate_similarities, load_chunks, search_top_k
+
+DEFAULT_K = 5
+MAX_K = 50
+MAX_QUESTION_CHARS = 1000
+ASK_DEFAULT_K = 10
+ASK_MAX_K = 20
+MIN_RELEVANCE_SCORE = 0.15
 
 # api 호출 관리하기 위한 환경변수를 사용하겠다. 
 load_dotenv()
@@ -44,6 +54,228 @@ def ai_hello():
         "answer": response.text,
         "total_tokens": response.usage_metadata.total_token_count,
     })
+
+def retrieve_chunks(question, k):
+    query_vector = create_query_embedding(question)
+    chunks = load_chunks()
+    if not chunks:
+        return []
+    scores = calculate_similarities(
+        query_vector,
+        chunks,
+        metric="cosine"
+    )
+    return search_top_k(
+        chunks,
+        scores,
+        k=k,
+        higher_is_better=True
+    )
+
+# RAG 검색 API: 질문 검증 후 상위 k개 청크를 반환한다.
+@app.post("/api/rag/search")
+def rag_search():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "JSON 요청 본문이 필요합니다."}), 400
+
+    question = data.get("question")
+    if not isinstance(question, str) or not question.strip():
+        return jsonify({"error": "질문을 입력해 주세요."}), 400
+    question = question.strip()
+    if len(question) > MAX_QUESTION_CHARS:
+        return jsonify({
+            "error": f"질문이 너무 깁니다. {MAX_QUESTION_CHARS}자 이하로 입력해 주세요."
+        }), 400
+
+    k = data.get("k", DEFAULT_K)
+    if isinstance(k, bool) or not isinstance(k, int):
+        return jsonify({"error": "k는 1 이상의 정수여야 합니다."}), 400
+    if k < 1 or k > MAX_K:
+        return jsonify({
+            "error": f"k는 1 이상 {MAX_K} 이하여야 합니다."
+        }), 400
+
+    try:
+        results = retrieve_chunks(question, k)
+    except EmbeddingError as error:
+        status_code = 502 if not error.retryable else 503
+        return jsonify({
+            "error": "임베딩 요청에 실패했습니다.",
+            "retryable": error.retryable
+        }), status_code
+    except ValueError:
+        return jsonify({"error": "임베딩 결과가 올바르지 않습니다."}), 500
+    except PyMongoError:
+        return jsonify({"error": "검색 저장소를 일시적으로 사용할 수 없습니다."}), 503
+    except Exception:
+        return jsonify({"error": "검색 중 내부 오류가 발생했습니다."}), 500
+
+    if not results:
+        return jsonify({"results": [], "count": 0}), 200
+
+    serialized_results = []
+    for rank, result in enumerate(results, start=1):
+        chunk = result["chunk"]
+        serialized_results.append({
+            "rank": rank,
+            "score": result["score"],
+            "chunk_id": str(chunk.get("_id", "")),
+            "title": chunk.get("title", ""),
+            "post_id": chunk.get("post_id", ""),
+            "record_type": chunk.get("record_type", ""),
+            "record_index": chunk.get("record_index"),
+            "chunk_index": chunk.get("chunk_index"),
+            "seed_key": chunk.get("seed_key"),
+            "chunk_text": chunk.get("chunk_text", "")
+        })
+
+    return jsonify({
+        "results": serialized_results,
+        "count": len(serialized_results)
+    }), 200
+
+# RAG 답변 API: 검색 결과를 출처 단위로 묶어 Gemini에 넘기고 답변/출처를 반환한다.
+@app.post("/api/rag/ask")
+def rag_ask():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "JSON 요청 본문이 필요합니다."}), 400
+
+    question = data.get("question")
+    if not isinstance(question, str) or not question.strip():
+        return jsonify({"error": "질문을 입력해 주세요."}), 400
+    question = question.strip()
+    if len(question) > MAX_QUESTION_CHARS:
+        return jsonify({
+            "error": f"질문이 너무 깁니다. {MAX_QUESTION_CHARS}자 이하로 입력해 주세요."
+        }), 400
+
+    k = data.get("k", ASK_DEFAULT_K)
+    if isinstance(k, bool) or not isinstance(k, int):
+        return jsonify({"error": "k는 1 이상의 정수여야 합니다."}), 400
+    if k < 1 or k > ASK_MAX_K:
+        return jsonify({
+            "error": f"k는 1 이상 {ASK_MAX_K} 이하여야 합니다."
+        }), 400
+
+    try:
+        results = retrieve_chunks(question, k)
+    except EmbeddingError as error:
+        status_code = 502 if not error.retryable else 503
+        return jsonify({
+            "error": "임베딩 요청에 실패했습니다.",
+            "retryable": error.retryable
+        }), status_code
+    except ValueError:
+        return jsonify({"error": "임베딩 결과가 올바르지 않습니다."}), 500
+    except PyMongoError:
+        return jsonify({"error": "검색 저장소를 일시적으로 사용할 수 없습니다."}), 503
+    except Exception:
+        return jsonify({"error": "검색 중 내부 오류가 발생했습니다."}), 500
+
+    if not results:
+        return jsonify({
+            "answer": "제공된 문서에서 근거를 찾지 못했습니다.",
+            "insufficient": True,
+            "reason": "검색 결과가 없습니다.",
+            "sources": []
+        }), 200
+
+    if results[0]["score"] < MIN_RELEVANCE_SCORE:
+        return jsonify({
+            "answer": "제공된 문서에서 근거를 찾지 못했습니다.",
+            "insufficient": True,
+            "reason": f"최고 검색 점수가 {MIN_RELEVANCE_SCORE} 미만입니다.",
+            "sources": [
+                {
+                    "rank": i,
+                    "score": result["score"],
+                    "chunk_id": str(result["chunk"].get("_id", "")),
+                    "title": result["chunk"].get("title", ""),
+                    "post_id": result["chunk"].get("post_id", ""),
+                    "record_type": result["chunk"].get("record_type", ""),
+                    "record_index": result["chunk"].get("record_index"),
+                    "chunk_index": result["chunk"].get("chunk_index"),
+                    "seed_key": result["chunk"].get("seed_key"),
+                    "chunk_text": result["chunk"].get("chunk_text", "")
+                }
+                for i, result in enumerate(results[:5], start=1)
+            ]
+        }), 200
+
+    # 출처 단위(post_id + record_type + record_index)로 묶고, 출처당 최대 2청크만 쓴다.
+    grouped = []
+    seen_sources = {}
+    for result in results:
+        chunk = result["chunk"]
+        source_key = (
+            chunk.get("post_id"),
+            chunk.get("record_type"),
+            chunk.get("record_index"),
+        )
+        if source_key not in seen_sources:
+            seen_sources[source_key] = len(grouped)
+            grouped.append([])
+        if len(grouped[seen_sources[source_key]]) < 2:
+            grouped[seen_sources[source_key]].append(result)
+        if len(grouped) >= 5:
+            break
+
+    context_lines = []
+    sources = []
+    for source_index, source_results in enumerate(grouped, start=1):
+        for result in source_results:
+            chunk = result["chunk"]
+            context_lines.append(
+                f"[{source_index}] ({chunk.get('record_type', '')} / "
+                f"{chunk.get('title', '')} / chunk {chunk.get('chunk_index', '')})\n"
+                f"{chunk.get('chunk_text', '')}"
+            )
+            sources.append({
+                "rank": len(sources) + 1,
+                "score": result["score"],
+                "chunk_id": str(chunk.get("_id", "")),
+                "title": chunk.get("title", ""),
+                "post_id": chunk.get("post_id", ""),
+                "record_type": chunk.get("record_type", ""),
+                "record_index": chunk.get("record_index"),
+                "chunk_index": chunk.get("chunk_index"),
+                "seed_key": chunk.get("seed_key"),
+                "chunk_text": chunk.get("chunk_text", "")
+            })
+
+    prompt = f"""
+다음 검색 결과만 근거로 질문에 답해라.
+검색 결과의 제목과 본문이 질문과 관련 있으면 답해라. 관련 문장이 있으면 인용하라.
+정말 관련 내용이 없어서 답할 수 없을 때만 "제공된 문서에서 근거를 찾지 못했습니다."라고 답하고 추측하지 마라.
+답변에서는 사용한 근거를 [1], [2] 형태로 표시해라.
+
+질문: {question}
+
+근거:
+{chr(10).join(context_lines)}
+"""
+    model_name = os.getenv("GEMINI_MODEL")
+    if not model_name:
+        return jsonify({"error": "GEMINI_MODEL이 설정되지 않았습니다."}), 500
+    try:
+        response = client.models.generate_content(
+            model=model_name,
+            contents=prompt
+        )
+        answer = (response.text or "").strip()
+        if not answer:
+            return jsonify({"error": "답변 생성이 비어 있습니다."}), 502
+    except Exception:
+        return jsonify({"error": "답변 생성에 실패했습니다."}), 502
+
+    return jsonify({
+        "answer": answer,
+        "insufficient": False,
+        "reason": "",
+        "sources": sources
+    }), 200
 
 # 게시글 목록 조회
 @app.route("/api/posts", methods=["GET"])

@@ -7,6 +7,7 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="{{ url_for('static', filename='board.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='helper.js') }}" defer></script>
 </head>
 <body>
     <header>
@@ -19,6 +20,20 @@
         <div id="posts-container">
             게시글을 불러오는 중입니다.
         </div>
+
+        <section class="summary-section" id="assistant-section">
+            <h2>AI 게시판 도우미</h2>
+            <form id="ask-form">
+                <label for="ask-question">질문</label>
+                <textarea id="ask-question" required maxlength="1000"
+                          placeholder="게시판 데이터로 답을 받고 싶은 질문을 입력하세요."></textarea>
+                <button type="submit" id="ask-button">질문하기</button>
+            </form>
+            <p id="ask-message" role="status" aria-live="polite"></p>
+            <div id="ask-answer" class="ask-answer"></div>
+            <h3>참고 게시글</h3>
+            <div id="ask-sources" class="ask-sources"></div>
+        </section>
     </main>
 </body>
 </html>

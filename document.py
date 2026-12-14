@@ -7,7 +7,13 @@ import hashlib
 from pathlib import Path
 import numpy as np
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import (
+    OpenAI,
+    APIStatusError,
+    APIConnectionError,
+    APITimeoutError,
+    RateLimitError,
+)
 # --------------------------------------------------
 # 1. 프로젝트 설정
 # --------------------------------------------------
@@ -29,17 +35,69 @@ MAX_SIZE = 384
 OVERLAP = 0
 TOKEN_REQUEST_DELAY = 0.2
 EMBEDDING_BATCH_SIZE = 8
+API_MAX_ATTEMPTS = 3
+API_RETRY_DELAY = 2.0
+QUERY_EMBEDDING_MAX_ATTEMPTS = 2
+QUERY_EMBEDDING_RETRY_DELAY = 1.0
+
+# --------------------------------------------------
+# 1-1. 임베딩 API 재시도
+# --------------------------------------------------
+class EmbeddingError(RuntimeError):
+    def __init__(self, message, retryable=False, status_code=None):
+        super().__init__(message)
+        self.retryable = retryable
+        self.status_code = status_code
+
+def is_retryable_embedding_error(error):
+    if isinstance(error, (APITimeoutError, APIConnectionError, RateLimitError)):
+        return True
+    if isinstance(error, APIStatusError):
+        return error.status_code in {408, 429, 500, 502, 503, 504}
+    return False
+
+def call_with_retry(
+    callback,
+    max_attempts=API_MAX_ATTEMPTS,
+    retry_delay=API_RETRY_DELAY
+):
+    """일시적인 임베딩 API 오류만 재시도한다. 인증/잘못된 요청은 즉시 실패시킨다."""
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return callback()
+        except Exception as error:
+            retryable = is_retryable_embedding_error(error)
+            if not retryable:
+                raise EmbeddingError(
+                    "임베딩 요청이 거부되었습니다.",
+                    retryable=False,
+                    status_code=getattr(error, "status_code", None)
+                ) from error
+            if attempt == max_attempts:
+                raise EmbeddingError(
+                    "임베딩 서비스가 일시적으로 실패했습니다.",
+                    retryable=True,
+                    status_code=getattr(error, "status_code", None)
+                ) from error
+            wait_time = retry_delay * attempt
+            print(f"{wait_time}초 후 다시 시도합니다. ({attempt}/{max_attempts - 1})")
+            time.sleep(wait_time)
+    raise EmbeddingError("임베딩 API 요청이 실패했습니다.")
+
 # --------------------------------------------------
 # 2. KURE 토큰 수 측정
 # --------------------------------------------------
 def count_tokens(text):
-    response = client.embeddings.create(
-        model=MODEL,
-        input=[text],
-        extra_body={
-            "input_type": "document"
-        }
-    )
+    def request():
+        return client.embeddings.create(
+            model=MODEL,
+            input=[text],
+            extra_body={
+                "input_type": "document"
+            }
+        )
+
+    response = call_with_retry(request)
     if response.usage is None:
         raise RuntimeError("KURE API에서 토큰 수를 반환하지 않았습니다.")
     time.sleep(TOKEN_REQUEST_DELAY)
@@ -218,6 +276,8 @@ def create_chunks(documents):
                 "chunk_text": chunk_body,
                 "embedding_text": embedding_text,
                 "token_count": token_count,
+                "embedding_model": MODEL,
+                "embedding_dimension": DIMENSION,
                 "structure_types": list(dict.fromkeys(
                     unit["structure_type"]
                     for unit in selected_units
@@ -289,13 +349,17 @@ def create_embeddings(chunks):
         batch = texts[
             start:start + EMBEDDING_BATCH_SIZE
         ]
-        response = client.embeddings.create(
-            model=MODEL,
-            input=batch,
-            extra_body={
-                "input_type": "document"
-            }
-        )
+
+        def request(batch=batch):
+            return client.embeddings.create(
+                model=MODEL,
+                input=batch,
+                extra_body={
+                    "input_type": "document"
+                }
+            )
+
+        response = call_with_retry(request)
         if len(response.data) != len(batch):
             raise RuntimeError(
                 "요청한 문서 수와 임베딩 응답 수가 다릅니다."
@@ -321,12 +385,19 @@ def create_embeddings(chunks):
 # 7-2. 사용자 질문 임베딩 생성
 # --------------------------------------------------
 def create_query_embedding(query):
-    response = client.embeddings.create(
-        model=MODEL,
-        input=[query],
-        extra_body={
-            "input_type": "query"
-        }
+    def request():
+        return client.embeddings.create(
+            model=MODEL,
+            input=[query],
+            extra_body={
+                "input_type": "query"
+            }
+        )
+
+    response = call_with_retry(
+        request,
+        max_attempts=QUERY_EMBEDDING_MAX_ATTEMPTS,
+        retry_delay=QUERY_EMBEDDING_RETRY_DELAY
     )
     vector = np.asarray(
         response.data[0].embedding,
@@ -380,6 +451,44 @@ def save_chunks(chunks, vectors):
     print(
         f"\nMongoDB 저장 완료: {len(operations)}개"
     )
+def validate_chunks(chunks, vectors):
+    """청크 수, 차원, 정규화, 필수 메타데이터를 확인한다."""
+    if len(chunks) != len(vectors):
+        raise ValueError("청크 수와 임베딩 벡터 수가 다릅니다.")
+
+    dimensions = {len(vector) for vector in vectors}
+    if dimensions != {DIMENSION}:
+        raise ValueError(f"임베딩 차원이 일치하지 않습니다: {dimensions}")
+
+    norms = [
+        float(np.linalg.norm(np.asarray(vector, dtype=np.float64)))
+        for vector in vectors
+    ]
+    if any(not 0.999 <= norm <= 1.001 for norm in norms):
+        raise ValueError("정규화되지 않은 임베딩이 있습니다.")
+
+    required_fields = (
+        "post_id",
+        "title",
+        "chunk_text",
+        "chunk_index",
+        "record_type",
+        "embedding_model",
+        "embedding_dimension",
+    )
+    for chunk, vector in zip(chunks, vectors):
+        missing = [
+            field for field in required_fields
+            if field not in chunk
+        ]
+        if missing:
+            raise ValueError(f"필수 메타데이터가 없습니다: {missing}")
+        if len(vector) != chunk["embedding_dimension"]:
+            raise ValueError("저장된 임베딩 차원과 메타데이터가 다릅니다.")
+
+    print(f"검증 완료: 청크 {len(chunks)}개, 차원 {DIMENSION}, 정규화 확인")
+
+
 # --------------------------------------------------
 # 9. 실행
 # --------------------------------------------------
@@ -387,12 +496,8 @@ def main():
     print("=" * 60)
     print("KURE-v3 문서 청킹 및 임베딩")
     print("=" * 60)
-    # 실험용 게시글 제외
-    posts = list(
-        posts_collection.find({
-            "dataset_type": {"$ne": "chunking_test"}
-        })
-    )
+    # 실제 데이터 전체(청킹 실험용 포함)를 처리한다
+    posts = list(posts_collection.find({}))
     if not posts:
         raise ValueError("처리할 게시글이 없습니다.")
     print(f"\n조회 게시글: {len(posts)}개")
@@ -434,6 +539,7 @@ def main():
         raise ValueError("최대 토큰 수를 초과한 청크가 있습니다.")
     print("\n===== KURE-v3 임베딩 시작 =====")
     vectors = create_embeddings(chunks)
+    validate_chunks(chunks, vectors)
     print("\n===== MongoDB 저장 시작 =====")
     save_chunks(chunks, vectors)
     print("\n===== 최종 확인 =====")

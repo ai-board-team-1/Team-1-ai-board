@@ -127,6 +127,32 @@ button:hover {
     background-color: #244779;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* AI 도우미 답변과 출처 */
+.ask-answer {
+    margin: 12px 0;
+    white-space: pre-wrap;
+}
+
+.ask-sources {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ask-sources a {
+    color: #263449;
+    text-decoration: none;
+}
+
+.ask-sources a:hover {
+    text-decoration: underline;
+}
+
 /* 게시글 목록 */
 #posts-container article h3 {
     margin-top: 0;

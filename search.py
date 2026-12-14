@@ -5,8 +5,8 @@ from document import create_query_embedding
 # 1. 검색 설정
 # --------------------------------------------------
 TOP_K = 5
-TOP_P = 0.9
-TEMPERATURE = 1.0
+DEBUG_TOP_N = 20
+SIMILARITY_METRICS = ("cosine", "dot", "euclidean")
 # --------------------------------------------------
 # 2. MongoDB에서 문서 벡터 조회
 # --------------------------------------------------
@@ -36,39 +36,62 @@ def load_chunks():
     chunks = [
         chunk for chunk in chunks
         if (
-            (chunk.get("title") or "").strip() != "a"
+            chunk.get("seed_key") is not None
+            and (chunk.get("title") or "").strip() != "a"
             and (chunk.get("chunk_text") or "").strip()
             not in test_contents
         )
     ]
     if not chunks:
-        raise RuntimeError("검색 가능한 임베딩이 없습니다.")
+        print("검색 가능한 청크가 없습니다.")
+        return chunks
     print(f"검색 가능한 청크 수: {len(chunks)}")
     return chunks
 # --------------------------------------------------
-# 3. 코사인 유사도 계산
+# 3. 유사도 계산
 # --------------------------------------------------
-def calculate_similarities(query_vector, chunks):
+def calculate_similarities(query_vector, chunks, metric="cosine"):
     document_vectors = np.asarray(
         [chunk["embedding"] for chunk in chunks],
         dtype=np.float64
     )
-    query_norm = np.linalg.norm(query_vector)
-    document_norms = np.linalg.norm(
-        document_vectors,
-        axis=1
-    )
-    if query_norm == 0 or np.any(document_norms == 0):
-        raise ValueError("길이가 0인 벡터가 있습니다.")
-    similarities = (
-        document_vectors @ query_vector
-    ) / (document_norms * query_norm)
-    return similarities
+
+    if metric == "cosine":
+        query_norm = np.linalg.norm(query_vector)
+        document_norms = np.linalg.norm(
+            document_vectors,
+            axis=1
+        )
+        if query_norm == 0 or np.any(document_norms == 0):
+            raise ValueError("길이가 0인 벡터가 있습니다.")
+        return (
+            document_vectors @ query_vector
+        ) / (document_norms * query_norm)
+
+    if metric == "dot":
+        return document_vectors @ query_vector
+
+    if metric == "euclidean":
+        return np.linalg.norm(
+            document_vectors - query_vector,
+            axis=1
+        )
+
+    raise ValueError(f"지원하지 않는 유사도 방식입니다: {metric}")
+
 # --------------------------------------------------
 # 4. Top-k 검색
 # --------------------------------------------------
-def search_top_k(chunks, similarities, k=TOP_K):
-    ranked_indices = np.argsort(similarities)[::-1]
+def search_top_k(
+    chunks,
+    similarities,
+    k=TOP_K,
+    higher_is_better=True
+):
+    if higher_is_better:
+        ranked_indices = np.argsort(similarities)[::-1]
+    else:
+        ranked_indices = np.argsort(similarities)
     selected_indices = ranked_indices[:k]
     return [
         {
@@ -77,62 +100,56 @@ def search_top_k(chunks, similarities, k=TOP_K):
         }
         for index in selected_indices
     ]
+
 # --------------------------------------------------
-# 5. Top-p 검색
+# 5. 유사도 방식별 비교
 # --------------------------------------------------
-def search_top_p(
-    chunks,
-    similarities,
-    p=TOP_P,
-    temperature=TEMPERATURE
-):
-    if not 0 < p <= 1:
-        raise ValueError("p는 0 초과 1 이하여야 합니다.")
-    if temperature <= 0:
-        raise ValueError("temperature는 0보다 커야 합니다.")
-    # 유사도 순위 내림차순 정렬
-    ranked_indices = np.argsort(similarities)[::-1]
-    # Softmax 계산
-    sorted_scores = similarities[ranked_indices]
-    scaled_scores = sorted_scores / temperature
-    exp_scores = np.exp(
-        scaled_scores - np.max(scaled_scores)
-    )
-    probabilities = exp_scores / np.sum(exp_scores)
-    # 누적 확률 계산
-    cumulative_probabilities = np.cumsum(probabilities)
-    # 누적 확률이 p에 처음 도달하는 위치
-    cutoff = np.searchsorted(
-        cumulative_probabilities,
-        p,
-        side="left"
-    )
-    # 임계값에 도달한 청크까지 포함
-    selected_indices = ranked_indices[:cutoff + 1]
-    return [
-    {
-        "chunk": chunks[index],
-        "score": float(similarities[index]),
-        "probability": float(probabilities[rank])
-    }
-    for rank, index in enumerate(selected_indices)
-]
+def compare_similarities(query_vector, chunks, k=TOP_K):
+    results = {}
+    for metric in SIMILARITY_METRICS:
+        scores = calculate_similarities(
+            query_vector,
+            chunks,
+            metric=metric
+        )
+        results[metric] = search_top_k(
+            chunks,
+            scores,
+            k=k,
+            higher_is_better=(metric != "euclidean")
+        )
+    return results
+
+def print_score_table(query, chunks, scores, n=DEBUG_TOP_N):
+    print(f"\n===== 코사인 점수 상위 {n}개 =====")
+    print(f"질문: {query}")
+    order = np.argsort(scores)[::-1][:n]
+    for rank, index in enumerate(order, start=1):
+        chunk = chunks[index]
+        text = (chunk.get("chunk_text") or "").replace("\n", " ")
+        print(
+            f"{rank:2d} | {scores[index]:.6f} | "
+            f"{chunk.get('title')} | {chunk.get('record_type')} | "
+            f"{chunk.get('post_id')} | {text[:100]}"
+        )
+
 # --------------------------------------------------
-# 6. 검색 결과 출력
+# 6. 유사도 방식별 비교 출력
 # --------------------------------------------------
-def print_results(title, results):
-    print(f"\n===== {title} =====")
-    print(f"검색된 청크 수: {len(results)}")
-    for rank, result in enumerate(results, start=1):
-        chunk = result["chunk"]
-        print(f"\n[{rank}위]")
-        print("제목:", chunk.get("title"))
-        print("유사도:", round(result["score"], 6))
-        if "probability" in result:
-            print("Softmax 확률:", round(result["probability"], 6))
-        print("게시글 ID:", chunk.get("post_id"))
-        print("유형:", chunk.get("record_type"))
-        print("내용:", chunk.get("chunk_text"))
+def print_metric_comparison(query, results):
+    print(f"\n===== 유사도 방식별 Top-{TOP_K} 비교 =====")
+    print(f"질문: {query}")
+    for metric in SIMILARITY_METRICS:
+        print(f"\n[{metric}]")
+        for rank, result in enumerate(results[metric], start=1):
+            chunk = result["chunk"]
+            print(
+                f"{rank}위 | 점수 {result['score']:.6f} | "
+                f"{chunk.get('title')} | "
+                f"{chunk.get('post_id')} | "
+                f"{chunk.get('record_type')}"
+            )
+
 # --------------------------------------------------
 # 7. 실행
 # --------------------------------------------------
@@ -141,25 +158,20 @@ def main():
     if not query:
         raise ValueError("검색 질문을 입력해야 합니다.")
     # 질문 임베딩 생성
-    query_vector = create_query_embedding(query)    # MongoDB 청크 조회
+    query_vector = create_query_embedding(query)
     chunks = load_chunks()
-    # 유사도 계산
-    similarities = calculate_similarities(
+    if not chunks:
+        print("검색할 청크가 없습니다.")
+        return
+    # 유사도 방식별 비교
+    results = compare_similarities(query_vector, chunks)
+    cosine_scores = calculate_similarities(
         query_vector,
-        chunks
-    )
-    # Top-k 검색
-    top_k_results = search_top_k(
         chunks,
-        similarities
+        metric="cosine"
     )
-    # Top-p 검색
-    top_p_results = search_top_p(
-        chunks,
-        similarities
-    )
-    # 결과 출력
-    print_results("Top-k 검색 결과", top_k_results)
-    print_results("Top-p 검색 결과", top_p_results)
+    print_score_table(query, chunks, cosine_scores)
+    print_metric_comparison(query, results)
+
 if __name__ == "__main__":
     main()

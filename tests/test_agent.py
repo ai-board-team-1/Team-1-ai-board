@@ -1,0 +1,90 @@
+"""LLM은 가짜로, MCP tool은 진짜(테스트 DB)로 Agent 반복문을 검사한다."""
+import asyncio
+import json
+
+import pytest
+
+from api import agent
+from prompts import OTHER_ANSWER
+
+
+@pytest.fixture(autouse=True)
+def agent_log(monkeypatch, tmp_path):
+    monkeypatch.setattr(agent, "LOG_PATH", tmp_path / "agent.jsonl")
+    return tmp_path / "agent.jsonl"
+
+
+def make_fake_llm(monkeypatch, scripted):
+    """미리 적은 응답을 하나씩 꺼내 주고, 받은 messages를 그 순간의 복사본으로 남긴다."""
+    received = []
+
+    def fake(messages, tools, provider="openai"):
+        received.append(list(messages))
+        return scripted.pop(0)
+
+    monkeypatch.setattr(agent, "chat_with_tools", fake)
+    return received
+
+
+def call(name, arguments, call_id="c1"):
+    message = {"role": "assistant", "tool_calls": [
+        {"id": call_id, "type": "function", "function": {"name": name, "arguments": json.dumps(arguments)}}
+    ]}
+    return {"content": None, "tool_calls": [{"id": call_id, "name": name, "arguments": arguments}], "message": message}
+
+
+def answer(text):
+    return {"content": json.dumps({"answer": text}, ensure_ascii=False), "tool_calls": []}
+
+
+def run(text="1번 글 정리해 줘", request_type="thread_summary"):
+    return asyncio.run(agent.run_agent(text, request_type))
+
+
+def test_tool_then_answer(board_db, monkeypatch, agent_log):
+    received = make_fake_llm(monkeypatch, [call("get_post", {"post_id": 1}), answer("첫 글 요약")])
+    result = run()
+    assert result["answer"] == "첫 글 요약"
+    assert result["stop_reason"] == "answer"
+    assert result["used_tools"] == [{"name": "get_post", "arguments": {"post_id": 1}, "ok": True}]
+    tool_row = received[1][-1]
+    assert tool_row["role"] == "tool" and "첫 글" in tool_row["content"]
+    events = [json.loads(line)["event"] for line in agent_log.read_text(encoding="utf-8").splitlines()]
+    assert events == ["start", "classified", "tool", "end"]
+
+
+def test_tool_error_goes_to_llm(board_db, monkeypatch):
+    received = make_fake_llm(monkeypatch, [call("get_post", {"post_id": 999}), answer("999번 글이 없습니다")])
+    result = run()
+    assert result["used_tools"][0]["ok"] is False
+    assert received[1][-1]["content"].startswith("오류:")
+    assert result["stop_reason"] == "answer"
+
+
+def test_same_call_not_run_twice(board_db, monkeypatch):
+    received = make_fake_llm(monkeypatch, [
+        call("get_post", {"post_id": 1}, "c1"),
+        call("get_post", {"post_id": 1}, "c2"),
+        answer("끝"),
+    ])
+    result = run()
+    assert len(result["used_tools"]) == 1
+    assert "이미 같은 인자로" in received[2][-1]["content"]
+
+
+def test_stops_at_max_steps(board_db, monkeypatch):
+    received = make_fake_llm(monkeypatch, [
+        call("search_posts", {"query": f"q{i}"}, f"c{i}") for i in range(agent.MAX_STEPS)
+    ])
+    result = run()
+    assert len(received) == agent.MAX_STEPS
+    assert result["stop_reason"] == "max_steps"
+
+
+def test_out_of_scope_skips_loop(monkeypatch):
+    monkeypatch.setattr(agent, "chat", lambda messages, provider, json_mode=False: '{"type": "other"}')
+    received = make_fake_llm(monkeypatch, [])
+    result = run("오늘 점심 뭐 먹지?", None)
+    assert result["answer"] == OTHER_ANSWER
+    assert result["request_type"] == "other"
+    assert received == []

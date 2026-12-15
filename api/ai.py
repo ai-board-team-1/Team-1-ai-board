@@ -1,4 +1,5 @@
 """AI API에 messages를 보내고 답을 받아 오는 API."""
+import json
 import os
 
 from flask import Blueprint, jsonify, request
@@ -25,6 +26,25 @@ def chat(messages, provider="openai", json_mode=False):
     options = {"response_format": {"type": "json_object"}} if json_mode else {}
     res = client.chat.completions.create(model=conf["model"], messages=messages, **options)
     return res.choices[0].message.content
+
+
+def chat_with_tools(messages, tools, provider="openai"):
+    """tool 호출까지 dict로 돌려준다. arguments는 미리 json으로 푼다. 최종 답은 JSON으로 받는다.
+    message는 다음 회차에 그대로 되돌려 넣을 원본이다. Gemini는 tool 호출에 붙인 thought_signature가 빠지면 400을 낸다."""
+    conf = AI_PROVIDERS[provider]
+    client = OpenAI(api_key=os.environ[conf["api_key"]], base_url=conf["base_url"])
+    # gpt-6-luna는 tools를 함께 보낼 때 reasoning_effort="none"이 필요하다
+    options = {"reasoning_effort": "none"} if provider == "openai" else {}
+    res = client.chat.completions.create(
+        model=conf["model"], messages=messages, tools=tools,
+        response_format={"type": "json_object"}, **options,
+    )
+    message = res.choices[0].message
+    calls = [
+        {"id": c.id, "name": c.function.name, "arguments": json.loads(c.function.arguments or "{}")}
+        for c in message.tool_calls or []
+    ]
+    return {"content": message.content, "tool_calls": calls, "message": message.model_dump(exclude_none=True)}
 
 
 def ask_ai(prompt, provider="openai"):

@@ -8,10 +8,12 @@
 <h2>글쓰기</h2>
 <form id="post-form">
   <p><span class="label">이름:</span><input name="author" required></p>
-  <p><span class="label">제목:</span><input name="title" required> <button>저장</button></p>
+  <p><span class="label">제목:</span><input name="title" required> <button type="button" id="check-btn">AI로 점검</button></p>
   <p><textarea name="body" rows="10" required></textarea></p>
   <p><span class="label">태그:</span><input name="tags" size="40"> (쉼표로 구분)</p>
+  <p><button>저장</button></p>
 </form>
+<div id="check"></div>
 </div>
 <script>
 document.getElementById("post-form").onsubmit = async e => {
@@ -25,6 +27,47 @@ document.getElementById("post-form").onsubmit = async e => {
   });
   const post = await res.json();
   location.href = "/post.html?id=" + encodeURIComponent(post.id);
+};
+
+document.getElementById("check-btn").onclick = async () => {
+  const f = document.getElementById("post-form");
+  const out = document.getElementById("check");
+  out.textContent = "점검 중...";
+  const res = await fetch("/api/agent/run", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({type: "duplicate_check", request: "제목: " + f.title.value + "\n본문: " + f.body.value}),
+  });
+  const r = await res.json();
+  if (!res.ok) {
+    out.textContent = r.error;
+    return;
+  }
+  // LLM이 쓴 글은 textContent·append로만 넣는다
+  const table = document.createElement("table");
+  const row = (label, value) => {
+    const tr = table.insertRow();
+    tr.insertCell().textContent = label;
+    tr.insertCell().append(value);
+  };
+  const level = {high: "높음", medium: "중간", low: "낮음"}[r.duplicate] || r.duplicate;
+  row("판단", "중복 가능성 " + level + ", " + (r.recommendation === "comment" ? "기존 글에 댓글로 묻기를 권함" : "새 글로 올려도 됨"));
+  row("이유", r.answer);
+  row("추천 제목", r.suggested_title || "");
+  row("추천 태그", (r.suggested_tags || []).join(", "));
+  const list = document.createElement("ul");
+  list.style.margin = "0";
+  for (const p of r.related_posts) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "/post.html?id=" + p.id;
+    a.textContent = "#" + p.id + " " + p.title;
+    li.append(a, " (" + p.score + ")");
+    list.append(li);
+  }
+  row("관련 글", list);
+  row("사용한 tool", r.used_tools.map(t => t.name + (t.ok ? "" : "(실패)")).join(", "));
+  out.replaceChildren(table);
 };
 </script>
 </body>

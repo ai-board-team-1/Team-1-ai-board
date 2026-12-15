@@ -19,6 +19,8 @@ posts_collection = db["posts"]
 chunks_collection = db["chunks"] 
 # MCP 도구 호출 기록용 컬렉션"
 tool_logs_collection = db["tool_logs"]
+# Agent 실행 기록용 컬렉션
+agent_runs_collection = db["agent_runs"]
 # MongoDB 서버에 ping 명령을 보내 연결 상태를 확인한다. 
 client.admin.command("ping")
 import sys

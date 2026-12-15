@@ -12,6 +12,7 @@ from bson.errors import InvalidId
 from google import genai
 from document import EmbeddingError, create_query_embedding
 from search import calculate_similarities, load_chunks, search_top_k
+from agent import run_agent, MAX_REQUEST_CHARS as AGENT_MAX_REQUEST_CHARS
 
 DEFAULT_K = 5
 MAX_K = 50
@@ -594,6 +595,28 @@ def create_comments(post_id):
     return jsonify({
         "message": "댓글이 등록되었습니다."
     }), 201
+
+# 8단계 Agent API: 자연어 요청을 분류하고 RAG/MCP tool을 골라 실행한 뒤 최종 답변을 돌려준다.
+@app.post("/api/agent/run")
+def agent_run():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "JSON 요청 본문이 필요합니다."}), 400
+    text = data.get("request")
+    if not isinstance(text, str) or not text.strip():
+        return jsonify({"error": "요청 내용을 입력해 주세요."}), 400
+    text = text.strip()
+    if len(text) > AGENT_MAX_REQUEST_CHARS:
+        return jsonify({
+            "error": f"요청이 너무 깁니다. {AGENT_MAX_REQUEST_CHARS}자 이하로 입력해 주세요."
+        }), 400
+    try:
+        result = run_agent(text)
+    except PyMongoError:
+        return jsonify({"error": "저장소를 일시적으로 사용할 수 없습니다."}), 503
+    except Exception:
+        return jsonify({"error": "Agent 실행 중 오류가 발생했습니다."}), 500
+    return jsonify(result), 200
 
 # flask 앱 객체를 생성한다. 
 if __name__ == "__main__":

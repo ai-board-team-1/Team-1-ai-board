@@ -1,0 +1,100 @@
+{% extends "observe/_base.html" %}
+{% set nav = 'evals' %}
+{% block title %}평가 비교{% endblock %}
+{% block content %}
+<p><a href="/evals">← 평가 목록</a></p>
+{% if not a %}
+  <p class="muted">비교할 결과가 없습니다.</p>
+{% else %}
+<h2>비교: {{ label(a) }} → {{ label(b) }}</h2>
+<p class="muted">같은 질문 {{ rows|length }}개를 두 시점의 코드에 각각 던져서, 답이 바뀌었는지를 본다.</p>
+
+<form class="inline" action="/evals/compare" method="get" style="margin-bottom:14px">
+  <select name="a">{% for f in files %}<option value="{{ f }}" {{ 'selected' if f == a }}>{{ label(f) }}</option>{% endfor %}</select>
+  <span>→</span>
+  <select name="b">{% for f in files %}<option value="{{ f }}" {{ 'selected' if f == b }}>{{ label(f) }}</option>{% endfor %}</select>
+  <button type="submit">바꾸기</button>
+</form>
+
+<!-- 한 줄 요약: 숫자표보다 먼저 결론부터 -->
+<p style="font-size:15px; margin:4px 0 16px">
+  {% if counts.no_data %}
+    <span class="pill warn">비교 불가 {{ counts.no_data }}개</span>
+    <span class="muted">— {{ label(a) if not sum_a.total else label(b) }} 쪽이 이 케이스들을 안 돌려서 비교할 데이터가 없습니다 (두 실행 중 하나가 전체 13개가 아니라 일부 케이스만 돌린 실행일 때 생김).</span><br>
+  {% endif %}
+  {% if changed_count == 0 and not counts.no_data %}
+    <span class="pill ok">변화 없음</span> {{ rows|length }}개 케이스 모두 {{ label(a) }}와 {{ label(b) }} 사이에 결과가 같습니다 (코드가 그 사이에 안 바뀌었거나, 바뀐 부분이 이 케이스들엔 영향을 안 줬다는 뜻).
+  {% elif changed_count == 0 and counts.no_data %}
+    <span class="muted">나머지 {{ counts.same }}개는 변화 없음.</span>
+  {% else %}
+    {% if counts.regressed %}<span class="pill bad">새로 깨짐 {{ counts.regressed }}개</span>{% endif %}
+    {% if counts.slower %}<span class="pill warn">느려짐 {{ counts.slower }}개</span>{% endif %}
+    {% if counts.fixed %}<span class="pill ok">새로 고쳐짐 {{ counts.fixed }}개</span>{% endif %}
+    <span class="muted">· 변화없음 {{ counts.same }}개</span>
+  {% endif %}
+</p>
+
+<div class="cards">
+  <div class="card"><div class="k">통과 (A → B)</div><div class="v">{{ sum_a.passed }}/{{ sum_a.total }} → {{ sum_b.passed }}/{{ sum_b.total }}</div></div>
+  <div class="card"><div class="k">평균 시간 ms (A → B)</div><div class="v">{{ sum_a.avg_ms }} → {{ sum_b.avg_ms }}</div></div>
+  <div class="card"><div class="k">토큰 (A → B)</div><div class="v">{{ sum_a.tokens }} → {{ sum_b.tokens }}</div></div>
+  <div class="card"><div class="k">비용 $ (A → B)</div><div class="v">{{ sum_a.cost }} → {{ sum_b.cost }}</div></div>
+</div>
+
+{% if counts.same %}
+<button type="button" onclick="document.querySelectorAll('.same-row').forEach(e => e.style.display = e.style.display === 'none' ? '' : 'none')"
+        style="margin:8px 0; background:none; border:1px solid #ccc; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:13px">
+  변화 없는 {{ counts.same }}개 케이스 보이기/숨기기
+</button>
+{% endif %}
+
+<table>
+  <tr><th>케이스 / 테스트 내용</th><th>변화</th><th>A</th><th>B</th><th class="num">A ms</th><th class="num">B ms</th>
+      <th>B 유형 / 종료</th><th>B 사용한 tool</th><th>B 문제(코드채점)</th><th>B LLM채점</th></tr>
+  {% for r in rows %}
+  <tr class="{{ 'same-row' if r.change == 'same' else '' }}" {{ 'style="display:none"' if r.change == 'same' else '' }}>
+    <td style="max-width:280px">
+      {% if r.change == 'no_data' %}<span class="pill warn" style="margin-bottom:4px; display:inline-block">비교 불가</span><br>{% endif %}
+      <strong>{{ r.id }}</strong>
+      {% if r.request %}<div class="muted" style="font-size:12.5px; margin-top:2px">“{{ r.request[:70] }}{{ '…' if r.request|length > 70 }}”</div>{% endif %}
+      {% if r.note %}<div class="muted" style="font-size:12px; margin-top:2px">왜: {{ r.note }}</div>{% endif %}
+    </td>
+    <td>
+      {% if r.change == 'regressed' %}<span class="pill bad">새로 깨짐</span>
+      {% elif r.change == 'fixed' %}<span class="pill ok">새로 통과</span>
+      {% elif r.change == 'slower' %}<span class="pill warn">느려짐</span>
+      {% elif r.change == 'no_data' %}<span class="muted">—</span>
+      {% else %}<span class="pill">변화 없음</span>{% endif %}
+    </td>
+    <td>{% if r.a %}<span class="pill {{ 'ok' if r.a.pass else 'bad' }}">{{ '통과' if r.a.pass else '실패' }}</span>{% else %}<span class="muted" title="A 실행 파일엔 이 케이스가 없음(그 실행 때 이 케이스를 안 돌림)">A에 없음</span>{% endif %}</td>
+    <td>{% if r.b %}<span class="pill {{ 'ok' if r.b.pass else 'bad' }}">{{ '통과' if r.b.pass else '실패' }}</span>{% else %}<span class="muted" title="B 실행 파일엔 이 케이스가 없음(그 실행 때 이 케이스를 안 돌림)">B에 없음</span>{% endif %}</td>
+    <td class="num">{{ r.a.elapsed_ms if r.a else '-' }}</td>
+    <td class="num">{{ r.b.elapsed_ms if r.b else '-' }}</td>
+    <td>{% if r.b %}{{ r.b.intent }} / {{ r.b.stopped_by }}{% endif %}</td>
+    <td><code>{{ (r.b.used_tools if r.b else [])|join(', ') }}</code></td>
+    <td>{% if r.b and r.b.problems %}<span class="pill bad">{{ r.b.problems|join('; ') }}</span>{% endif %}</td>
+    <td>
+      {% set lj = r.b.llm_judge if r.b else none %}
+      {% if lj and not lj.error %}
+        <span class="pill {{ 'ok' if lj.verdict == 'pass' else 'bad' }}" title="{{ lj.reason }}">
+          {{ '합격' if lj.verdict == 'pass' else '불합격' }} (도움 {{ lj.helpful_score }}/5)
+        </span>
+        {% if r.b and ((lj.verdict == 'pass') != r.b.pass) %}
+          <div class="muted" style="font-size:11.5px; margin-top:2px">⚠️ 코드채점과 판정이 다름 — {{ lj.reason[:80] }}</div>
+        {% endif %}
+      {% elif lj and lj.error %}
+        <span class="muted" title="{{ lj.error }}">채점 실패</span>
+      {% else %}
+        <span class="muted">—</span>
+      {% endif %}
+    </td>
+  </tr>
+  {% if r.b and r.b.answer_text %}
+  <tr class="{{ 'same-row' if r.change == 'same' else '' }}" {{ 'style="display:none"' if r.change == 'same' else '' }}>
+    <td></td><td colspan="9"><details><summary class="muted">B 답변 보기</summary><pre>{{ r.b.answer_text }}</pre></details></td>
+  </tr>
+  {% endif %}
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

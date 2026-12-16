@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}관측{% endblock %} · ai-board</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f6f8; color: #1f2733; font-family: -apple-system, "Apple SD Gothic Neo", Arial, sans-serif; font-size: 14px; line-height: 1.5; }
+  header { display: flex; align-items: center; gap: 24px; padding: 14px 32px; background: #263449; color: #fff; }
+  header h1 { margin: 0; font-size: 17px; font-weight: 600; }
+  header nav a { color: #c9d3e3; text-decoration: none; margin-right: 16px; }
+  header nav a.on, header nav a:hover { color: #fff; }
+  main { padding: 24px 32px 48px; max-width: 1400px; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  h3 { font-size: 15px; margin: 28px 0 10px; }
+  .muted { color: #6b7686; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .card { background: #fff; border: 1px solid #e3e7ee; border-radius: 8px; padding: 12px 16px; min-width: 140px; }
+  .card .k { font-size: 12px; color: #6b7686; }
+  .card .v { font-size: 20px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e3e7ee; border-radius: 8px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef1f5; vertical-align: top; }
+  th { background: #f0f3f8; font-weight: 600; font-size: 13px; color: #44505f; }
+  tr:hover td { background: #fafbfd; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  a { color: #2f5fb3; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; background: #eef1f5; color: #44505f; white-space: nowrap; }
+  .ok { background: #e3f4e8; color: #1e7a3d; }
+  .bad { background: #fde8e8; color: #b42318; }
+  .warn { background: #fff4e0; color: #9a5b00; }
+  .info { background: #e7efff; color: #2f5fb3; }
+  .filters { margin: 0 0 14px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .filters a { text-decoration: none; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #fff; border: 1px solid #e3e7ee; border-radius: 8px; padding: 12px 14px; margin: 0; font-size: 13px; }
+  code { font-size: 12px; color: #44505f; word-break: break-all; }
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid #d5dce7; }
+  .timeline li { position: relative; padding: 4px 0 14px 18px; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: #8fa3c0; }
+  .timeline li.fail::before { background: #d92d20; }
+  .timeline li.okdot::before { background: #2e9e57; }
+  .timeline .head { font-weight: 600; }
+  form.inline { display: inline-flex; gap: 6px; align-items: center; }
+  select, button { font: inherit; padding: 4px 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ai-board 관측·평가</h1>
+  <nav>
+    <a href="/runs" class="{{ 'on' if nav == 'runs' }}">실행 기록</a>
+    <a href="/evals" class="{{ 'on' if nav == 'evals' }}">평가</a>
+    <a href="/">게시판으로</a>
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

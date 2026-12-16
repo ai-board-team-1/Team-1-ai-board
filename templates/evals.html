@@ -1,0 +1,35 @@
+{% extends "observe/_base.html" %}
+{% set nav = 'evals' %}
+{% block title %}평가{% endblock %}
+{% block content %}
+<h2>회귀 평가 결과 <span class="muted">(results/regression)</span></h2>
+<p class="muted">새 실행은 터미널에서 <code>python regression.py</code> 로 만든다. 기준선 저장은 <code>--save-baseline</code>.</p>
+
+{% if items %}
+<form class="inline" action="/evals/compare" method="get" style="margin-bottom:14px">
+  <span>비교:</span>
+  <select name="a">{% for it in items %}<option value="{{ it.name }}" {{ 'selected' if loop.first }}>{{ it.label }} ({{ it.passed }}/{{ it.total }})</option>{% endfor %}</select>
+  <span>→</span>
+  <select name="b">{% for it in items %}<option value="{{ it.name }}" {{ 'selected' if loop.index == 2 or (items|length == 1) }}>{{ it.label }} ({{ it.passed }}/{{ it.total }})</option>{% endfor %}</select>
+  <button type="submit">나란히 보기</button>
+</form>
+{% endif %}
+
+<table>
+  <tr><th>실행</th><th class="num">통과</th><th class="num">통과율</th><th class="num">평균 시간(ms)</th>
+      <th class="num">토큰 합계</th><th class="num">비용 합계($)</th><th>케이스</th></tr>
+  {% for it in items %}
+  <tr>
+    <td><a href="/evals/compare?a={{ it.name }}&b={{ it.name }}">{{ it.label }}</a></td>
+    <td class="num">{{ it.passed }}/{{ it.total }}</td>
+    <td class="num"><span class="pill {{ 'ok' if it.rate == 100 else ('warn' if it.rate >= 70 else 'bad') }}">{{ it.rate }}%</span></td>
+    <td class="num">{{ it.avg_ms }}</td>
+    <td class="num">{{ it.tokens }}</td>
+    <td class="num">{{ it.cost }}</td>
+    <td><code>{{ it.ids|join(', ') }}</code></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">아직 결과가 없습니다. <code>python regression.py</code>를 먼저 실행하세요.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -14,6 +14,18 @@ from bson import ObjectId
 from pymongo.errors import PyMongoError
 from google import genai
 from google.genai import types
+from google.genai import errors as genai_errors
+
+# --- Langfuse 추적 (설치 안 되어 있으면 아무 일도 하지 않음) ---
+try:
+    from langfuse import observe, get_client
+except ImportError:
+    get_client = None
+
+    def observe(*d_args, **d_kwargs):
+        if d_args and callable(d_args[0]) and not d_kwargs:
+            return d_args[0]
+        return lambda fn: fn
 
 from document import (
     MODEL, DIMENSION, EmbeddingError,
@@ -22,7 +34,15 @@ from document import (
 from database import posts_collection, chunks_collection, tool_logs_collection
 from search import load_chunks, calculate_similarities, search_top_k
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+# 운영 설정: LLM 한 번 호출의 최대 대기 시간(ms). 응답이 없으면 끊고 재시도/대체 응답으로 넘어간다.
+LLM_TIMEOUT_MS = int(os.getenv("LLM_TIMEOUT_MS", "30000"))
+# 429 재시도 대기 상한(초). 웹 요청 안에서 40초씩 기다리지 않게 줄여 둔다.
+LLM_MAX_RETRY_WAIT = float(os.getenv("LLM_MAX_RETRY_WAIT", "15"))
+
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY"),
+    http_options=types.HttpOptions(timeout=LLM_TIMEOUT_MS),
+)
 
 MAX_TITLE_CHARS = 200
 MAX_BODY_CHARS = 5000
@@ -31,11 +51,51 @@ RAG_MIN_SCORE = 0.15  # app.py의 MIN_RELEVANCE_SCORE와 같은 기준
 
 # Agent가 실행 중이면 run_id를 넣어 두고, tool 로그에 같이 남긴다.
 CURRENT_RUN_ID = contextvars.ContextVar("CURRENT_RUN_ID", default=None)
+# 관측: 이번 Agent 실행의 LLM 호출 수·재시도·토큰·시간을 모은다 (run_agent가 dict를 넣어 둔다).
+CURRENT_USAGE = contextvars.ContextVar("CURRENT_USAGE", default=None)
+# 실패 대응: 이번 실행이 끝나야 하는 시각(time.monotonic 기준). None이면 제한 없음.
+CURRENT_DEADLINE = contextvars.ContextVar("CURRENT_DEADLINE", default=None)
+
+
+def new_usage():
+    return {"llm_calls": 0, "llm_retries": 0, "llm_errors": 0,
+            "tokens_in": 0, "tokens_out": 0, "llm_ms": 0.0}
+
+
+def time_left():
+    """마감까지 남은 초. 마감이 없으면 무한대."""
+    deadline = CURRENT_DEADLINE.get()
+    return float("inf") if deadline is None else deadline - time.monotonic()
+
+
+def _track_llm(t0, response=None, error=False):
+    usage = CURRENT_USAGE.get()
+    if usage is None:
+        return
+    usage["llm_calls"] += 1
+    usage["llm_ms"] = round(usage["llm_ms"] + (time.perf_counter() - t0) * 1000, 1)
+    if error:
+        usage["llm_errors"] += 1
+    meta = getattr(response, "usage_metadata", None) if response is not None else None
+    if meta is not None:
+        usage["tokens_in"] += getattr(meta, "prompt_token_count", None) or 0
+        usage["tokens_out"] += (getattr(meta, "candidates_token_count", None) or 0) + \
+                               (getattr(meta, "thoughts_token_count", None) or 0)
 
 
 # --------------------------------------------------
-# 오류 종류
-# INVALID_INPUT / NOT_FOUND / LLM_ERROR / EMBEDDING_ERROR / DB_ERROR / INTERNAL_ERROR / UNKNOWN_TOOL
+# 오류 종류 (실패 응답의 error_code 값. 사람이 읽는 설명은 error에 따로 담는다)
+#   UNKNOWN_TOOL    : TOOL_SPECS에 없는 이름으로 호출 (call_tool, 실행 전 거절)
+#   INVALID_INPUT   : 입력이 JSON 객체가 아님 / 알 수 없는 입력값 / 필수값 누락 (call_tool, 실행 전)
+#                     + 각 tool 안의 검증에서 ValueError (빈 문자열, 길이 초과, 범위 밖 숫자, ID 형식)
+#   NOT_FOUND       : get_post, summarize_thread에서 해당 ID의 게시글이 없음
+#   LLM_ERROR       : Gemini 호출 실패(재시도 후에도), 응답이 비었거나 중간에 끊김, GEMINI_MODEL 미설정,
+#                     suggest_tags 결과가 JSON 문자열 배열이 아님, 테스트용 FORCE_LLM_ERROR
+#   EMBEDDING_ERROR : document.py의 임베딩 API 호출 실패 (인증·잘못된 요청은 즉시, 타임아웃·429·5xx는
+#                     재시도 후 실패) / detect_duplicate에서 새 글 벡터가 비어 있음
+#   DB_ERROR        : MongoDB 오류 (PyMongoError: 연결 끊김, 타임아웃 등)
+#   INTERNAL_ERROR  : 위에 해당하지 않는 예상 못 한 예외
+# 원인 기록: error는 짧은 고정 안내문, 원래 예외 메시지·status_code는 tool_logs의 error_detail에 남긴다.
 # --------------------------------------------------
 class ToolError(ValueError):
     def __init__(self, code, message):
@@ -51,7 +111,7 @@ def _preview(value, limit=200):
 
 
 def record_tool_call(tool_name, arguments, status, result_count=0, error=None,
-                     error_code=None, processing_time_ms=0):
+                     error_code=None, processing_time_ms=0, error_detail=None):
     try:
         tool_logs_collection.insert_one({
             "tool_name": tool_name,
@@ -60,6 +120,7 @@ def record_tool_call(tool_name, arguments, status, result_count=0, error=None,
             "result_count": result_count,
             "error": error,
             "error_code": error_code,
+            "error_detail": error_detail,
             "processing_time_ms": processing_time_ms,
             "run_id": CURRENT_RUN_ID.get(),
             "created_at": datetime.now(timezone.utc)
@@ -77,20 +138,86 @@ def run_logged_tool(tool_name, arguments, operation):
         record_tool_call(tool_name, arguments, "success",
                          result.get("count", 0), processing_time_ms=elapsed_ms)
         return result
+    # error는 LLM·사용자에게도 가는 짧은 안내문, error_detail은 tool_logs에만 남기는 원인 정보다.
     except ToolError as exc:
-        error_code, error = exc.code, str(exc)
-    except EmbeddingError:
+        error_code, error, detail = exc.code, str(exc), None
+    except EmbeddingError as exc:
         error_code, error = "EMBEDDING_ERROR", "임베딩 요청에 실패했습니다."
+        detail = (f"{exc} (status_code={exc.status_code}, retryable={exc.retryable}, "
+                  f"원인={type(exc.__cause__).__name__ if exc.__cause__ else '-'}: {exc.__cause__ or ''})")
     except ValueError as exc:
-        error_code, error = "INVALID_INPUT", str(exc)
-    except PyMongoError:
+        error_code, error, detail = "INVALID_INPUT", str(exc), None
+    except PyMongoError as exc:
         error_code, error = "DB_ERROR", "MongoDB 조회에 실패했습니다."
-    except Exception:
+        detail = f"{type(exc).__name__}: {exc}"
+    except Exception as exc:
         error_code, error = "INTERNAL_ERROR", "도구 실행 중 오류가 발생했습니다."
+        detail = f"{type(exc).__name__}: {exc}"
     elapsed_ms = round((time.perf_counter() - start_time) * 1000, 2)
     record_tool_call(tool_name, arguments, "error", error=error,
-                     error_code=error_code, processing_time_ms=elapsed_ms)
+                     error_code=error_code, processing_time_ms=elapsed_ms,
+                     error_detail=detail[:500] if detail else None)
     return {"success": False, "error_code": error_code, "error": error}
+
+
+RETRY_STATUS = {429, 500, 503}
+
+
+def _retry_delay(exc, attempt):
+    """429 응답에 retryDelay(예: '17s')가 있으면 그만큼, 없으면 5초 -> 15초."""
+    m = re.search(r"retryDelay['\"]?:\s*['\"]?(\d+(?:\.\d+)?)s", str(exc))
+    if m:
+        return min(float(m.group(1)) + 1, 40)
+    return [5, 15][min(attempt, 1)]
+
+
+def describe_llm_error(exc):
+    """'429 RESOURCE_EXHAUSTED: ...' 처럼 원인을 알 수 있는 짧은 설명."""
+    code = getattr(exc, "code", None)
+    status = getattr(exc, "status", None)
+    message = getattr(exc, "message", None) or str(exc)
+    head = " ".join(str(x) for x in (code, status) if x) or type(exc).__name__
+    return f"{head}: {str(message)[:120]}"
+
+
+def _is_retryable(exc):
+    if isinstance(exc, genai_errors.APIError):
+        return getattr(exc, "code", None) in RETRY_STATUS
+    # 응답 시간 초과(httpx.TimeoutException 등)도 한 번 더 시도할 가치가 있다.
+    return "Timeout" in type(exc).__name__
+
+
+@observe(name="gemini", as_type="generation")
+def gemini_generate(max_attempts=3, **kwargs):
+    """client.models.generate_content 래퍼.
+
+    - 한도 초과(429)·서버 오류(5xx)·시간 초과는 기다렸다 재시도한다 (대기는 LLM_MAX_RETRY_WAIT초 이하).
+    - 실행 마감(CURRENT_DEADLINE)까지 시간이 모자라면 재시도하지 않고 바로 실패를 넘긴다.
+    - 호출 수·재시도·토큰·시간을 CURRENT_USAGE에 기록한다.
+    - 테스트용: 환경변수 FORCE_LLM_ERROR=all 이면 모든 LLM 호출을 실패시킨다 (전체 장애 리허설).
+    """
+    usage = CURRENT_USAGE.get()
+    for attempt in range(max_attempts):
+        t0 = time.perf_counter()
+        try:
+            if os.getenv("FORCE_LLM_ERROR") == "all":
+                raise ToolError("LLM_ERROR", "(테스트) 모든 LLM 호출 실패를 강제로 발생시켰습니다.")
+            response = client.models.generate_content(**kwargs)
+        except Exception as exc:
+            _track_llm(t0, error=True)
+            if not _is_retryable(exc) or attempt == max_attempts - 1:
+                raise
+            wait = min(_retry_delay(exc, attempt), LLM_MAX_RETRY_WAIT)
+            if time_left() < wait + 5:
+                raise  # 기다리면 마감을 넘긴다 -> 대체 응답으로 넘어가게 한다
+            if usage is not None:
+                usage["llm_retries"] += 1
+            print(f"[Gemini {getattr(exc, 'code', type(exc).__name__)}] {wait:.0f}초 후 재시도 "
+                  f"({attempt + 1}/{max_attempts - 1})", file=sys.stderr)
+            time.sleep(wait)
+            continue
+        _track_llm(t0, response=response)
+        return response
 
 
 def generate_text(system_instruction, data):
@@ -106,13 +233,13 @@ def generate_text(system_instruction, data):
     # 데이터 안에서 경계 표시를 흉내 내지 못하게 바꿔 둔다.
     safe = data.replace("<<<", "‹‹‹").replace(">>>", "›››")
     try:
-        response = client.models.generate_content(
+        response = gemini_generate(
             model=model,
             contents=f"<<<DATA\n{safe}\nDATA>>>",
             config=types.GenerateContentConfig(system_instruction=system_instruction),
         )
     except Exception as exc:
-        raise ToolError("LLM_ERROR", f"LLM 호출에 실패했습니다. ({type(exc).__name__})")
+        raise ToolError("LLM_ERROR", f"LLM 호출에 실패했습니다. ({describe_llm_error(exc)})")
     for candidate in getattr(response, "candidates", None) or []:
         reason = getattr(candidate, "finish_reason", None)
         reason = str(getattr(reason, "value", reason) or "").upper()

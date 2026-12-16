@@ -20,7 +20,7 @@
 
             <form id="post-form">
                 <label for="title">제목</label>
-                <input type="text" id="title" required
+                <input type="text" id="title" required maxlength="200"
                        placeholder="제목을 입력하세요.">
 
                 <label for="author">작성자</label>
@@ -28,57 +28,290 @@
                        placeholder="작성자">
 
                 <label for="body">본문</label>
-                <textarea id="body" required
+                <textarea id="body" required maxlength="5000"
                           placeholder="본문을 입력하세요."></textarea>
 
                 <label for="tags">태그</label>
                 <input type="text" id="tags"
                        placeholder="예: Python, Flask, MongoDB">
 
-                <button type="submit">게시글 등록</button>
+                <div class="form-actions">
+                    <!-- 9단계: 저장 전에 AI로 점검. 점검은 글을 저장하지 않는다. -->
+                    <button type="button" id="check-button" class="secondary-button">AI로 점검</button>
+                    <button type="submit" id="submit-button">게시글 등록</button>
+                </div>
             </form>
 
-            <p id="form-message"></p>
+            <p id="form-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- 9단계: AI 점검 결과 (6개 항목) -->
+        <section class="summary-section check-section" id="check-section" hidden>
+            <h2>AI 점검 결과</h2>
+            <p id="check-status" class="check-status" role="status" aria-live="polite"></p>
+            <div id="check-result" hidden>
+                <p id="check-notice" class="check-notice" hidden></p>
+
+                <div class="check-item">
+                    <h3>1. 중복 가능성</h3>
+                    <p><span id="dup-badge" class="badge"></span> <span id="dup-reason"></span></p>
+                </div>
+
+                <div class="check-item">
+                    <h3>2. 관련 게시글</h3>
+                    <ul id="related-list" class="related-list"></ul>
+                </div>
+
+                <div class="check-item">
+                    <h3>3. 제안</h3>
+                    <p><strong id="suggestion-label"></strong> <span id="suggestion-reason"></span></p>
+                    <p id="suggestion-target" hidden></p>
+                </div>
+
+                <div class="check-item">
+                    <h3>4. 개선된 제목</h3>
+                    <ul id="title-list" class="title-list"></ul>
+                </div>
+
+                <div class="check-item">
+                    <h3>5. 추천 태그</h3>
+                    <div id="tag-list" class="tag-list"></div>
+                    <button type="button" id="apply-all-tags" class="small-button apply-all">추천 태그 모두 적용</button>
+                </div>
+
+                <div class="check-item">
+                    <h3>6. 사용한 tool</h3>
+                    <p id="tool-list" class="tool-list"></p>
+                </div>
+
+                <p class="check-hint">제안은 참고용입니다. 글은 "게시글 등록"을 눌러야 저장됩니다.</p>
+            </div>
         </section>
     </main>
 
     <script>
-        // 게시글 작성
+        const CHECK_TIMEOUT_MS = 90000;   // 점검이 이보다 오래 걸리면 중단 (초안은 그대로)
+        const DRAFT_KEY = "ai-board-draft";
+
+        const titleInput = document.getElementById("title");
+        const authorInput = document.getElementById("author");
+        const bodyInput = document.getElementById("body");
+        const tagsInput = document.getElementById("tags");
+        const checkButton = document.getElementById("check-button");
+        const submitButton = document.getElementById("submit-button");
+        const formMessage = document.getElementById("form-message");
+        const checkSection = document.getElementById("check-section");
+        const checkStatus = document.getElementById("check-status");
+        const checkResult = document.getElementById("check-result");
+
+        let checking = false;
+        let lastTags = [];
+
+        function parseTags(text) {
+            return text.split(",").map(tag => tag.trim()).filter(tag => tag);
+        }
+
+        // ---- 초안 임시 저장: 새로고침해도 작성 중인 글이 사라지지 않게 ----
+        function saveDraft() {
+            try {
+                localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                    title: titleInput.value, author: authorInput.value,
+                    body: bodyInput.value, tags: tagsInput.value
+                }));
+            } catch (e) { /* 저장소를 못 쓰는 브라우저면 건너뜀 */ }
+        }
+        function restoreDraft() {
+            try {
+                const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+                if (!draft) return;
+                titleInput.value = draft.title || "";
+                authorInput.value = draft.author || authorInput.value;
+                bodyInput.value = draft.body || "";
+                tagsInput.value = draft.tags || "";
+            } catch (e) { /* 무시 */ }
+        }
+        function clearDraft() {
+            try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* 무시 */ }
+        }
+        restoreDraft();
+        [titleInput, authorInput, bodyInput, tagsInput].forEach(el => el.addEventListener("input", saveDraft));
+
+        // ---- 제안 반영 ----
+        function applyTitle(title) {
+            titleInput.value = title;
+            saveDraft();
+            titleInput.focus();
+            formMessage.textContent = "추천 제목을 적용했습니다.";
+        }
+        function applyTags(tags) {
+            const merged = parseTags(tagsInput.value);
+            for (const tag of tags) {
+                if (!merged.some(t => t.toLowerCase() === tag.toLowerCase())) merged.push(tag);
+            }
+            tagsInput.value = merged.join(", ");
+            saveDraft();
+            formMessage.textContent = "추천 태그를 적용했습니다.";
+        }
+        document.getElementById("apply-all-tags").addEventListener("click", () => applyTags(lastTags));
+
+        // ---- 결과 그리기 (모든 값은 textContent로 넣어 HTML로 해석되지 않게 한다) ----
+        function el(tag, text, className) {
+            const node = document.createElement(tag);
+            if (text !== undefined) node.textContent = text;
+            if (className) node.className = className;
+            return node;
+        }
+        function postLink(post) {
+            const link = el("a", `[${post.post_id}] ${post.title}`);
+            link.href = post.url || `/posts/${post.post_id}`;
+            link.target = "_blank";          // 새 탭: 작성 중인 화면을 떠나지 않는다
+            link.rel = "noopener";
+            return link;
+        }
+
+        function renderResult(data) {
+            const notice = document.getElementById("check-notice");
+            notice.hidden = !data.notice;
+            notice.textContent = data.notice || "";
+
+            const badge = document.getElementById("dup-badge");
+            badge.textContent = data.duplicate.label;
+            badge.className = `badge badge-${data.duplicate.likelihood}`;
+            document.getElementById("dup-reason").textContent = data.duplicate.reason || "";
+
+            const related = document.getElementById("related-list");
+            related.replaceChildren();
+            if (!data.related_posts.length) related.append(el("li", "관련 게시글이 없습니다."));
+            for (const post of data.related_posts) {
+                const item = el("li");
+                item.append(postLink(post));
+                const tag = post.source === "duplicate" ? "중복 후보" : "비슷한 글";
+                const sim = post.similarity != null ? ` · 유사도 ${Number(post.similarity).toFixed(2)}` : "";
+                item.append(el("span", ` (${tag}${sim})`, "muted"));
+                related.append(item);
+            }
+
+            document.getElementById("suggestion-label").textContent = data.suggestion.label;
+            document.getElementById("suggestion-reason").textContent = data.suggestion.reason || "";
+            const target = document.getElementById("suggestion-target");
+            target.replaceChildren();
+            target.hidden = !data.suggestion.target_post_id;
+            if (data.suggestion.target_post_id) {
+                target.append("댓글 달 글: ");
+                target.append(postLink({post_id: data.suggestion.target_post_id,
+                                        title: data.suggestion.target_title,
+                                        url: data.suggestion.target_url}));
+            }
+
+            const titles = document.getElementById("title-list");
+            titles.replaceChildren();
+            for (const title of data.improved_titles) {
+                const item = el("li");
+                item.append(el("span", title));
+                const button = el("button", "적용", "small-button");
+                button.type = "button";
+                button.addEventListener("click", () => applyTitle(title));
+                item.append(button);
+                titles.append(item);
+            }
+
+            lastTags = data.suggested_tags || [];
+            const tagList = document.getElementById("tag-list");
+            tagList.replaceChildren();
+            if (!lastTags.length) tagList.append(el("span", "추천 태그가 없습니다.", "muted"));
+            for (const tag of lastTags) {
+                const chip = el("button", `#${tag}`, "tag-chip");
+                chip.type = "button";
+                chip.title = "클릭하면 태그 칸에 추가됩니다";
+                chip.addEventListener("click", () => applyTags([tag]));
+                tagList.append(chip);
+            }
+            document.getElementById("apply-all-tags").hidden = !lastTags.length;
+
+            document.getElementById("tool-list").textContent =
+                (data.used_tools || []).join(" → ") || "없음";
+            checkResult.hidden = false;
+        }
+
+        // ---- AI로 점검 ----
+        checkButton.addEventListener("click", async () => {
+            if (checking) return;
+            const body = bodyInput.value.trim();
+            if (!body) {
+                formMessage.textContent = "점검하려면 본문을 먼저 입력해 주세요.";
+                bodyInput.focus();
+                return;
+            }
+            checking = true;
+            checkButton.disabled = true;
+            checkButton.textContent = "점검 중...";
+            checkSection.hidden = false;
+            checkResult.hidden = true;
+            checkStatus.textContent = "AI가 기존 글을 살펴보고 있습니다. 보통 10~30초 걸립니다.";
+            formMessage.textContent = "";
+
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), CHECK_TIMEOUT_MS);
+            try {
+                const response = await fetch("/api/agent/check-draft", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({
+                        title: titleInput.value.trim(),
+                        body,
+                        tags: parseTags(tagsInput.value)
+                    }),
+                    signal: controller.signal
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.error || `점검 요청이 실패했습니다. (${response.status})`);
+                }
+                checkStatus.textContent = "";
+                renderResult(data);
+                checkSection.scrollIntoView({behavior: "smooth", block: "start"});
+            } catch (error) {
+                const reason = error.name === "AbortError"
+                    ? "점검이 너무 오래 걸려 중단했습니다."
+                    : error.message;
+                // 실패해도 작성 중인 초안은 그대로이고, 바로 등록할 수 있다.
+                checkStatus.textContent = `${reason} 작성 중인 내용은 그대로 남아 있으니 바로 등록하거나 잠시 후 다시 점검해 주세요.`;
+            } finally {
+                clearTimeout(timer);
+                checking = false;
+                checkButton.disabled = false;
+                checkButton.textContent = "AI로 점검";
+            }
+        });
+
+        // ---- 게시글 등록 (사용자가 직접 눌러야만 저장) ----
         document.getElementById("post-form")
             .addEventListener("submit", async (event) => {
                 event.preventDefault();
-
-                const title = document.getElementById("title").value;
-                const author = document.getElementById("author").value;
-                const body = document.getElementById("body").value;
-
-                // 쉼표로 구분한 태그를 문자열 리스트로 변환
-                const tags = document.getElementById("tags").value
-                    .split(",")
-                    .map(tag => tag.trim())
-                    .filter(tag => tag);
-
-                const response = await fetch("/api/posts", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        title,
-                        author,
-                        body,
-                        tags
-                    })
-                });
-
-                const data = await response.json();
-                const message = document.getElementById("form-message");
-
-                message.textContent = data.message || data.error;
-
-                // 게시글 등록 성공 시 상세 화면으로 이동
-                if (response.ok) {
-                    window.location.href = `/posts/${data.id}`;
+                submitButton.disabled = true;
+                formMessage.textContent = "등록 중입니다.";
+                try {
+                    const response = await fetch("/api/posts", {
+                        method: "POST",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify({
+                            title: titleInput.value,
+                            author: authorInput.value,
+                            body: bodyInput.value,
+                            tags: parseTags(tagsInput.value)
+                        })
+                    });
+                    const data = await response.json().catch(() => ({}));
+                    formMessage.textContent = data.message || data.error || "등록에 실패했습니다.";
+                    // 게시글 등록 성공 시 임시 저장을 지우고 상세 화면으로 이동
+                    if (response.ok) {
+                        clearDraft();
+                        window.location.href = `/posts/${data.id}`;
+                    }
+                } catch (error) {
+                    formMessage.textContent = "서버에 연결하지 못했습니다. 작성 중인 내용은 그대로 남아 있습니다.";
+                } finally {
+                    submitButton.disabled = false;
                 }
             });
     </script>

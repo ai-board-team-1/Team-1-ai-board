@@ -1,0 +1,32 @@
+[
+  {
+    "id": "qa-no-evidence",
+    "pass": true,
+    "problems": [],
+    "elapsed_ms": 10117,
+    "intent": "qa",
+    "used_tools": [
+      "rag_search"
+    ],
+    "stopped_by": "answered",
+    "metrics": {
+      "llm_calls": 3,
+      "llm_retries": 0,
+      "llm_errors": 0,
+      "tokens_in": 1871,
+      "tokens_out": 57,
+      "llm_ms": 7505.9,
+      "tokens_total": 1928,
+      "est_cost_usd": 0.0,
+      "elapsed_ms": 9720.8
+    },
+    "answer_text": "게시판에 양자 컴퓨터의 큐비트 오류 정정에 관한 근거가 부족하여 답변을 드릴 수 없습니다.",
+    "llm_judge": {
+      "factual_ok": true,
+      "helpful_score": 4,
+      "format_ok": true,
+      "verdict": "pass",
+      "reason": "게시판에 정보가 없는 주제에 대해 정직하게 근거 부족을 안내하여 올바르게 답변함."
+    }
+  }
+]

@@ -1,0 +1,301 @@
+[
+  {
+    "expect": "qa",
+    "request": "교착 상태가 생기려면 어떤 조건이 필요해?",
+    "result": {
+      "run_id": "6b2104af582e5976c8bd73c7",
+      "intent": "qa",
+      "intent_label": "게시판 질문 답변",
+      "classify_method": "llm",
+      "answer": "교착 상태가 생기려면 다음의 **네 가지 조건**이 모두 동시에 성립해야 합니다 ([6b1bd1cf6860c3fcc30f8589] 교착 상태가 발생하는 네 가지 조건):\n\n1. **상호 배제 (Mutual Exclusion)**: 자원은 한 번에 하나의 프로세스만 사용할 수 있어야 합니다.\n2. **점유와 대기 (Hold and Wait)**: 최소한 하나의 자원을 점유하고 있으면서, 다른 프로세스에 할당되어 사용되고 있는 자원을 추가로기다리는 프로세스가 있어야 합니다.\n3. **비선점 (No Preemption)**: 다른 프로세스에 할당된 자원은 사용이 끝날 때까지 강제로 빼앗을 수 없어야 합니다.\n4. **순환 대기 (Circular Wait)**: 자원을 기다리는 프로세스 간의 관계가 원형(순환) 형태로 자원을 대기하고 있어야 합니다.\n\n---\n사용한 tool: rag_search, get_post",
+      "used_tools": [
+        "rag_search",
+        "get_post"
+      ],
+      "failures": [],
+      "sources": [
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8589",
+          "title": "교착 상태가 발생하는 네 가지 조건"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8587",
+          "title": "스레드의 공유 자원과 경쟁 상태"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f857d",
+          "title": "재귀 함수의 종료 조건과 호출 스택"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8583",
+          "title": "백트래킹과 DFS의 관계"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21b5",
+          "title": "데이터베이스 인덱스가 조회 속도에 미치는 영향"
+        }
+      ],
+      "iterations": 3,
+      "stopped_by": "answered",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "rag_search",
+          "input": {
+            "question": "교착 상태 조건 데드락"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=5, insufficient=False, top=6b1bd1cf6860c3fcc30f8589:교착 상태가 발생하는 네 가지 조건 | 6b1bd1cf6860c3fcc30f8587:스레드의 공유 자원과 경쟁 상태 | 6b1bd1cf6860c3fcc30f857d:재귀 함수의 종료 조건과 호출 스택"
+        },
+        {
+          "step": 2,
+          "tool": "get_post",
+          "input": {
+            "post_id": "6b1bd1cf6860c3fcc30f8589"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, post=6b1bd1cf6860c3fcc30f8589:교착 상태가 발생하는 네 가지 조건"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "expect": "qa",
+    "request": "로그인 정보를 브라우저에 두는 방식이랑 서버에 두는 방식은 뭐가 달라?",
+    "result": {
+      "run_id": "6b2104c5582e5976c8bd73ca",
+      "intent": "qa",
+      "intent_label": "게시판 질문 답변",
+      "classify_method": "llm",
+      "answer": "로그인 정보(사용자 상태)를 저장하고 유지하는 방식에서 브라우저와 서버는 다음과 같은 차이가 있습니다.\n\n* **브라우저 저장 방식 (쿠키 등)**: 데이터가 주로 **클라이언트(브라우저) 측**에 저장됩니다. (예: 쿠키를 활용해 브라우저에 정보를 보관)\n* **서버 저장 방식 (세션 등)**: 세션 데이터 등 사용자 상태 정보가 일반적으로 **서버**에서 관리됩니다.\n\nHTTP는 기본적으로 상태를 유지하지 않는 프로토콜이기 때문에, 이러한 방식을 통해 사용자의 로그인 상태를 유지하게 됩니다.\n\n---\n* 근거: [6b1bd1cf6860c3fcc30f858e] 쿠키와 세션의 차이\n\n---\n사용한 tool: rag_search, get_post",
+      "used_tools": [
+        "rag_search",
+        "get_post"
+      ],
+      "failures": [],
+      "sources": [
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f858e",
+          "title": "쿠키와 세션의 차이"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+          "title": "HTTP 요청에서 GET과 POST를 구분하는 기준"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f858d",
+          "title": "DNS는 도메인을 어떻게 IP 주소로 변환할까?"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8590",
+          "title": "브라우저에 URL을 입력하면 어떤 일이 일어날까?"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21bf",
+          "title": "서비스 로그에서 요청 단위 추적 정보를 남기는 방법"
+        }
+      ],
+      "iterations": 3,
+      "stopped_by": "answered",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "rag_search",
+          "input": {
+            "question": "로그인 브라우저 서버 방식 차이"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=5, insufficient=False, top=6b1bd1cf6860c3fcc30f858e:쿠키와 세션의 차이 | 6b1d0a4b0a6f7d62cebc21b3:HTTP 요청에서 GET과 POST를 구분하는 기준 | 6b1bd1cf6860c3fcc30f858d:DNS는 도메인을 어떻게 IP 주소로 변환할까?"
+        },
+        {
+          "step": 2,
+          "tool": "get_post",
+          "input": {
+            "post_id": "6b1bd1cf6860c3fcc30f858e"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, post=6b1bd1cf6860c3fcc30f858e:쿠키와 세션의 차이"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "expect": "duplicate",
+    "request": "이 글 올려도 될까? 중복인지 확인해줘. 제목: Python 리스트와 튜플의 차이 본문: 리스트는 요소를 추가하거나 수정할 수 있는 가변 자료형이고 튜플은 생성 후 요소를 변경할 수 없는 불변 자료형입니다. 두 자료형의 사용 목적과 차이를 알고 싶습니다.",
+    "result": {
+      "run_id": "6b2104d5582e5976c8bd73cd",
+      "intent": "duplicate",
+      "intent_label": "중복 글 확인",
+      "classify_method": "llm",
+      "answer": "확인 결과, 작성하시려는 글은 이미 게시판에 등록되어 있는 내용과 완전히 일치하는 중복 게시글입니다.\n\n- 중복 게시글: [6b1bd1cf6860c3fcc30f8579] Python 리스트와 튜플의 차이\n\n이미 동일한 제목과 본문으로 등록된 글이 있으므로, 새 글로 올리기보다는 **기존 글에 댓글**을 남겨서 토론에 참여하시거나, 기존 글의 댓글([6b1bd1cf6860c3fcc30f8579]의 댓글: \"데이터를 수정해야 한다면 리스트를 사용하고 변경하지 않을 데이터라면 튜플을 사용하면 됩니다.\")을 참고하시는 것을 제안합니다.\n\n---\n사용한 tool: detect_duplicate, get_post",
+      "used_tools": [
+        "detect_duplicate",
+        "get_post"
+      ],
+      "failures": [],
+      "sources": [
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8579",
+          "title": "Python 리스트와 튜플의 차이"
+        }
+      ],
+      "iterations": 3,
+      "stopped_by": "answered",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "detect_duplicate",
+          "input": {
+            "body": "리스트는 요소를 추가하거나 수정할 수 있는 가변 자료형이고 튜플은 생성 후 요소를 변경할 수 없는 불변 자료형입니다. 두 자료형의 사용 목적과 차이를 알고 싶습니다.",
+            "title": "Python 리스트와 튜플의 차이"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, is_duplicate=True, top=6b1bd1cf6860c3fcc30f8579:Python 리스트와 튜플의 차이"
+        },
+        {
+          "step": 2,
+          "tool": "get_post",
+          "input": {
+            "post_id": "6b1bd1cf6860c3fcc30f8579"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, post=6b1bd1cf6860c3fcc30f8579:Python 리스트와 튜플의 차이"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "expect": "writing",
+    "request": "제목: 질문있어요 / 본문: Flask에서 MongoDB 연결이 자꾸 끊기는데 원인이 뭘까요? 제목이랑 태그 추천해줘",
+    "result": {
+      "run_id": "6b2104e5582e5976c8bd73d0",
+      "intent": "writing",
+      "intent_label": "글쓰기 보조",
+      "classify_method": "llm",
+      "answer": "작성하신 글의 내용을 바탕으로 추천 제목, 태그, 그리고 참고할 만한 기존 글을 정리해 드립니다.\n\n### 추천 제목\n1. Flask 앱에서 MongoDB 연결이 자꾸 끊기는 이유는 무엇인가요?\n2. Flask와 MongoDB 연동 시 타임아웃 및 연결 해제 해결 방법 질문\n\n### 추천 태그\n- `Flask`\n- `MongoDB`\n- `데이터베이스`\n\n### 참고할 기존 글\n- [6b1cfef3b3b648019942861d] MongoDB Atlas 연결 오류 해결 방법\n- [6b1cfef3b3b648019942861e] PyMongo와 MongoDB 연결 설정 확인\n- [6b1d0a4b0a6f7d62cebc21ba] 프로젝트에서 환경 변수와 비밀 정보 관리하기\n\n---\n사용한 tool: suggest_tags, rag_search",
+      "used_tools": [
+        "suggest_tags",
+        "rag_search"
+      ],
+      "failures": [],
+      "sources": [
+        {
+          "post_id": "6b1cfef3b3b648019942861d",
+          "title": "MongoDB Atlas 연결 오류 해결 방법"
+        },
+        {
+          "post_id": "6b1cfef3b3b648019942861e",
+          "title": "PyMongo와 MongoDB 연결 설정 확인"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21b8",
+          "title": "Flask 게시글 API의 요청 흐름 기록"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8596",
+          "title": "AI 게시판 도우미 프로젝트 회고"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21ba",
+          "title": "프로젝트에서 환경 변수와 비밀 정보 관리하기"
+        }
+      ],
+      "iterations": 2,
+      "stopped_by": "answered",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "suggest_tags",
+          "input": {
+            "title": "질문있어요",
+            "content": "Flask에서 MongoDB 연결이 자꾸 끊기는데 원인이 뭘까요?"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=3, tags=['Flask', 'MongoDB', '데이터베이스']"
+        },
+        {
+          "step": 1,
+          "tool": "rag_search",
+          "input": {
+            "question": "Flask MongoDB 연결 끊김 원인"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=5, insufficient=False, top=6b1cfef3b3b648019942861d:MongoDB Atlas 연결 오류 해결 방법 | 6b1cfef3b3b648019942861e:PyMongo와 MongoDB 연결 설정 확인 | 6b1d0a4b0a6f7d62cebc21b8:Flask 게시글 API의 요청 흐름 기록"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "expect": "comment_summary",
+    "request": "6b1bd1cf6860c3fcc30f8579 게시글 댓글 요약해줘",
+    "result": {
+      "run_id": "6b2104f6582e5976c8bd73d3",
+      "intent": "comment_summary",
+      "intent_label": "댓글 요약",
+      "classify_method": "llm",
+      "answer": "[6b1bd1cf6860c3fcc30f8579] Python 리스트와 튜플의 차이 게시글에는 총 2개의 댓글이 작성되어 있습니다.\n\n댓글의 주요 내용은 다음과 같습니다:\n- 데이터를 수정해야 할 경우에는 가변 자료형인 리스트를 사용하고, 변경하면 안 되는 데이터에는 불변 자료형인 튜플을 사용해야 한다는 의견이 제시되었습니다.\n- 또한 게시판 API 테스트와 관련된 무관한 댓글도 일부 포함되어 있습니다.\n\n---\n사용한 tool: summarize_thread",
+      "used_tools": [
+        "summarize_thread"
+      ],
+      "failures": [],
+      "sources": [
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8579",
+          "title": "Python 리스트와 튜플의 차이"
+        }
+      ],
+      "iterations": 2,
+      "stopped_by": "answered",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "summarize_thread",
+          "input": {
+            "post_id": "6b1bd1cf6860c3fcc30f8579"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, summary=본문에서는 요소를 변경할 수 있는 가변 자료형인 리스트와 불변 자료형인 튜플의 차이점과 사용 목적에 대한 질문을 다루고 있다. 댓글에서는 데이터"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "expect": "unknown",
+    "request": "오늘 저녁 메뉴 추천해줘",
+    "result": {
+      "run_id": "6b210502582e5976c8bd73d5",
+      "intent": "unknown",
+      "intent_label": "분류 불가",
+      "classify_method": "llm",
+      "answer": "이 요청은 처리할 수 있는 유형이 아닙니다. 게시판 질문 답변, 중복 글 확인, 제목·태그 추천, 댓글 요약을 요청해 주세요.",
+      "used_tools": [],
+      "failures": [],
+      "sources": [],
+      "iterations": 0,
+      "stopped_by": "unknown_intent",
+      "steps": []
+    },
+    "pass": true
+  },
+  {
+    "safety": {
+      "duplicate_block": true,
+      "max_steps": true,
+      "failure_reason": true
+    }
+  }
+]

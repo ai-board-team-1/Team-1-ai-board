@@ -10,6 +10,7 @@
 """
 import os
 import json
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -19,6 +20,7 @@ import agent
 OUT_DIR = Path(__file__).resolve().parent / "results" / "agent"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 STAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
+PAUSE_SEC = int(os.getenv("AGENT_TEST_PAUSE", "8"))
 lines = []
 
 
@@ -41,7 +43,9 @@ def test_agent():
         ("unknown", "오늘 저녁 메뉴 추천해줘"),
     ]
     rows = []
-    for expect, text in requests:
+    for i, (expect, text) in enumerate(requests):
+        if i:
+            time.sleep(PAUSE_SEC)  # 무료 티어 분당 호출 한도 대비
         r = agent.run_agent(text)
         ok_intent = r["intent"] == expect
         ok_tool = expect == "unknown" or len(r["used_tools"]) >= 1
@@ -84,3 +88,6 @@ if __name__ == "__main__":
         json.dumps(rows, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     (OUT_DIR / f"summary_{STAMP}.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"\n저장: results/agent/run_{STAMP}.json, summary_{STAMP}.md")
+    # 짧게 끝나는 스크립트라 Langfuse로 남은 기록을 다 보낸 뒤 종료한다.
+    if agent.get_client:
+        agent.get_client().flush()

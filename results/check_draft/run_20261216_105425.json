@@ -1,0 +1,378 @@
+[
+  {
+    "draft": "A_비슷한_초안",
+    "pass": true,
+    "checks": {
+      "6개 항목": true,
+      "중복 가능성": true,
+      "제안": true,
+      "관련 글(중복 초안)": true
+    },
+    "seconds": 31.8,
+    "result": {
+      "run_id": "6b21ef51ff19d244c4b1deb2",
+      "intent": "check_draft",
+      "ai_judgment": true,
+      "duplicate": {
+        "likelihood": "high",
+        "label": "높음",
+        "reason": "기존 글인 'RAG에서 chunk size는 어떻게 정하나요?' 및 'RAG 문서를 적절한 크기로 분할하는 방법' 등과 질문의 핵심 내용과 초점이 정확히 일치합니다."
+      },
+      "related_posts": [
+        {
+          "post_id": "6b1cfef3b3b6480199428623",
+          "title": "RAG에서 chunk size는 어떻게 정하나요?",
+          "source": "similar",
+          "similarity": 0.6816,
+          "comment_count": 1,
+          "url": "/posts/6b1cfef3b3b6480199428623"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8591",
+          "title": "RAG에서 chunk size는 어떻게 정하나요?",
+          "source": "similar",
+          "similarity": 0.6816,
+          "comment_count": 1,
+          "url": "/posts/6b1bd1cf6860c3fcc30f8591"
+        },
+        {
+          "post_id": "6b1cfef3b3b648019942861f",
+          "title": "RAG 문서를 적절한 크기로 분할하는 방법",
+          "source": "similar",
+          "similarity": 0.6044,
+          "url": "/posts/6b1cfef3b3b648019942861f"
+        }
+      ],
+      "suggestion": {
+        "type": "comment_existing",
+        "label": "기존 글에 댓글로 질문",
+        "reason": "동일한 주제와 질문을 다루고 있는 기존 글이 이미 존재하므로 새 글을 작성하기보다 기존 글에 의견을 남기는 것을 권장합니다.",
+        "target_post_id": "6b1cfef3b3b6480199428623",
+        "target_title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "target_url": "/posts/6b1cfef3b3b6480199428623"
+      },
+      "improved_titles": [
+        "RAG 청크 크기 설정에 따른 검색 성능 비교",
+        "효과적인 RAG 문서 분할 및 청크 사이즈 결정 기준"
+      ],
+      "suggested_tags": [
+        "RAG",
+        "임베딩",
+        "청크",
+        "검색 품질",
+        "LLM"
+      ],
+      "used_tools": [
+        "detect_duplicate",
+        "rag_search",
+        "get_post",
+        "suggest_tags"
+      ],
+      "failures": [],
+      "notice": null,
+      "steps": [
+        {
+          "step": 1,
+          "tool": "detect_duplicate",
+          "input": {
+            "title": "청크 크기를 얼마로 잡아야 RAG 검색이 잘 되나요?",
+            "body": "문서를 chunk로 나눠서 embedding을 만들고 있는데, chunk size를 너무 크게 하거나 작게 하면 검색 품질이 어떻게 달라지는지 궁금합니다. 적당한 크기를 정하는 기준이 있을까요?",
+            "limit": 5
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=0, is_duplicate=False"
+        },
+        {
+          "step": 2,
+          "tool": "rag_search",
+          "input": {
+            "question": "청크 크기를 얼마로 잡아야 RAG 검색이 잘 되나요? 문서를 chunk로 나눠서 embedding을 만들고 있는데, chunk size를 너무 크게 하거나 작게 하면 검색 품질이 어떻게 달라지는지 궁금합니다. 적당한 크기를 정하는 기준이 있을까요?",
+            "limit": 5
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=5, insufficient=False, top=6b1cfef3b3b6480199428623:RAG에서 chunk size는 어떻게 정하나요? | 6b1bd1cf6860c3fcc30f8591:RAG에서 chunk size는 어떻게 정하나요? | 6b1cfef3b3b648019942861f:RAG 문서를 적절한 크기로 분할하는 방법"
+        },
+        {
+          "step": 3,
+          "tool": "get_post",
+          "input": {
+            "post_id": "6b1cfef3b3b6480199428623"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, post=6b1cfef3b3b6480199428623:RAG에서 chunk size는 어떻게 정하나요?"
+        },
+        {
+          "step": 3,
+          "tool": "get_post",
+          "input": {
+            "post_id": "6b1bd1cf6860c3fcc30f8591"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, post=6b1bd1cf6860c3fcc30f8591:RAG에서 chunk size는 어떻게 정하나요?"
+        },
+        {
+          "step": 4,
+          "tool": "suggest_tags",
+          "input": {
+            "content": "문서를 chunk로 나눠서 embedding을 만들고 있는데, chunk size를 너무 크게 하거나 작게 하면 검색 품질이 어떻게 달라지는지 궁금합니다. 적당한 크기를 정하는 기준이 있을까요?",
+            "title": "청크 크기를 얼마로 잡아야 RAG 검색이 잘 되나요?"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=5, tags=['RAG', '임베딩', '청크', '검색 품질', 'LLM']"
+        }
+      ],
+      "stopped_by": "answered",
+      "metrics": {
+        "llm_calls": 4,
+        "llm_retries": 2,
+        "llm_errors": 2,
+        "tokens_in": 1158,
+        "tokens_out": 312,
+        "llm_ms": 6678.1,
+        "tokens_total": 1470,
+        "est_cost_usd": 0.0,
+        "elapsed_ms": 31531.6
+      }
+    }
+  },
+  {
+    "draft": "B_복사한_초안",
+    "pass": true,
+    "checks": {
+      "6개 항목": true,
+      "중복 가능성": true,
+      "제안": true,
+      "관련 글(중복 초안)": true
+    },
+    "seconds": 12.3,
+    "result": {
+      "run_id": "6b21ef79ff19d244c4b1deb8",
+      "intent": "check_draft",
+      "ai_judgment": true,
+      "duplicate": {
+        "likelihood": "high",
+        "label": "높음",
+        "reason": "동일한 내용의 질문이 'RAG에서 chunk size는 어떻게 정하나요?' 제목으로 이미 등록되어 있습니다."
+      },
+      "related_posts": [
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8591",
+          "title": "RAG에서 chunk size는 어떻게 정하나요?",
+          "source": "duplicate",
+          "similarity": 1.0,
+          "comment_count": 1,
+          "url": "/posts/6b1bd1cf6860c3fcc30f8591"
+        },
+        {
+          "post_id": "6b1cfef3b3b648019942861f",
+          "title": "RAG 문서를 적절한 크기로 분할하는 방법",
+          "source": "similar",
+          "similarity": 0.6396,
+          "url": "/posts/6b1cfef3b3b648019942861f"
+        },
+        {
+          "post_id": "6b1cfef3b3b6480199428620",
+          "title": "문서 Chunking 크기와 검색 품질",
+          "source": "similar",
+          "similarity": 0.5956,
+          "url": "/posts/6b1cfef3b3b6480199428620"
+        }
+      ],
+      "suggestion": {
+        "type": "comment_existing",
+        "label": "기존 글에 댓글로 질문",
+        "reason": "기존에 완전히 동일한 질문 글이 존재하므로 새 글을 작성하는 대신 기존 글에 댓글로 참여하는 것이 좋습니다.",
+        "target_post_id": "6b1bd1cf6860c3fcc30f8591",
+        "target_title": "RAG에서 chunk size는 어떻게 정하나요?",
+        "target_url": "/posts/6b1bd1cf6860c3fcc30f8591"
+      },
+      "improved_titles": [
+        "RAG 청크 크기 설정에 따른 검색 품질 비교",
+        "효과적인 RAG 문서 분할 및 chunk size 결정 가이드"
+      ],
+      "suggested_tags": [
+        "RAG",
+        "Chunk Size",
+        "임베딩",
+        "검색 품질",
+        "문서 분할"
+      ],
+      "used_tools": [
+        "detect_duplicate",
+        "rag_search",
+        "get_post",
+        "suggest_tags"
+      ],
+      "failures": [],
+      "notice": null,
+      "steps": [
+        {
+          "step": 1,
+          "tool": "detect_duplicate",
+          "input": {
+            "title": "RAG에서 chunk size는 어떻게 정하나요?",
+            "body": "긴 문서를 일정한 크기의 chunk로 분할한 뒤 embedding을 생성하려고 합니다. chunk size가 너무 크거나 작을 때 검색 품질에 어떤 영향이 있는지 궁금합니다.",
+            "limit": 5
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=2, is_duplicate=True, top=6b1bd1cf6860c3fcc30f8591:RAG에서 chunk size는 어떻게 정하나요? | 6b1cfef3b3b6480199428623:RAG에서 chunk size는 어떻게 정하나요?"
+        },
+        {
+          "step": 2,
+          "tool": "rag_search",
+          "input": {
+            "question": "RAG에서 chunk size는 어떻게 정하나요? 긴 문서를 일정한 크기의 chunk로 분할한 뒤 embedding을 생성하려고 합니다. chunk size가 너무 크거나 작을 때 검색 품질에 어떤 영향이 있는지 궁금합니다.",
+            "limit": 5
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=5, insufficient=False, top=6b1cfef3b3b6480199428623:RAG에서 chunk size는 어떻게 정하나요? | 6b1bd1cf6860c3fcc30f8591:RAG에서 chunk size는 어떻게 정하나요? | 6b1cfef3b3b648019942861f:RAG 문서를 적절한 크기로 분할하는 방법"
+        },
+        {
+          "step": 3,
+          "tool": "get_post",
+          "input": {
+            "post_id": "6b1bd1cf6860c3fcc30f8591"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, post=6b1bd1cf6860c3fcc30f8591:RAG에서 chunk size는 어떻게 정하나요?"
+        },
+        {
+          "step": 3,
+          "tool": "get_post",
+          "input": {
+            "post_id": "6b1cfef3b3b6480199428623"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, post=6b1cfef3b3b6480199428623:RAG에서 chunk size는 어떻게 정하나요?"
+        },
+        {
+          "step": 4,
+          "tool": "suggest_tags",
+          "input": {
+            "content": "긴 문서를 일정한 크기의 chunk로 분할한 뒤 embedding을 생성하려고 합니다. chunk size가 너무 크거나 작을 때 검색 품질에 어떤 영향이 있는지 궁금합니다.",
+            "title": "RAG에서 chunk size는 어떻게 정하나요?"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=5, tags=['RAG', 'Chunk Size', '임베딩', '검색 품질', '문서 분할']"
+        }
+      ],
+      "stopped_by": "answered",
+      "metrics": {
+        "llm_calls": 2,
+        "llm_retries": 0,
+        "llm_errors": 0,
+        "tokens_in": 1158,
+        "tokens_out": 285,
+        "llm_ms": 7127.3,
+        "tokens_total": 1443,
+        "est_cost_usd": 0.0,
+        "elapsed_ms": 11977.9
+      }
+    }
+  },
+  {
+    "draft": "C_새로운_초안",
+    "pass": true,
+    "checks": {
+      "6개 항목": true,
+      "중복 가능성": true,
+      "제안": true,
+      "관련 글(중복 초안)": true
+    },
+    "seconds": 12.4,
+    "result": {
+      "run_id": "6b21ef8dff19d244c4b1debe",
+      "intent": "check_draft",
+      "ai_judgment": true,
+      "duplicate": {
+        "likelihood": "low",
+        "label": "낮음",
+        "reason": "동일한 내용의 기존 게시글이 존재하지 않습니다."
+      },
+      "related_posts": [],
+      "suggestion": {
+        "type": "new_post",
+        "label": "새 글로 작성",
+        "reason": "관련된 기존 글이 없으므로 새로운 게시글로 등록하는 것이 좋습니다.",
+        "target_post_id": null,
+        "target_title": null,
+        "target_url": null
+      },
+      "improved_titles": [
+        "웹소켓 연결 유지(Heartbeat) 핑퐁 간격 설정 기준이 궁금합니다",
+        "WebSocket 무응답 시 30초 후 끊김 현상과 핑 간격 추천"
+      ],
+      "suggested_tags": [
+        "WebSocket",
+        "네트워크",
+        "백엔드",
+        "프론트엔드"
+      ],
+      "used_tools": [
+        "detect_duplicate",
+        "rag_search",
+        "suggest_tags"
+      ],
+      "failures": [],
+      "notice": null,
+      "steps": [
+        {
+          "step": 1,
+          "tool": "detect_duplicate",
+          "input": {
+            "title": "웹소켓 질문",
+            "body": "브라우저와 서버를 WebSocket으로 연결했는데 아무 메시지도 없으면 30초쯤 뒤에 연결이 끊깁니다. heartbeat(ping/pong)를 보내야 한다고 들었는데 간격은 어떻게 정하는 게 좋을까요?",
+            "limit": 5
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=0, is_duplicate=False"
+        },
+        {
+          "step": 2,
+          "tool": "rag_search",
+          "input": {
+            "question": "웹소켓 질문 브라우저와 서버를 WebSocket으로 연결했는데 아무 메시지도 없으면 30초쯤 뒤에 연결이 끊깁니다. heartbeat(ping/pong)를 보내야 한다고 들었는데 간격은 어떻게 정하는 게 좋을까요?",
+            "limit": 5
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=5, insufficient=True, top=6b1bd1cf6860c3fcc30f8591:RAG에서 chunk size는 어떻게 정하나요? | 6b1d0a4b0a6f7d62cebc21b6:Python 예외 처리와 사용자 응답 설계 | 6b1cfef3b3b6480199428623:RAG에서 chunk size는 어떻게 정하나요?"
+        },
+        {
+          "step": 4,
+          "tool": "suggest_tags",
+          "input": {
+            "content": "브라우저와 서버를 WebSocket으로 연결했는데 아무 메시지도 없으면 30초쯤 뒤에 연결이 끊깁니다. heartbeat(ping/pong)를 보내야 한다고 들었는데 간격은 어떻게 정하는 게 좋을까요?",
+            "title": "웹소켓 질문"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=4, tags=['WebSocket', '네트워크', '백엔드', '프론트엔드']"
+        }
+      ],
+      "stopped_by": "answered",
+      "metrics": {
+        "llm_calls": 2,
+        "llm_retries": 0,
+        "llm_errors": 0,
+        "tokens_in": 485,
+        "tokens_out": 167,
+        "llm_ms": 7705.2,
+        "tokens_total": 652,
+        "est_cost_usd": 0.0,
+        "elapsed_ms": 12159.0
+      }
+    }
+  }
+]

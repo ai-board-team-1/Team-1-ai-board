@@ -1,0 +1,299 @@
+[
+  {
+    "expect": "qa",
+    "request": "교착 상태가 생기려면 어떤 조건이 필요해?",
+    "result": {
+      "run_id": "6b210336fb8d4530463efb85",
+      "intent": "qa",
+      "intent_label": "게시판 질문 답변",
+      "classify_method": "llm",
+      "answer": "교착 상태(데드락)가 생기려면 다음의 **네 가지 조건**이 모두 성립해야 합니다 [6b1bd1cf6860c3fcc30f8589 교착 상태가 발생하는 네 가지 조건]:\n\n1. **상호 배제 (Mutual Exclusion)**: 자원은 한 번에 하나의 프로세스만 사용할 수 있어야 합니다.\n2. **점유와 대기 (Hold and Wait)**: 최소한 하나의 자원을 점유하고 있으면서, 다른 프로세스에 할당되어 있는 자원을 추가로기다리는 프로세스가 존재해야 합니다.\n3. **비선점 (No Preemption)**: 다른 프로세스에 할당된 자원은 사용이 끝날 때까지 강제로 빼앗을 수 없어야 합니다.\n4. **순환 대기 (Circular Wait)**: 자원을 기다리는 프로세스 간의 관계가 원형(순환) 형태로 자원을 대기하고 있어야 합니다.\n\n이 네 가지 조건이 **동시에 성립**해야 교착 상태가 발생할 수 있습니다 [6b1bd1cf6860c3fcc30f8589 교착 상태가 발생하는 네 가지 조건].\n\n---\n* 근거: [6b1bd1cf6860c3fcc30f8589] 교착 상태가 발생하는 네 가지 조건\n\n---\n사용한 tool: rag_search, get_post",
+      "used_tools": [
+        "rag_search",
+        "get_post"
+      ],
+      "failures": [],
+      "sources": [
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8589",
+          "title": "교착 상태가 발생하는 네 가지 조건"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8587",
+          "title": "스레드의 공유 자원과 경쟁 상태"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f857d",
+          "title": "재귀 함수의 종료 조건과 호출 스택"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8583",
+          "title": "백트래킹과 DFS의 관계"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21b5",
+          "title": "데이터베이스 인덱스가 조회 속도에 미치는 영향"
+        }
+      ],
+      "iterations": 3,
+      "stopped_by": "answered",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "rag_search",
+          "input": {
+            "question": "교착 상태 조건 데드락"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=5, insufficient=False, top=6b1bd1cf6860c3fcc30f8589:교착 상태가 발생하는 네 가지 조건 | 6b1bd1cf6860c3fcc30f8587:스레드의 공유 자원과 경쟁 상태 | 6b1bd1cf6860c3fcc30f857d:재귀 함수의 종료 조건과 호출 스택"
+        },
+        {
+          "step": 2,
+          "tool": "get_post",
+          "input": {
+            "post_id": "6b1bd1cf6860c3fcc30f8589"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, post=6b1bd1cf6860c3fcc30f8589:교착 상태가 발생하는 네 가지 조건"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "expect": "qa",
+    "request": "로그인 정보를 브라우저에 두는 방식이랑 서버에 두는 방식은 뭐가 달라?",
+    "result": {
+      "run_id": "6b210341fb8d4530463efb88",
+      "intent": "qa",
+      "intent_label": "게시판 질문 답변",
+      "classify_method": "llm",
+      "answer": "로그인 정보를 브라우저(클라이언트)에 두는 방식과 서버에서 관리하는 방식의 차이는 데이터의 **저장 위치**에 있습니다.\n\n* **브라우저에 두는 방식 (쿠키 등):** 로그인 정보나 관련 데이터를 클라이언트(브라우저)에 저장하여 관리합니다.\n* **서버에 두는 방식 (세션 등):** 사용자 상태 및 세션 데이터를 일반적으로 서버 측에서 관리합니다.\n\n근거 게시글:\n- [6b1bd1cf6860c3fcc30f858e] 쿠키와 세션의 차이\n\n---\n사용한 tool: rag_search, get_post",
+      "used_tools": [
+        "rag_search",
+        "get_post"
+      ],
+      "failures": [],
+      "sources": [
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f858e",
+          "title": "쿠키와 세션의 차이"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21b3",
+          "title": "HTTP 요청에서 GET과 POST를 구분하는 기준"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f858d",
+          "title": "DNS는 도메인을 어떻게 IP 주소로 변환할까?"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21bf",
+          "title": "서비스 로그에서 요청 단위 추적 정보를 남기는 방법"
+        },
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8590",
+          "title": "브라우저에 URL을 입력하면 어떤 일이 일어날까?"
+        }
+      ],
+      "iterations": 3,
+      "stopped_by": "answered",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "rag_search",
+          "input": {
+            "question": "로그인 정보 브라우저 서버 방식 차이"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=5, insufficient=False, top=6b1bd1cf6860c3fcc30f858e:쿠키와 세션의 차이 | 6b1d0a4b0a6f7d62cebc21b3:HTTP 요청에서 GET과 POST를 구분하는 기준 | 6b1bd1cf6860c3fcc30f858d:DNS는 도메인을 어떻게 IP 주소로 변환할까?"
+        },
+        {
+          "step": 2,
+          "tool": "get_post",
+          "input": {
+            "post_id": "6b1bd1cf6860c3fcc30f858e"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, post=6b1bd1cf6860c3fcc30f858e:쿠키와 세션의 차이"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "expect": "duplicate",
+    "request": "이 글 올려도 될까? 중복인지 확인해줘. 제목: Python 리스트와 튜플의 차이 본문: 리스트는 요소를 추가하거나 수정할 수 있는 가변 자료형이고 튜플은 생성 후 요소를 변경할 수 없는 불변 자료형입니다. 두 자료형의 사용 목적과 차이를 알고 싶습니다.",
+    "result": {
+      "run_id": "6b210349fb8d4530463efb8b",
+      "intent": "duplicate",
+      "intent_label": "중복 글 확인",
+      "classify_method": "llm",
+      "answer": "작성하시려는 글은 이미 게시판에 등록된 내용과 정확히 일치하는 중복 게시글입니다.\n\n- 근거 게시글: [6b1bd1cf6860c3fcc30f8579] Python 리스트와 튜플의 차이\n\n이미 동일한 내용의 질문이 등록되어 있고 댓글도 달려 있으므로([6b1bd1cf6860c3fcc30f8579] Python 리스트와 튜플의 차이), 새 글로 올리시기보다는 **기존 글을 참고**하시거나 추가로 궁금한 점이 있으실 경우 **기존 글에 댓글이나 이어서 질문을 남기는 것**을 제안합니다.\n\n---\n사용한 tool: detect_duplicate, get_post",
+      "used_tools": [
+        "detect_duplicate",
+        "get_post"
+      ],
+      "failures": [],
+      "sources": [
+        {
+          "post_id": "6b1bd1cf6860c3fcc30f8579",
+          "title": "Python 리스트와 튜플의 차이"
+        }
+      ],
+      "iterations": 3,
+      "stopped_by": "answered",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "detect_duplicate",
+          "input": {
+            "limit": 5,
+            "body": "리스트는 요소를 추가하거나 수정할 수 있는 가변 자료형이고 튜플은 생성 후 요소를 변경할 수 없는 불변 자료형입니다. 두 자료형의 사용 목적과 차이를 알고 싶습니다.",
+            "title": "Python 리스트와 튜플의 차이"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, is_duplicate=True, top=6b1bd1cf6860c3fcc30f8579:Python 리스트와 튜플의 차이"
+        },
+        {
+          "step": 2,
+          "tool": "get_post",
+          "input": {
+            "post_id": "6b1bd1cf6860c3fcc30f8579"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=1, post=6b1bd1cf6860c3fcc30f8579:Python 리스트와 튜플의 차이"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "expect": "writing",
+    "request": "제목: 질문있어요 / 본문: Flask에서 MongoDB 연결이 자꾸 끊기는데 원인이 뭘까요? 제목이랑 태그 추천해줘",
+    "result": {
+      "run_id": "6b210351fb8d4530463efb8e",
+      "intent": "writing",
+      "intent_label": "글쓰기 보조",
+      "classify_method": "llm",
+      "answer": "추천 태그는 **Flask, MongoDB, 데이터베이스**입니다. \n\n구체적인 제목은 다음과 같이 2가지를 제안해 드립니다.\n1. Flask에서 MongoDB 연결이 자꾸 끊기는 원인과 해결 방법이 궁금합니다.\n2. Flask-MongoDB 연동 중 연결 끊김 현상 해결 방법 문의\n\n---\n사용한 tool: suggest_tags\n실패한 tool: (LLM) [LLM_ERROR] Agent LLM 호출 실패 (ClientError)",
+      "used_tools": [
+        "suggest_tags"
+      ],
+      "failures": [
+        {
+          "tool": "(LLM)",
+          "error_code": "LLM_ERROR",
+          "reason": "Agent LLM 호출 실패 (ClientError)"
+        }
+      ],
+      "sources": [],
+      "iterations": 2,
+      "stopped_by": "llm_error",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "suggest_tags",
+          "input": {
+            "content": "Flask에서 MongoDB 연결이 자꾸 끊기는데 원인이 뭘까요?",
+            "title": "질문있어요"
+          },
+          "executed": true,
+          "success": true,
+          "result_summary": "count=3, tags=['Flask', 'MongoDB', '데이터베이스']"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "expect": "comment_summary",
+    "request": "6b1bd1cf6860c3fcc30f8579 게시글 댓글 요약해줘",
+    "result": {
+      "run_id": "6b210358fb8d4530463efb90",
+      "intent": "comment_summary",
+      "intent_label": "댓글 요약",
+      "classify_method": "rule",
+      "answer": "답변을 생성하지 못했습니다. 아래 tool 실행 결과와 실패 이유를 확인해 주세요.\n\n---\n사용한 tool: rag_search\n실패한 tool: (LLM) [LLM_ERROR] Agent LLM 호출 실패 (ClientError)",
+      "used_tools": [
+        "rag_search"
+      ],
+      "failures": [
+        {
+          "tool": "(LLM)",
+          "error_code": "LLM_ERROR",
+          "reason": "Agent LLM 호출 실패 (ClientError)"
+        }
+      ],
+      "sources": [
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21c4",
+          "title": "검색 결과에 원본 게시글과 댓글 출처를 연결하기"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21bc",
+          "title": "긴 기술 문서를 검색용 데이터로 변환한 과정"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21bb",
+          "title": "MongoDB 게시글과 댓글을 저장하는 데이터 모델"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21b8",
+          "title": "Flask 게시글 API의 요청 흐름 기록"
+        },
+        {
+          "post_id": "6b1d0a4b0a6f7d62cebc21c5",
+          "title": "청킹 전략 비교 실험의 기록과 다음 단계"
+        }
+      ],
+      "iterations": 1,
+      "stopped_by": "llm_error",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "rag_search",
+          "input": {
+            "question": "6b1bd1cf6860c3fcc30f8579 게시글 댓글 요약해줘"
+          },
+          "executed": true,
+          "success": true,
+          "fallback": true,
+          "result_summary": "count=5, insufficient=False, top=6b1d0a4b0a6f7d62cebc21c4:검색 결과에 원본 게시글과 댓글 출처를 연결하기 | 6b1d0a4b0a6f7d62cebc21bc:긴 기술 문서를 검색용 데이터로 변환한 과정 | 6b1d0a4b0a6f7d62cebc21bb:MongoDB 게시글과 댓글을 저장하는 데이터 모델"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "expect": "unknown",
+    "request": "오늘 저녁 메뉴 추천해줘",
+    "result": {
+      "run_id": "6b21035afb8d4530463efb92",
+      "intent": "unknown",
+      "intent_label": "분류 불가",
+      "classify_method": "llm",
+      "answer": "이 요청은 처리할 수 있는 유형이 아닙니다. 게시판 질문 답변, 중복 글 확인, 제목·태그 추천, 댓글 요약을 요청해 주세요.",
+      "used_tools": [],
+      "failures": [],
+      "sources": [],
+      "iterations": 0,
+      "stopped_by": "unknown_intent",
+      "steps": []
+    },
+    "pass": true
+  },
+  {
+    "safety": {
+      "duplicate_block": true,
+      "max_steps": true,
+      "failure_reason": true
+    }
+  }
+]

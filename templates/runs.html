@@ -1,0 +1,55 @@
+{% extends "observe/_base.html" %}
+{% set nav = 'runs' %}
+{% block title %}실행 기록{% endblock %}
+{% block content %}
+<h2>실행 기록 <span class="muted">(전체 {{ total }}건 중 최근 {{ runs|length }}건)</span></h2>
+
+<div class="filters">
+  <span class="muted">종료 이유:</span>
+  <a href="/runs" class="pill {{ 'info' if not current.stopped_by and not current.intent and not current.failed }}">전체</a>
+  {% for v in stop_values %}
+    <a href="/runs?stopped_by={{ v }}" class="pill {{ 'info' if current.stopped_by == v }}">{{ v }}</a>
+  {% endfor %}
+  <span class="muted" style="margin-left:12px">유형:</span>
+  {% for v in intent_values %}
+    <a href="/runs?intent={{ v }}" class="pill {{ 'info' if current.intent == v }}">{{ v }}</a>
+  {% endfor %}
+  <span class="muted" style="margin-left:12px">엔진:</span>
+  <a href="/runs" class="pill {{ 'info' if not current.engine }}">전체</a>
+  {% for v in engine_values %}
+    <a href="/runs?engine={{ v }}" class="pill {{ 'info' if current.engine == v }}">{{ '직접 구현' if v == 'custom' else v }}</a>
+  {% endfor %}
+  <a href="/runs?failed=1" class="pill bad" style="margin-left:12px">실패 있는 실행만</a>
+  <a href="/runs?suspect=1" class="pill {{ 'info' if current.suspect == '1' else 'warn' }}">⚠️ 다시 볼 실행만</a>
+</div>
+
+<table>
+  <tr>
+    <th>점검</th><th>시작 (KST)</th><th>요청</th><th>유형</th><th>엔진</th><th>종료 이유</th><th>사용한 tool</th>
+    <th class="num">실패</th><th class="num">반복</th><th class="num">LLM 호출</th>
+    <th class="num">토큰</th><th class="num">비용($)</th><th class="num">시간(ms)</th>
+  </tr>
+  {% for r in runs %}
+  <tr>
+    <td>{% if r.checks %}<span class="pill warn" title="{{ r.checks|join(' / ') }}">⚠️ {{ r.checks|length }}</span>{% endif %}</td>
+    <td class="num"><a href="/runs/{{ r.id }}">{{ r.started_at|kst }}</a></td>
+    <td><a href="/runs/{{ r.id }}">{{ r.request }}</a></td>
+    <td><span class="pill">{{ r.intent }}</span></td>
+    <td><span class="pill {{ 'info' if r.engine == 'langgraph' else '' }}">{{ '직접 구현' if r.engine == 'custom' else r.engine }}</span></td>
+    <td>
+      {% set s = r.stopped_by %}
+      <span class="pill {{ 'ok' if s == 'answered' else ('bad' if s in ['llm_error', 'error', 'empty_answer'] else 'warn') }}">{{ s }}</span>
+    </td>
+    <td><code>{{ r.used_tools|join(', ') or '-' }}</code></td>
+    <td class="num">{% if r.failures %}<span class="pill bad">{{ r.failures }}</span>{% else %}0{% endif %}</td>
+    <td class="num">{{ r.iterations if r.iterations is not none else '-' }}</td>
+    <td class="num">{{ r.llm_calls if r.llm_calls is not none else '-' }}</td>
+    <td class="num">{{ r.tokens if r.tokens is not none else '-' }}</td>
+    <td class="num">{{ r.cost if r.cost is not none else '-' }}</td>
+    <td class="num">{{ r.elapsed_ms if r.elapsed_ms is not none else '-' }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="13" class="muted">조건에 맞는 실행이 없습니다.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -4,7 +4,7 @@ import time
 from datetime import datetime, timezone
 # MongoDB 컬렉션 가져오기
 from pymongo.errors import PyMongoError
-from database import posts_collection
+from database import posts_collection, usage_collection, chunks_collection
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request, render_template
 from bson import ObjectId
@@ -12,7 +12,9 @@ from bson.errors import InvalidId
 from google import genai
 from document import EmbeddingError, create_query_embedding
 from search import calculate_similarities, load_chunks, search_top_k
-from agent import run_agent, MAX_REQUEST_CHARS as AGENT_MAX_REQUEST_CHARS
+from agent import run_agent, check_draft, MAX_REQUEST_CHARS as AGENT_MAX_REQUEST_CHARS
+import rate_limit
+from rate_limit import LimitExceeded
 
 DEFAULT_K = 5
 MAX_K = 50
@@ -23,8 +25,14 @@ MIN_RELEVANCE_SCORE = 0.15
 
 # api 호출 관리하기 위한 환경변수를 사용하겠다. 
 load_dotenv()
+# Phoenix 트레이싱 (PHOENIX_ENABLED=1 일 때만, 기본은 꺼짐)
+import tracing_phoenix
+tracing_phoenix.setup()
 # flask 앱 객체를 생성한다.
 app = Flask(__name__)
+# 관측·평가 화면 (/runs, /evals) - 로컬 개발용
+from observe_views import bp as observe_bp
+app.register_blueprint(observe_bp)
 # google 공식 python sdk인 Google-genai를 사용해서 gemeni api와 통신한다. 
 # sdk가 Http 요청 구성, 전송 및 응답 처리를 대신 수행한다. 
 client = genai.Client(
@@ -501,6 +509,31 @@ def get_post(post_id):
         post["created_at"] = post["created_at"].isoformat()
     return jsonify({"post": post}),200        
 
+# 게시글 삭제
+# 게시글만 지우면 chunks 컬렉션의 조각(임베딩)이 남아, 화면에서는 사라진 글을 RAG·Agent가 계속 근거로 인용한다.
+# 그래서 조각을 먼저 지우고 게시글을 지운다. (조각 삭제가 실패하면 게시글도 남겨서 "유령 근거"가 생기지 않게 한다)
+# 댓글은 게시글 문서 안(comments 배열)에 있어서 게시글과 함께 지워진다.
+# 주의: 로그인 기능이 없어서 지금은 누구나 삭제할 수 있다.
+@app.route("/api/posts/<post_id>", methods=["DELETE"])
+def delete_post(post_id):
+    try:
+        post_object_id = ObjectId(post_id)
+    except InvalidId:
+        return jsonify({"error": "잘못된 게시글 ID 입니다."}), 400
+    try:
+        if posts_collection.find_one({"_id": post_object_id}, {"_id": 1}) is None:
+            return jsonify({"error": "게시글을 찾을 수 없습니다."}), 404
+        # chunks의 post_id는 문자열로 저장되어 있다 (document.py: str(post["_id"]))
+        chunk_result = chunks_collection.delete_many({"post_id": post_id})
+        posts_collection.delete_one({"_id": post_object_id})
+    except PyMongoError:
+        return jsonify({"error": "저장소를 일시적으로 사용할 수 없습니다."}), 503
+    return jsonify({
+        "message": "게시글이 삭제되었습니다.",
+        "id": post_id,
+        "deleted_chunks": chunk_result.deleted_count
+    }), 200
+
 # AI 게시글 요약 API
 @app.route("/api/posts/<post_id>/summary", methods=["POST"])
 def summarize_posts(post_id):
@@ -596,7 +629,40 @@ def create_comments(post_id):
         "message": "댓글이 등록되었습니다."
     }), 201
 
+# 로드밸런서(ELB) 뒤에 있을 때만 X-Forwarded-For를 믿는다. 직접 노출된 서버에서는 위조될 수 있다.
+TRUST_PROXY = os.getenv("TRUST_PROXY") == "1"
+
+
+def client_key():
+    """비용 상한을 셀 사용자 단위. 로그인 기능이 생기면 로그인 사용자 ID로 바꾼다."""
+    ip = request.remote_addr or "unknown"
+    if TRUST_PROXY:
+        forwarded = request.headers.get("X-Forwarded-For", "")
+        if forwarded:
+            ip = forwarded.split(",")[0].strip()
+    return f"ip:{ip}"
+
+
+def limit_response(exc):
+    response = jsonify({"error": exc.message, "error_code": exc.code})
+    response.status_code = exc.status
+    if exc.retry_after:
+        response.headers["Retry-After"] = str(exc.retry_after)
+    return response
+
+
+# 로드밸런서·모니터링용 상태 확인. DB 연결까지 확인한다.
+@app.get("/healthz")
+def healthz():
+    try:
+        posts_collection.database.client.admin.command("ping")
+    except Exception:
+        return jsonify({"status": "degraded", "db": "unreachable"}), 503
+    return jsonify({"status": "ok"}), 200
+
+
 # 8단계 Agent API: 자연어 요청을 분류하고 RAG/MCP tool을 골라 실행한 뒤 최종 답변을 돌려준다.
+# 서비스화: 사용자별·전체 하루 한도, 토큰 예산, 동시 실행 수를 넘기면 LLM을 부르기 전에 거절한다.
 @app.post("/api/agent/run")
 def agent_run():
     data = request.get_json(silent=True)
@@ -610,13 +676,66 @@ def agent_run():
         return jsonify({
             "error": f"요청이 너무 깁니다. {AGENT_MAX_REQUEST_CHARS}자 이하로 입력해 주세요."
         }), 400
+    key = client_key()
     try:
-        result = run_agent(text)
+        with rate_limit.concurrency_slot():  # 자리부터 확인해야 거절된 요청이 하루 횟수를 깎지 않는다
+            quota = rate_limit.check_and_count(usage_collection, key)
+            result = run_agent(text)
+    except LimitExceeded as exc:
+        return limit_response(exc)
     except PyMongoError:
         return jsonify({"error": "저장소를 일시적으로 사용할 수 없습니다."}), 503
     except Exception:
         return jsonify({"error": "Agent 실행 중 오류가 발생했습니다."}), 500
-    return jsonify(result), 200
+    try:
+        rate_limit.add_tokens(usage_collection, key, (result.get("metrics") or {}).get("tokens_total"))
+    except PyMongoError:
+        pass  # 토큰 합계 기록 실패가 답변을 막지는 않는다
+    response = jsonify(result)
+    response.headers["X-RateLimit-Remaining"] = str(quota["remaining"])
+    return response, 200
+
+# 9단계 "AI로 점검": 작성 화면의 초안(아직 저장하지 않은 글)을 점검해 6개 항목을 JSON으로 돌려준다.
+# 글을 저장하지 않는다. 저장은 사용자가 "게시글 등록"을 눌러 /api/posts로만 한다.
+DRAFT_MAX_TITLE = 200
+DRAFT_MAX_BODY = 5000
+
+
+@app.post("/api/agent/check-draft")
+def agent_check_draft():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "JSON 요청 본문이 필요합니다."}), 400
+    title = data.get("title") or ""
+    body = data.get("body") or ""
+    tags = data.get("tags") or []
+    if isinstance(tags, str):
+        tags = [t.strip() for t in tags.split(",") if t.strip()]
+    if not isinstance(title, str) or not isinstance(body, str) or not isinstance(tags, list):
+        return jsonify({"error": "제목·본문은 문자열, 태그는 목록이어야 합니다."}), 400
+    title, body = title.strip(), body.strip()
+    if not body:
+        return jsonify({"error": "점검하려면 본문을 입력해 주세요."}), 400
+    if len(title) > DRAFT_MAX_TITLE or len(body) > DRAFT_MAX_BODY:
+        return jsonify({"error": f"제목은 {DRAFT_MAX_TITLE}자, 본문은 {DRAFT_MAX_BODY}자 이하로 입력해 주세요."}), 400
+    key = client_key()
+    try:
+        with rate_limit.concurrency_slot():
+            quota = rate_limit.check_and_count(usage_collection, key)
+            result = check_draft(title, body, [str(t) for t in tags][:10])
+    except LimitExceeded as exc:
+        return limit_response(exc)
+    except PyMongoError:
+        return jsonify({"error": "저장소를 일시적으로 사용할 수 없습니다."}), 503
+    except Exception:
+        return jsonify({"error": "AI 점검 중 오류가 발생했습니다."}), 500
+    try:
+        rate_limit.add_tokens(usage_collection, key, (result.get("metrics") or {}).get("tokens_total"))
+    except PyMongoError:
+        pass
+    response = jsonify(result)
+    response.headers["X-RateLimit-Remaining"] = str(quota["remaining"])
+    return response, 200
 
 # flask 앱 객체를 생성한다. 
 if __name__ == "__main__":

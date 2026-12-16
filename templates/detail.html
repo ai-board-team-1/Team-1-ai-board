@@ -19,6 +19,10 @@
         <section id="post-container">
             게시글을 불러오는 중입니다.
         </section>
+        <section class="delete-section">
+            <button type="button" id="delete-button">게시글 삭제</button>
+            <p id="delete-message"></p>
+        </section>
         <!--- AI 게시글 요약 -->
         <section class="summary-section">
             <h2>AI 게시글 요약</h2>
@@ -161,6 +165,26 @@
                     await loadPost();
                 }
             });
+
+        // 게시글 삭제: 게시글·댓글과 검색용 조각(임베딩)까지 함께 지운다
+        document.getElementById("delete-button").addEventListener("click", async () => {
+            if (!confirm("이 게시글과 댓글을 삭제할까요? 되돌릴 수 없습니다.")) return;
+            const button = document.getElementById("delete-button");
+            const message = document.getElementById("delete-message");
+            button.disabled = true;
+            try {
+                const response = await fetch(`/api/posts/${postId}`, { method: "DELETE" });
+                const data = await response.json();
+                message.textContent = data.message || data.error;
+                if (response.ok) {
+                    window.location.href = "/";
+                    return;
+                }
+            } catch (error) {
+                message.textContent = "삭제 요청에 실패했습니다.";
+            }
+            button.disabled = false;
+        });
 
         // 페이지가 로드되면 게시글 조회
         loadPost();

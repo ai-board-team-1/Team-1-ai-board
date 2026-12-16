@@ -1,0 +1,25 @@
+[
+  {
+    "id": "outage-all-llm",
+    "pass": true,
+    "problems": [],
+    "elapsed_ms": 2674,
+    "intent": "qa",
+    "used_tools": [
+      "rag_search"
+    ],
+    "stopped_by": "llm_error",
+    "metrics": {
+      "llm_calls": 3,
+      "llm_retries": 0,
+      "llm_errors": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "llm_ms": 0.0,
+      "tokens_total": 0,
+      "est_cost_usd": 0.0,
+      "elapsed_ms": 1328.0
+    },
+    "answer_text": "지금 AI 답변 생성이 일시적으로 원활하지 않아 요약 답변을 만들지 못했습니다. 대신 관련 있어 보이는 게시글을 찾아 두었습니다.\n- [6b1bd1cf6860c3fcc30f8589] 교착 상태가 발생하는 네 가지 조건\n- [6b1bd1cf6860c3fcc30f8587] 스레드의 공유 자원과 경쟁 상태\n- [6b1bd1cf6860c3fcc30f857d] 재귀 함수의 종료 조건과 호출 스택\n- [6b1bd1cf6860c3fcc30f8586] 문맥 교환(Context Switching)이란?\n- [6b1d0a4b0a6f7d62cebc21b4] 이진 탐색의 동작 원리와 경계 조건\n\n잠시 후 다시 요청하면 정리된 답변을 받을 수 있습니다."
+  }
+]

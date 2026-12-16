@@ -1,0 +1,83 @@
+{% extends "observe/_base.html" %}
+{% set nav = 'runs' %}
+{% block title %}실행 {{ run_id[-6:] }}{% endblock %}
+{% block content %}
+{% if checks %}
+<div style="border:1px solid #e0b252; background:#fff8e6; padding:8px 12px; border-radius:6px; margin-bottom:12px">
+  <b>⚠️ 다시 볼 만한 이유</b> <span class="muted">(오류는 아니지만 이상할 수 있는 점, run_checks.py 규칙)</span>
+  <ul style="margin:4px 0 0 18px">{% for c in checks %}<li>{{ c }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+<p><a href="/runs">← 실행 목록</a></p>
+<h2>실행 상세 <code>{{ run_id }}</code></h2>
+<p class="muted">{{ run.started_at|kst('%Y-%m-%d %H:%M:%S') }} 시작 · {{ run.finished_at|kst('%H:%M:%S') }} 종료</p>
+
+<div class="cards">
+  <div class="card"><div class="k">유형</div><div class="v">{{ run.intent or '-' }}</div><div class="k">분류 방법: {{ run.classify_method or '-' }}</div></div>
+  <div class="card"><div class="k">종료 이유</div><div class="v">{{ run.stopped_by or run.status or '-' }}</div></div>
+  <div class="card"><div class="k">반복</div><div class="v">{{ run.iterations if run.iterations is not none else '-' }}</div></div>
+  <div class="card"><div class="k">LLM 호출 / 재시도 / 실패</div><div class="v">{{ metrics.llm_calls or 0 }} / {{ metrics.llm_retries or 0 }} / {{ metrics.llm_errors or 0 }}</div></div>
+  <div class="card"><div class="k">토큰 (입력 / 출력)</div><div class="v">{{ metrics.tokens_in or 0 }} / {{ metrics.tokens_out or 0 }}</div></div>
+  <div class="card"><div class="k">추정 비용</div><div class="v">${{ metrics.est_cost_usd or 0 }}</div></div>
+  <div class="card"><div class="k">처리 시간</div><div class="v">{{ run.elapsed_ms or '-' }} ms</div></div>
+</div>
+
+<h3>요청</h3>
+<pre>{{ run.request }}</pre>
+
+<h3>단계별 흐름</h3>
+<ul class="timeline">
+  <li class="okdot"><div class="head">분류 → {{ run.intent or '-' }}</div>
+    <div class="muted">방법: {{ run.classify_method or '-' }}{% if run.intent == 'unknown' %} · tool 호출 없이 고정 문구로 응답{% endif %}</div></li>
+  {% for s in steps %}
+  <li class="{{ 'okdot' if s.success else 'fail' }}">
+    <div class="head">{{ s.step }}회차 · {{ s.tool }}
+      {% if s.fallback %}<span class="pill warn">대체 실행</span>{% endif %}
+      {% if not s.executed %}<span class="pill bad">실행 안 됨</span>{% endif %}
+      <span class="pill {{ 'ok' if s.success else 'bad' }}">{{ '성공' if s.success else '실패' }}</span>
+    </div>
+    <div><span class="muted">입력</span> <code>{{ s.input_text }}</code></div>
+    <div><span class="muted">결과</span> {{ s.result_summary }}</div>
+  </li>
+  {% endfor %}
+  <li class="{{ 'okdot' if (run.stopped_by == 'answered') else 'fail' }}"><div class="head">종료 · {{ run.stopped_by or run.status }}</div></li>
+</ul>
+
+{% if failures %}
+<h3>실패</h3>
+<table>
+  <tr><th>tool</th><th>코드</th><th>이유</th></tr>
+  {% for f in failures %}
+  <tr><td>{{ f.tool }}</td><td><span class="pill bad">{{ f.error_code }}</span></td><td>{{ f.reason }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h3>최종 답변</h3>
+<pre>{{ run.answer or run.error or '-' }}</pre>
+
+{% if sources %}
+<h3>근거 게시글</h3>
+<ul>
+  {% for s in sources %}<li><a href="/posts/{{ s.post_id }}">[{{ s.post_id }}] {{ s.title }}</a></li>{% endfor %}
+</ul>
+{% endif %}
+
+<h3>tool 호출 로그 <span class="muted">(tool_logs, run_id로 연결)</span></h3>
+<table>
+  <tr><th>시각 (KST)</th><th>tool</th><th>상태</th><th class="num">결과 수</th><th class="num">ms</th><th>입력</th><th>오류</th></tr>
+  {% for t in logs %}
+  <tr>
+    <td class="num">{{ t.time|kst }}</td>
+    <td>{{ t.tool }}</td>
+    <td><span class="pill {{ 'ok' if t.status == 'success' else 'bad' }}">{{ t.status }}</span></td>
+    <td class="num">{{ t.count }}</td>
+    <td class="num">{{ t.ms }}</td>
+    <td><code>{{ t.arguments }}</code></td>
+    <td>{% if t.error_code %}<span class="pill bad">{{ t.error_code }}</span> {{ t.error }}{% if t.error_detail %}<div class="muted" style="font-size:11.5px">{{ t.error_detail }}</div>{% endif %}{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">이 실행에 연결된 tool 로그가 없습니다.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

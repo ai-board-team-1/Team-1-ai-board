@@ -1,0 +1,28 @@
+{
+  "rulebook": "GOV-KPI-2026",
+  "version": "2026-12-16.1",
+  "approved_by": "정보화기획팀 (가상)",
+  "approved_at": "2026-12-16",
+  "note": "현업이 승인한 기준. 사내 규정(kpi_rulebook.md)의 조항을 검사 가능한 형태로 옮긴 것.",
+  "submission_deadline": "2026-12-31",
+  "rules": [
+    {"id": "R-UNIT", "clause": "제3조 1항", "type": "unit", "metric": "response_time", "unit": "s",
+     "on_fail": "block", "text": "평균 응답시간은 초(s) 단위로 제출한다."},
+    {"id": "R-UNIT-AV", "clause": "제3조 2항", "type": "unit", "metric": "availability", "unit": "%",
+     "on_fail": "block", "text": "가용률은 백분율(%)로 제출한다."},
+    {"id": "R-RANGE", "clause": "제3조 2항", "type": "range", "metric": "availability", "min": 0, "max": 100,
+     "on_fail": "block", "text": "가용률은 0 이상 100 이하여야 한다."},
+    {"id": "R-FORMULA", "clause": "제4조 2항", "type": "matches_record", "tolerance": 0.1,
+     "on_fail": "needs_approval", "text": "원장 원자료로 다시 계산한 값과 0.1 넘게 다르면 담당자 승인을 받아야 한다."},
+    {"id": "R-SECURITY-A", "clause": "제6조 1항", "type": "security_grade", "grade": "A",
+     "on_fail": "needs_approval", "text": "보안등급 A 시스템은 담당자 승인을 받아야 한다."},
+    {"id": "R-CHANGE", "clause": "제6조 2항", "type": "change_ratio", "max_ratio": 0.10,
+     "on_fail": "block", "text": "원장 값과 10% 넘게 차이 나면 오입력으로 보고 받지 않는다."},
+    {"id": "R-DEADLINE", "clause": "제6조 3항", "type": "deadline",
+     "on_fail": "block", "text": "마감(2026-12-31) 이후 제출은 받지 않는다."}
+  ],
+  "targets": {
+    "response_time": {"op": "<=", "value": 2.0, "unit": "s", "clause": "제5조 1항"},
+    "availability": {"op": ">=", "value": 99.5, "unit": "%", "clause": "제5조 2항"}
+  }
+}

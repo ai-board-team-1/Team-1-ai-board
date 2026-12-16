@@ -42,4 +42,16 @@ def suspicious_reasons(doc):
         reasons.append("실패한 tool이 있는 채로 답함 (답변 끝 안내 확인)")
     if isinstance(doc.get("elapsed_ms"), (int, float)) and doc["elapsed_ms"] > SLOW_MS:
         reasons.append(f"{SLOW_MS // 1000}초 넘게 걸림")
+    # AI 내부통제 (governance.py): 사내 기준으로 막은 행동, 승인 대기, 원장과 다른 판정
+    gov = doc.get("governance") or {}
+    gate = gov.get("gate") or {}
+    if gate.get("blocked"):
+        reasons.append(f"사내 기준으로 차단된 행동 {gate['blocked']}건")
+    if gate.get("needs_approval"):
+        reasons.append(f"담당자 승인 대기 {gate['needs_approval']}건")
+    cc = gov.get("crosscheck") or {}
+    if cc.get("status") == "deviation":
+        reasons.append(f"기준 이탈: 답변의 판정 {len(cc.get('deviations') or [])}건이 원장 데이터와 다름")
+    if intent == "kpi" and cc.get("status") == "no_claims" and stopped == "answered":
+        reasons.append("성과지표 요청인데 '[판정]' 형식의 판정이 없어 원장 대조를 못 함")
     return reasons

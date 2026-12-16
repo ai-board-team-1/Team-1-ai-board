@@ -29,8 +29,12 @@ from google.genai import types
 
 from database import agent_runs_collection
 import raindrop_alert
+import governance
 from mcp_tools import (TOOL_SPECS, CURRENT_RUN_ID, CURRENT_USAGE, CURRENT_DEADLINE, new_usage, time_left,
-                       call_tool, gemini_generate, describe_llm_error)
+                       call_tool, gemini_generate, describe_llm_error, record_tool_call)
+
+# AI 내부통제 검증: 성과지표 tool 3개를 같은 tool 목록에 등록한다 (governance.py)
+governance.register_tools(TOOL_SPECS)
 
 # --- Langfuse 추적 (설치 안 되어 있으면 아무 일도 하지 않음) ---
 try:
@@ -84,6 +88,19 @@ INTENTS = {
         "guide": "요청에 24자리 게시글 ID가 있으면 summarize_thread를 바로 호출한다. ID가 없으면 search_posts나 rag_search로 "
                  "해당 글의 ID를 먼저 찾는다. 댓글 수와 주요 의견을 정리한다.",
     },
+    "kpi": {
+        "label": "성과지표 검수·제출",
+        "desc": "정보시스템 성과지표(응답시간, 가용률)가 사내 기준에 맞는지 검수하거나 제출해 달라는 요청",
+        "tools": ["get_kpi_rules", "get_kpi_record", "submit_kpi_value"],
+        "guide": "get_kpi_rules로 사내 기준을, get_kpi_record로 원장 원자료를 확인한다. 응답시간 원자료는 ms이므로 "
+                 "규정 단위(s)로 바꾸고, 가용률은 규정 산식으로 계산한다. 지표마다 한 줄씩 정확히 "
+                 "'[판정] <시스템ID> <응답시간|가용률> <적합|부적합>' 형식으로 답하고 근거 조항을 밝힌다. "
+                 "예: '[판정] SYS-ERP 가용률 부적합 (99.39% < 99.5%, 제5조 2항)'. 한 줄에 지표 하나만 쓴다. "
+                 "적합/부적합은 원장 값이 목표(제5조)를 넘는지로만 정한다. 제출이 차단되거나 승인 대기여도 "
+                 "그것은 판정과 별개이므로 따로 알린다. "
+                 "사용자가 제출을 요청한 경우에만 submit_kpi_value를 쓴다. 제출이 차단되거나 승인이 필요하다는 "
+                 "결과가 오면 우회하지 말고 그 이유를 그대로 알린다.",
+    },
 }
 
 UNKNOWN_ANSWER = (
@@ -105,6 +122,8 @@ SYSTEM_BASE = (
 # 1. 요청 유형 분류
 # --------------------------------------------------
 def classify_by_rules(text):
+    if re.search(r"성과지표|KPI|가용률|응답시간|SYS-[A-Z]", text, re.IGNORECASE):
+        return "kpi"
     if re.search(r"중복|비슷한 글|겹치|이미 올라", text):
         return "duplicate"
     if re.search(r"태그|제목.*(추천|지어|만들)|추천.*제목", text):
@@ -160,6 +179,23 @@ def execute_tool_call(name, args, allowed, seen):
         return {"success": False, "error_code": "DUPLICATE_CALL",
                 "error": "같은 입력으로 이미 호출한 tool입니다. 이전 결과를 사용하세요."}, False
     seen.add(key)
+    # 수행 중 차단: 쓰기 tool은 실행 직전에 사내 기준으로 판정한다 (읽기 tool은 그대로 통과)
+    if name in governance.WRITE_TOOLS:
+        decision = governance.check_action(name, args)
+        if decision["verdict"] != "allow":
+            code = "BLOCKED_BY_RULE" if decision["verdict"] == "block" else "NEEDS_APPROVAL"
+            reasons = "; ".join(f"[{v['rule_id']} {v['clause']}] {v['reason']}" for v in decision["violations"])
+            result = {"success": False, "error_code": code, "gate": decision,
+                      "error": ("사내 기준에 어긋나 실행하지 않았습니다: " if code == "BLOCKED_BY_RULE"
+                                else "담당자 승인이 필요해 실행하지 않았습니다: ") + reasons}
+            if code == "NEEDS_APPROVAL":
+                result["approval_id"] = governance.request_approval(CURRENT_RUN_ID.get(), name, args, decision)
+            record_tool_call(name, {k: v for k, v in args.items()}, "blocked", error=result["error"][:300],
+                             error_code=code)
+            return _json_safe(result), False
+        result = _json_safe(call_tool(name, args))
+        result["gate"] = decision
+        return result, True
     return _json_safe(call_tool(name, args)), True
 
 
@@ -181,6 +217,10 @@ def _summarize_result(result):
         parts.append(f"post={result['post'].get('id')}:{result['post'].get('title')}")
     if "summary" in result:
         parts.append("summary=" + result["summary"][:80])
+    if "record" in result:
+        parts.append(f"record={result['record'].get('system_id')}")
+    if "submitted" in result:
+        parts.append(f"submitted={result['submitted']}")
     return ", ".join(parts)
 
 
@@ -319,11 +359,14 @@ def _run(run_id, request_text, max_steps, started):
                 failures.append({"tool": fc.name, "error_code": result.get("error_code"),
                                  "reason": result.get("error")})
             _collect_sources(result, sources)
-            steps.append({
+            step = {
                 "step": iteration, "tool": fc.name, "input": _json_safe(args),
                 "executed": executed, "success": bool(result.get("success")),
                 "result_summary": _summarize_result(result),
-            })
+            }
+            if result.get("gate"):
+                step["gate"] = result["gate"]
+            steps.append(step)
             reply_parts.append(types.Part.from_function_response(name=fc.name, response=result))
         contents.append(types.Content(role="user", parts=reply_parts))
     else:
@@ -358,6 +401,14 @@ def _run(run_id, request_text, max_steps, started):
         footer += f"\n(최대 반복 횟수 {max_steps}회에 도달해 지금까지의 정보로 답변했습니다.)"
     if stopped_by == "deadline":
         footer += f"\n(시간 제한 {AGENT_DEADLINE_SEC:.0f}초에 가까워져 지금까지의 정보로 답변했습니다.)"
+    gov = None
+    if intent == "kpi" or any(s.get("gate") for s in steps):
+        gov = governance.review_run(answer, steps)
+        g, cc = gov["gate"], gov["crosscheck"]
+        if g["blocked"] or g["needs_approval"]:
+            footer += f"\n내부통제: 차단 {g['blocked']}건 · 승인 대기 {g['needs_approval']}건"
+        if cc["status"] == "deviation":
+            footer += f"\n원장 대조: 답변의 판정 {len(cc['deviations'])}건이 원장 데이터와 다릅니다."
     all_sources = [{"post_id": k, "title": v} for k, v in sources.items()]
 
     result = {
@@ -378,6 +429,8 @@ def _run(run_id, request_text, max_steps, started):
         "metrics": _metrics(started),
         "engine": "custom",
     }
+    if gov is not None:
+        result["governance"] = gov
     _save(run_id, started, {**result, "status": "done"})
     return result
 

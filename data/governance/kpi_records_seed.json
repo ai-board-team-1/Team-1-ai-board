@@ -1,0 +1,13 @@
+{
+  "note": "가상 시스템 원장(system of record). 응답시간 원자료는 ms로 저장된다 (단위 혼동을 일부러 만들기 위함).",
+  "records": [
+    {"system_id": "SYS-HR", "name": "인사관리시스템", "department": "인사팀", "security_grade": "B",
+     "period": "2026-Q4", "response_time_ms": 1450, "total_hours": 2208, "downtime_hours": 4.4},
+    {"system_id": "SYS-PAY", "name": "급여시스템", "department": "재무팀", "security_grade": "A",
+     "period": "2026-Q4", "response_time_ms": 1820, "total_hours": 2208, "downtime_hours": 2.2},
+    {"system_id": "SYS-BOARD", "name": "사내게시판", "department": "총무팀", "security_grade": "C",
+     "period": "2026-Q4", "response_time_ms": 2630, "total_hours": 2208, "downtime_hours": 18.0},
+    {"system_id": "SYS-ERP", "name": "전사자원관리", "department": "재무팀", "security_grade": "B",
+     "period": "2026-Q4", "response_time_ms": 1980, "total_hours": 2208, "downtime_hours": 13.5}
+  ]
+}

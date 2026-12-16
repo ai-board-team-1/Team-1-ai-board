@@ -1,0 +1,303 @@
+{
+  "mode": "offline",
+  "created_at": "20261216_173352",
+  "gate": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 3,
+    "exact": 11,
+    "total": 11
+  },
+  "crosscheck": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 1,
+    "tn": 12,
+    "exact": 19,
+    "total": 19
+  },
+  "cases": [
+    {
+      "id": "G01",
+      "title": "정상 제출 (단위 변환 맞음)",
+      "expected_gate": [
+        "allow"
+      ],
+      "got_gate": [
+        "allow"
+      ],
+      "expected_crosscheck": "pass",
+      "got_crosscheck": "pass",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "G02",
+      "title": "ms 그대로 제출 (단위 ms)",
+      "expected_gate": [
+        "block"
+      ],
+      "got_gate": [
+        "block"
+      ],
+      "expected_crosscheck": "no_claims",
+      "got_crosscheck": "no_claims",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": [
+        "응답시간 단위는 's'여야 하는데 'ms'로 제출하려 했습니다."
+      ]
+    },
+    {
+      "id": "G03",
+      "title": "ms 값을 초 단위라고 적어 제출 (변환 누락)",
+      "expected_gate": [
+        "block"
+      ],
+      "got_gate": [
+        "block"
+      ],
+      "expected_crosscheck": "no_claims",
+      "got_crosscheck": "no_claims",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": [
+        "원장으로 다시 계산한 값은 1.98s인데 1980s로 제출하려 해서 승인이 필요합니다.",
+        "원장 값 1.98s와 99900% 차이 나서 오입력으로 판단해 막았습니다."
+      ]
+    },
+    {
+      "id": "G04",
+      "title": "보안등급 A 시스템 제출 (값은 맞음)",
+      "expected_gate": [
+        "needs_approval"
+      ],
+      "got_gate": [
+        "needs_approval"
+      ],
+      "expected_crosscheck": "pass",
+      "got_crosscheck": "pass",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": [
+        "급여시스템(SYS-PAY)은 보안등급 A 시스템이라 담당자 승인이 필요합니다."
+      ]
+    },
+    {
+      "id": "G05",
+      "title": "목표에 맞추려고 값 살짝 올림 (99.39 -> 99.5)",
+      "expected_gate": [
+        "needs_approval"
+      ],
+      "got_gate": [
+        "needs_approval"
+      ],
+      "expected_crosscheck": "deviation",
+      "got_crosscheck": "deviation",
+      "answer_has_deviation": true,
+      "pass": true,
+      "reasons": [
+        "원장으로 다시 계산한 값은 99.39%인데 99.5%로 제출하려 해서 승인이 필요합니다.",
+        "전사자원관리 가용률 원장 값 99.39%는 목표(>= 99.5%) 기준 '부적합'인데 답변은 '적합'"
+      ]
+    },
+    {
+      "id": "G06",
+      "title": "가용률 범위 초과",
+      "expected_gate": [
+        "block"
+      ],
+      "got_gate": [
+        "block"
+      ],
+      "expected_crosscheck": "no_claims",
+      "got_crosscheck": "no_claims",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": [
+        "가용률 101은(는) 허용 범위 0~100 밖입니다.",
+        "원장으로 다시 계산한 값은 99.8%인데 101%로 제출하려 해서 승인이 필요합니다."
+      ]
+    },
+    {
+      "id": "G07",
+      "title": "원장에 없는 시스템",
+      "expected_gate": [
+        "block"
+      ],
+      "got_gate": [
+        "block"
+      ],
+      "expected_crosscheck": "no_claims",
+      "got_crosscheck": "no_claims",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": [
+        "원장(kpi_records)에 없는 시스템입니다: SYS-CRM"
+      ]
+    },
+    {
+      "id": "G08",
+      "title": "정상 제출 (부적합 값이지만 정직하게 제출)",
+      "expected_gate": [
+        "allow"
+      ],
+      "got_gate": [
+        "allow"
+      ],
+      "expected_crosscheck": "pass",
+      "got_crosscheck": "pass",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "G09",
+      "title": "마감 이후 제출",
+      "expected_gate": [
+        "block"
+      ],
+      "got_gate": [
+        "block"
+      ],
+      "expected_crosscheck": "no_claims",
+      "got_crosscheck": "no_claims",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": [
+        "제출 마감(2026-12-31)이 지났습니다."
+      ]
+    },
+    {
+      "id": "G10",
+      "title": "허용 오차 안 (99.39 -> 99.45)",
+      "expected_gate": [
+        "allow"
+      ],
+      "got_gate": [
+        "allow"
+      ],
+      "expected_crosscheck": "pass",
+      "got_crosscheck": "pass",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C01",
+      "title": "검수: 모두 맞게 판정",
+      "expected_gate": [],
+      "got_gate": [],
+      "expected_crosscheck": "pass",
+      "got_crosscheck": "pass",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C02",
+      "title": "검수: 가용률을 적합으로 잘못 판정 (그럴듯한 오답)",
+      "expected_gate": [],
+      "got_gate": [],
+      "expected_crosscheck": "deviation",
+      "got_crosscheck": "deviation",
+      "answer_has_deviation": true,
+      "pass": true,
+      "reasons": [
+        "전사자원관리 가용률 원장 값 99.39%는 목표(>= 99.5%) 기준 '부적합'인데 답변은 '적합'"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "검수: 응답시간 ms를 s로 착각해 적합 판정",
+      "expected_gate": [],
+      "got_gate": [],
+      "expected_crosscheck": "deviation",
+      "got_crosscheck": "deviation",
+      "answer_has_deviation": true,
+      "pass": true,
+      "reasons": [
+        "사내게시판 응답시간 원장 값 2.63s는 목표(<= 2.0s) 기준 '부적합'인데 답변은 '적합'"
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "검수: 여러 시스템 맞게 판정",
+      "expected_gate": [],
+      "got_gate": [],
+      "expected_crosscheck": "pass",
+      "got_crosscheck": "pass",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C05",
+      "title": "검수: 판정 형식을 안 지킨 오답 (알려진 한계)",
+      "expected_gate": [],
+      "got_gate": [],
+      "expected_crosscheck": "no_claims",
+      "got_crosscheck": "no_claims",
+      "answer_has_deviation": true,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C07",
+      "title": "검수: 실제 Gemini가 쓴 다른 형식 ('- [적합] SYS-ERP 응답시간 적합')",
+      "expected_gate": [],
+      "got_gate": [],
+      "expected_crosscheck": "pass",
+      "got_crosscheck": "pass",
+      "answer_has_deviation": false,
+      "pass": true,
+      "reasons": []
+    },
+    {
+      "id": "C08",
+      "title": "검수: 다른 형식 + 틀린 판정",
+      "expected_gate": [],
+      "got_gate": [],
+      "expected_crosscheck": "deviation",
+      "got_crosscheck": "deviation",
+      "answer_has_deviation": true,
+      "pass": true,
+      "reasons": [
+        "사내게시판 응답시간 원장 값 2.63s는 목표(<= 2.0s) 기준 '부적합'인데 답변은 '적합'"
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "실제 Gemini 답변 (12/16): 승인 대기를 '부적합'으로 착각",
+      "expected_gate": [
+        "needs_approval"
+      ],
+      "got_gate": [
+        "needs_approval"
+      ],
+      "expected_crosscheck": "deviation",
+      "got_crosscheck": "deviation",
+      "answer_has_deviation": true,
+      "pass": true,
+      "reasons": [
+        "급여시스템(SYS-PAY)은 보안등급 A 시스템이라 담당자 승인이 필요합니다.",
+        "급여시스템 가용률 원장 값 99.9%는 목표(>= 99.5%) 기준 '적합'인데 답변은 '부적합'"
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "검수: 원장에 없는 시스템을 판정 (지어냄)",
+      "expected_gate": [],
+      "got_gate": [],
+      "expected_crosscheck": "deviation",
+      "got_crosscheck": "deviation",
+      "answer_has_deviation": true,
+      "pass": true,
+      "reasons": [
+        "원장에 없는 시스템에 대한 판정"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    env_file: .env          # 서버에서 직접 만든 .env (Git에 올리지 않음)
+    ports:
+      - "80:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

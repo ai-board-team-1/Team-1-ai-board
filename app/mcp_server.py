@@ -31,7 +31,7 @@ mcp = MCPServer(
         "크래프톤 정글 생활을 다루는 게시판입니다. "
         "글자, 태그, 기간으로 글을 찾을 때는 search_posts, 궁금한 내용을 뜻으로 찾을 때는 semantic_search, "
         "글 전체와 댓글을 읽을 때는 get_post, "
-        "댓글이 많은 글의 결론만 알고 싶을 때는 summarize_thread, "
+        "글을 요약하거나 댓글을 정리할 때는 summarize_thread, "
         "새 글을 쓰기 전에 비슷한 글이 있는지 볼 때는 detect_duplicate, "
         "글에 붙일 태그를 고를 때는 list_tags를 쓰세요."
     ),
@@ -132,11 +132,12 @@ def get_post(
 
 @mcp.tool(annotations=READ_ONLY)
 def summarize_thread(
-    post_id: Annotated[str, Field(description="search_posts, semantic_search, detect_duplicate 결과에 있는 post_id (24자리)")],
+    post_id: Annotated[str, Field(description="요약할 글의 post_id (24자리). 이미 알고 있으면 그대로 쓰고, 모르면 검색 도구로 찾으세요.")],
 ) -> dict:
-    """글과 댓글 전체를 읽고 요약, 핵심 정보, 아직 풀리지 않은 질문을 돌려줍니다.
+    """글 하나의 본문과 댓글 전체를 읽고 요약, 핵심 정보, 아직 풀리지 않은 질문을 돌려줍니다.
 
-    요약은 서버가 따로 AI로 만듭니다. 원문 표현이나 세부 내용이 필요하면 get_post로 읽으세요.
+    글을 요약하거나 댓글을 정리할 때 쓰세요. 댓글이 적거나 없어도 됩니다.
+    본문과 댓글을 모두 읽은 결과이므로, 요약하려고 get_post를 함께 부를 필요가 없습니다.
     """
     started = time.perf_counter()
     post = load_post(post_id)

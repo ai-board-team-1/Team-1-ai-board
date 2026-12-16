@@ -27,6 +27,8 @@ INSTRUCTION = """당신은 크래프톤 정글 게시판의 도우미입니다. 
 - 태그, 기간, 정확한 단어로 찾을 때: search_posts
 - 글의 댓글을 정리하거나 요약할 때: 글을 찾아 post_id를 얻은 뒤 summarize_thread. 댓글까지 읽고 요약하므로 같은 글에 get_post를 또 부르지 마세요.
 - 새 글을 올려도 되는지 볼 때: 제목과 본문으로 detect_duplicate. 비슷한 글이 있으면 get_post로 읽고 이미 답이 있는지 보세요.
+[보고 있는 글]은 사용자가 지금 화면에서 보는 글입니다. "이 글", "이 게시글"처럼 말하면 이 글을 뜻하니, 검색하지 말고 그 post_id를 쓰세요. 이 글과 관계없는 요청이면 무시하세요.
+[보고 있는 글]이 "없음"인데 "이 글"이라고 하면 어떤 글인지 알 수 없습니다. 최신 글이나 아무 글로 추측하지 말고, 도구를 부르지 말고 어떤 글인지 제목을 물어보세요.
 도구가 실패하면 이유를 읽고 값을 고쳐 다시 부르거나 다른 도구를 쓰세요.
 
 답하기
@@ -79,6 +81,12 @@ def ask_gemini(history, record, tools=None, use_format=True):
         record["gemini_ms"].append(round((time.perf_counter() - started) * 1000))
 
 
+def build_input(question, post):
+    # 사용자의 말과 화면 정보를 이름표로 나눕니다. 보고 있는 글이 없을 때도 "없음"이라고 알려야 Gemini가 추측하지 않습니다.
+    viewing = f"제목: {post['title']}\npost_id: {post['_id']}" if post else "없음"
+    return f"[요청]\n{question}\n\n[보고 있는 글]\n{viewing}"
+
+
 def find_titles(value):
     # 도구 결과에 나온 글의 {post_id: 제목}을 모읍니다. 도구마다 결과 모양이 달라서 안쪽까지 훑습니다.
     titles = {}
@@ -103,10 +111,11 @@ async def run_tool(session, call, called):
     return text, "error" if is_error else "ok"
 
 
-async def run_loop(question, record):
+async def run_loop(question, post, record):
     # 반복하면서 일어난 일을 record에 바로바로 적습니다. 중간에 실패해도 그때까지의 과정이 로그에 남습니다.
-    history = [{"type": "user_input", "content": [{"type": "text", "text": question}]}]
-    called, titles = set(), {}
+    history = [{"type": "user_input", "content": [{"type": "text", "text": build_input(question, post)}]}]
+    called = set()
+    titles = {post["_id"]: post["title"]} if post else {}  # 출처로 인정할 글. 도구 결과에 나온 글을 더해 갑니다.
 
     async with mcp_client.connect() as session:
         tools = [to_gemini_tool(tool) for tool in await mcp_client.list_tools(session)]
@@ -151,7 +160,7 @@ async def run_loop(question, record):
     answer = json.loads(reply.output_text)
     record["request_type"] = answer["request_type"]
     record["answer"] = answer["answer"]
-    # 도구 결과에 실제로 나온 글만 출처로 인정합니다. Gemini가 지어낸 ID는 버리고, 같은 글은 한 번만 넣습니다.
+    # 보고 있는 글과 도구 결과에 실제로 나온 글만 출처로 인정합니다. Gemini가 지어낸 ID는 버리고, 같은 글은 한 번만 넣습니다.
     record["sources"] = [
         {"id": post_id, "title": titles[post_id]}
         for post_id in dict.fromkeys(answer["source_ids"]) if post_id in titles
@@ -173,13 +182,14 @@ def save_log(record):
         log.exception("에이전트 로그 저장 실패")
 
 
-def run_agent(question):
+def run_agent(question, post=None):
+    # post: 사용자가 보고 있는 글입니다. find_post가 돌려준 모양이고, 글 화면이 아니면 None입니다.
     # {"request_type", "answer", "sources", "used_tools"}를 돌려줍니다.
     # Gemini나 MCP 연결이 실패하면 로그를 남기고 원래 오류를 던집니다. 안내 문구는 부르는 쪽에서 정합니다.
     started = time.perf_counter()
-    record = {"question": question, "created_at": datetime.now(timezone.utc), "steps": [], "gemini_ms": []}
+    record = {"question": question, "post_id": post and post["_id"], "created_at": datetime.now(timezone.utc), "steps": [], "gemini_ms": []}
     try:
-        asyncio.run(run_loop(question, record))
+        asyncio.run(run_loop(question, post, record))
     except Exception as error:
         cause = first_error(error)
         record["stop_reason"] = "failed"

@@ -167,9 +167,14 @@ def agent():
     data = read_text_fields(request.get_json(), ("question",))
     if data is None:
         return jsonify({"error": "질문을 입력해 주세요."}), 400
+    # 글 화면에서 물으면 보고 있는 글의 post_id도 옵니다. "이 글 요약해줘"의 "이 글"을 알기 위해서입니다.
+    post_id = request.get_json().get("post_id")
+    post = find_post(post_id) if post_id else None
+    if post_id and post is None:
+        return jsonify({"error": NOT_FOUND}), 404
     try:
         # {"request_type": 요청 유형, "answer": 답변, "sources": 참고한 글 목록, "used_tools": 사용한 도구 이름 목록}
-        reply = run_agent(data["question"])
+        reply = run_agent(data["question"], post)
     except Exception as error:
         return gemini_error(error)
     return jsonify(reply)

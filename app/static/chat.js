@@ -97,6 +97,11 @@ function showSeconds(answer) {
   return () => clearInterval(timer);
 }
 
+// 글 화면이면 보고 있는 글의 ID를, 다른 화면이면 null을 돌려줍니다. 에이전트가 "이 글"이 무엇인지 알게 합니다.
+function viewingPostId() {
+  return location.pathname === "/post.html" ? new URLSearchParams(location.search).get("id") : null;
+}
+
 document.querySelector("#chat-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const input = event.target.elements.question;
@@ -114,7 +119,7 @@ document.querySelector("#chat-form").addEventListener("submit", async (event) =>
     const response = await fetch("/api/agent", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, post_id: viewingPostId() }),
     });
     const data = await response.json();
     answer.textContent = response.ok ? data.answer : data.error;

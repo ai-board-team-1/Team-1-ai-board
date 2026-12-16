@@ -40,18 +40,24 @@ document.getElementById("ask-form").onsubmit = async e => {
   const question = f.question.value;
   f.question.value = "";
   const {answer, refs} = addTurn(question);
-  const res = await fetch("/api/rag/ask", {
+  const res = await fetch("/api/agent/run", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({provider: f.provider.value, question, history}),
+    body: JSON.stringify({provider: f.provider.value, request: question, history}),
   });
   const data = await res.json();
   if (!res.ok) {
     answer.textContent = data.error;
     return;
   }
-  answer.textContent = data.answer;
-  for (const s of data.sources) {
+  answer.textContent = [
+    data.answer,
+    data.duplicate && "중복 가능성: " + data.duplicate + ", 추천: " + data.recommendation,
+    data.suggested_title && "추천 제목: " + data.suggested_title,
+    data.suggested_tags && "추천 태그: " + data.suggested_tags.join(", "),
+    data.used_tools.length && "사용한 tool: " + data.used_tools.map(t => t.name + (t.ok ? "" : "(실패)")).join(", "),
+  ].filter(Boolean).join("\n");
+  for (const s of data.related_posts) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = `/post.html?id=${s.id}`;

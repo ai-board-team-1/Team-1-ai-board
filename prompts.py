@@ -32,6 +32,7 @@ TYPE_INSTRUCTIONS = {
     "board_qa": 'search_posts나 detect_duplicate로 관련 글을 찾고, 필요하면 get_post로 읽어라. '
                 '형식: {"answer": "답변. 참고한 글 번호와 제목을 함께 적는다"}',
     "duplicate_check": 'detect_duplicate로 비슷한 글을 찾고, 점수가 높은 글은 get_post로 읽어 정말 같은 질문인지 판단하라. '
+                       '낱말이 달라도 묻는 내용이 같으면 중복이다. 기존 글의 답이나 댓글로 해결되는 질문이면 comment를 권한다. '
                        'suggest_tags로 태그 후보를 받아라. '
                        '형식: {"answer": "판단 이유", "duplicate": "high, medium, low 중 하나", '
                        '"recommendation": "new_post 또는 comment", "suggested_title": "더 구체적인 제목", '

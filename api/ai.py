@@ -34,7 +34,7 @@ def chat_with_tools(messages, tools, provider="openai"):
     conf = AI_PROVIDERS[provider]
     client = OpenAI(api_key=os.environ[conf["api_key"]], base_url=conf["base_url"])
     # gpt-6-luna는 tools를 함께 보낼 때 reasoning_effort="none"이 필요하다
-    options = {"reasoning_effort": "none"} if provider == "openai" else {}
+    options = {"reasoning_effort": "none" if provider == "openai" else "high"}
     res = client.chat.completions.create(
         model=conf["model"], messages=messages, tools=tools,
         response_format={"type": "json_object"}, **options,

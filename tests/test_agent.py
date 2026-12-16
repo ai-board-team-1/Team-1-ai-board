@@ -5,6 +5,7 @@ import json
 import pytest
 
 from api import agent
+from app import app
 from prompts import OTHER_ANSWER
 
 
@@ -88,3 +89,20 @@ def test_out_of_scope_skips_loop(monkeypatch):
     assert result["answer"] == OTHER_ANSWER
     assert result["request_type"] == "other"
     assert received == []
+
+
+def test_history_reaches_classify_and_loop(board_db, monkeypatch):
+    classified = []
+    monkeypatch.setattr(agent, "chat", lambda messages, provider, json_mode=False:
+                        classified.append(messages) or '{"type": "thread_summary"}')
+    received = make_fake_llm(monkeypatch, [answer("댓글 정리")])
+    history = [{"role": "user", "content": "1번 글 보여 줘"}, {"role": "assistant", "content": "첫 글입니다"}]
+    res = app.test_client().post("/api/agent/run", json={"request": "그 글 댓글은?", "history": history})
+    assert res.status_code == 200
+    assert classified[0][1:3] == history
+    assert received[0][1:3] == history
+
+
+def test_bad_history_is_400():
+    res = app.test_client().post("/api/agent/run", json={"request": "q", "history": [{"role": "system", "content": "x"}]})
+    assert res.status_code == 400

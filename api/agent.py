@@ -34,8 +34,8 @@ def log(run_id, event, **fields):
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def classify_request(text, provider):
-    content = chat([{"role": "system", "content": CLASSIFY_SYSTEM}, {"role": "user", "content": text}],
+def classify_request(text, provider, history=()):
+    content = chat([{"role": "system", "content": CLASSIFY_SYSTEM}, *history, {"role": "user", "content": text}],
                    provider, json_mode=True)
     try:
         request_type = json.loads(content).get("type")
@@ -45,11 +45,11 @@ def classify_request(text, provider):
     return request_type if request_type == "other" or request_type in REQUEST_TYPES else "board_qa"
 
 
-async def run_agent(text, request_type=None, provider="openai"):
+async def run_agent(text, request_type=None, provider="openai", history=()):
     run_id = uuid.uuid4().hex[:8]
     log(run_id, "start", request=text, provider=provider)
     if request_type is None:
-        request_type = classify_request(text, provider)
+        request_type = classify_request(text, provider, history)
     log(run_id, "classified", request_type=request_type)
     if request_type == "other":
         log(run_id, "end", stop_reason="out_of_scope")
@@ -58,7 +58,7 @@ async def run_agent(text, request_type=None, provider="openai"):
 
     allowed = REQUEST_TYPES[request_type]
     messages = [{"role": "system", "content": AGENT_SYSTEM + "\n" + TYPE_INSTRUCTIONS[request_type]},
-                {"role": "user", "content": text}]
+                *history, {"role": "user", "content": text}]
     used_tools, called, related_posts = [], set(), []
     async with Client(mcp_server.board) as client:
         tools = [
@@ -113,11 +113,18 @@ def run():
     provider = data.get("provider", "openai")
     if not isinstance(provider, str) or provider not in AI_PROVIDERS:
         return jsonify(error="provider는 openai 또는 gemini입니다"), 400
+    history = data.get("history", [])
+    if not isinstance(history, list) or not all(
+        isinstance(m, dict) and m.get("role") in ("user", "assistant") and isinstance(m.get("content"), str)
+        for m in history
+    ):
+        return jsonify(error="history 형식이 틀렸습니다"), 400
+    history = [{"role": m["role"], "content": m["content"]} for m in history[-6:]]
     request_type = data.get("type")
     if request_type is not None and request_type not in REQUEST_TYPES:
         return jsonify(error="type은 " + ", ".join(REQUEST_TYPES) + " 중 하나입니다"), 400
     try:
-        result = asyncio.run(run_agent(text, request_type, provider))
+        result = asyncio.run(run_agent(text, request_type, provider, history))
     except OpenAIError:
         return jsonify(error="AI 응답을 받지 못했습니다"), 502
     return jsonify(result)

@@ -74,6 +74,7 @@ const TOOL_NAMES = {
   get_post: "글 읽기",
   summarize_thread: "댓글 요약",
   detect_duplicate: "중복 확인",
+  list_tags: "태그 목록",
 };
 
 // 에이전트가 답을 찾으며 쓴 도구를 부른 순서대로 보여줍니다.

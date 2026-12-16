@@ -36,7 +36,7 @@ app/
   db.py          # MongoDB 연결
   seed.py        # 더미 게시글 추가 스크립트
   index.py       # 게시글을 Chroma에 저장하는 스크립트
-  mcp_server.py  # 게시판 MCP 서버 (search_posts, semantic_search, get_post, summarize_thread, detect_duplicate)
+  mcp_server.py  # 게시판 MCP 서버 (search_posts, semantic_search, get_post, summarize_thread, detect_duplicate, list_tags)
   services/      # 순수 로직 (게시글 CRUD, 검색, AI 질문 등)
   routes/        # JSON API 입구
   static/        # HTML, CSS, JS (화면)
@@ -66,7 +66,7 @@ python app/app.py
 
 ## MCP 서버
 
-Claude 같은 MCP 클라이언트가 게시판을 직접 찾아 읽을 수 있게 도구 5개를 내줍니다. 모든 도구가 게시판을 바꾸지 않습니다.
+Claude 같은 MCP 클라이언트가 게시판을 직접 찾아 읽을 수 있게 도구 6개를 내줍니다. 모든 도구가 게시판을 바꾸지 않습니다.
 
 | 도구 | 하는 일 |
 |---|---|
@@ -75,6 +75,7 @@ Claude 같은 MCP 클라이언트가 게시판을 직접 찾아 읽을 수 있�
 | `get_post` | 글 ID로 본문 전체와 댓글 읽기 |
 | `summarize_thread` | 글과 댓글을 서버에서 Gemini로 요약해 요약, 핵심 정보, 풀리지 않은 질문 돌려주기 |
 | `detect_duplicate` | 새로 쓰려는 글과 비슷한 기존 글 찾기 (임베딩 거리로 중복 판정) |
+| `list_tags` | 게시판에서 쓰는 태그와 글 수를 많이 쓴 것부터 돌려주기 |
 
 클라이언트가 서버를 하위 프로세스로 띄우고 stdin/stdout으로 주고받습니다(stdio). Flask 서버를 켜지 않아도 되지만 MongoDB는 켜져 있어야 합니다. 프로젝트 폴더에서 실행하세요.
 

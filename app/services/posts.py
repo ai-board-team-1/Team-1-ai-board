@@ -84,3 +84,13 @@ def search_posts(keyword=None, tags=None, start=None, end=None, limit=SEARCH_LIM
 
     posts = db.posts.find(query).sort("_id", -1).limit(limit)
     return [to_json(post) for post in posts]
+
+
+def list_tags():
+    # 게시판에서 쓰는 태그와 그 태그를 단 글 수를 많이 쓴 것부터 돌려줍니다. 글 수가 같으면 이름 순서입니다.
+    rows = db.posts.aggregate([
+        {"$unwind": "$tags"},  # 태그가 3개인 글을 태그 하나씩 가진 3줄로 나눕니다.
+        {"$group": {"_id": "$tags", "count": {"$sum": 1}}},
+        {"$sort": {"count": -1, "_id": 1}},
+    ])
+    return [{"tag": row["_id"], "count": row["count"]} for row in rows]

@@ -32,7 +32,8 @@ mcp = MCPServer(
         "글자, 태그, 기간으로 글을 찾을 때는 search_posts, 궁금한 내용을 뜻으로 찾을 때는 semantic_search, "
         "글 전체와 댓글을 읽을 때는 get_post, "
         "댓글이 많은 글의 결론만 알고 싶을 때는 summarize_thread, "
-        "새 글을 쓰기 전에 비슷한 글이 있는지 볼 때는 detect_duplicate를 쓰세요."
+        "새 글을 쓰기 전에 비슷한 글이 있는지 볼 때는 detect_duplicate, "
+        "글에 붙일 태그를 고를 때는 list_tags를 쓰세요."
     ),
 )
 
@@ -181,6 +182,18 @@ def detect_duplicate(
         "threshold": DUPLICATE_DISTANCE,  # distance가 이보다 작으면 중복으로 봅니다.
         "similar_posts": [{**post, "distance": round(post["distance"], 3)} for post in similar],
     }
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_tags() -> dict:
+    """게시판에서 쓰는 모든 태그와 그 태그를 단 글 수를 많이 쓴 것부터 돌려줍니다.
+
+    글에 붙일 태그를 추천할 때 쓰세요. 같은 뜻의 태그가 이미 있으면 새로 만들지 말고 목록의 글자를 그대로 쓰세요.
+    """
+    started = time.perf_counter()
+    tags = posts.list_tags()
+    log_call("list_tags", started, found=len(tags))
+    return {"count": len(tags), "tags": tags}
 
 
 if __name__ == "__main__":

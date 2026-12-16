@@ -15,72 +15,21 @@
 요청이 화면 → Flask → 처리 방식 → LLM/도구 → MongoDB로 흐르는 기본 경로다. 끝난 뒤 기록은 실시간 요청에 끼어들지 않고, 읽기 전용으로 점검·알림에 쓰인다.
 
 ```mermaid
-flowchart TB
-    subgraph UI["① 화면"]
-        U1["게시판 목록·상세·글쓰기"]
-        U2["AI 도우미 질문창"]
-        U3["글쓰기 화면의 'AI로 점검' 버튼"]
-    end
-
-    subgraph API["② Flask 라우트"]
-        A1["/api/posts<br/>조회·작성·삭제·댓글"]
-        A2["/api/rag/ask"]
-        A3["/api/agent/run"]
-        A4["/api/agent/check-draft"]
-    end
-
-    subgraph CORE["③ 요청 처리 — 다음 단계를 누가 정하나"]
-        RAGQA["RAG 질의응답<br/>검색 → 점수 확인 → 답변<br/>순서: 코드 · 한 번"]
-        AG["Agent<br/>요청 분류 → tool 선택 반복<br/>순서: LLM · 최대 5회"]
-        CD["AI로 점검<br/>중복 → 비슷한 글 → 상세 → 태그 → 판단<br/>순서: 코드"]
-    end
-
-    LLM["Gemini<br/>답변 생성 · tool 선택 · 판단"]
-
-    subgraph TOOLS["④ tool"]
-        RS["rag_search<br/>RAG 검색 부분만"]
-        T["search_posts · get_post<br/>suggest_tags · detect_duplicate<br/>summarize_thread"]
-        MS["mcp_server.py<br/>외부 MCP 클라이언트용 공개"]
-    end
-
-    SE["RAG 검색 엔진 (search.py)<br/>임베딩 → 코사인 유사도 → top-k<br/>여러 기능이 같은 함수를 씀"]
-    DB[("⑤ MongoDB<br/>posts · chunks<br/>agent_runs · tool_logs")]
-    AFTER["⑥ 끝난 뒤 — 기록을 읽기만 함<br/>실행 점검/의심 실행 찾기 → 선택적 관찰·알림"]
-    ALERT["알림/리뷰 (선택)"]
-
-    U1 --> A1
-    U2 --> A2
-    U2 --> A3
-    U3 --> A4
-    A2 --> RAGQA
-    A3 --> AG
-    A4 --> CD
-
-    RAGQA -->|"검색"| SE
-    RAGQA -->|"근거 넣고 답변"| LLM
-    CD -->|"판단"| LLM
-    AG <-->|"tool 목록 ↔ 선택/최종 답변"| LLM
-
-    AG -->|"tool 호출"| RS
-    AG -->|"tool 호출"| T
-    CD -->|"tool 호출"| RS
-    CD -->|"tool 호출"| T
-
-    RS -->|"같은 검색 함수"| SE
-    T -.->|"같은 함수"| MS
-    SE -->|"chunks 읽기"| DB
-    T -->|"조회·검색"| DB
-    A1 -->|"읽기·쓰기"| DB
-    AG -->|"실행 기록"| DB
-    CD -->|"실행 기록"| DB
-
-    AG -.->|"종료 시"| AFTER
-    CD -.->|"종료 시"| AFTER
-    DB -->|"기록 읽기"| AFTER
-    AFTER -.-> ALERT
+flowchart LR
+    U["사용자 / 화면"] --> A["Flask 요청 처리"]
+    A --> Q{"요청 유형"}
+    Q -->|"RAG 질문"| R["검색 후 근거 답변"]
+    Q -->|"Agent"| G["LLM이 도구 선택<br/>최대 5회 반복"]
+    Q -->|"AI로 점검"| C["정해진 순서로 점검"]
+    R --> L["LLM / 도구"]
+    G --> L
+    C --> L
+    L --> D[("MongoDB<br/>실행·도구 기록")]
+    D --> S["끝난 뒤 점검<br/>조용한 실패 찾기"]
+    S --> N["알림 / 리뷰 (선택)"]
 ```
 
-**RAG가 두 군데 나오는 이유:** RAG = 검색(5단계) + 근거를 넣은 답변(6단계)이다. `/api/rag/ask`는 이 둘을 코드가 정한 순서로 한 번에 하는 기능이고, `rag_search`는 그중 검색 부분만 tool로 꺼내 Agent·AI 점검이 골라 쓰게 한 것이다. 둘 다 같은 검색 엔진(`search.py`)을 쓴다. ③의 세 개는 검색 방법이 아니라 요청 하나를 끝까지 처리하는 방식이고, 차이는 다음 단계를 코드가 정하나(RAG 질의응답·AI로 점검), LLM이 고르나(Agent) 하나뿐이다. RAG 검색 자체는 셋이 함께 쓰는 재료다.
+**RAG가 두 군데 나오는 이유:** RAG = 검색(5단계) + 근거를 넣은 답변(6단계)이다. `/api/rag/ask`는 이 둘을 코드가 정한 순서로 한 번에 하는 기능이고, `rag_search`는 그중 검색 부분만 tool로 꺼내 Agent·AI 점검이 골라 쓰게 한 것이다. 둘 다 같은 검색 엔진(`search.py`)을 쓴다. 요청 처리 세 갈래는 검색 방법이 아니라 요청 하나를 끝까지 처리하는 방식이고, 차이는 다음 단계를 코드가 정하나(RAG 질의응답·AI로 점검), LLM이 고르나(Agent) 하나뿐이다. RAG 검색 자체는 셋이 함께 쓰는 재료다.
 
 ### RAG와 Agent는 무엇이 다른가
 

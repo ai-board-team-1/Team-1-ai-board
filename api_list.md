@@ -10,3 +10,6 @@
 | POST   | `/api/posts/{post_id}/summary`  | 게시글 및 댓글 요약     | 구현 완료 |
 | POST   | `/api/rag/search`               | 질문으로 청크 top-k 검색 | 구현 완료 |
 | POST   | `/api/rag/ask`                  | 게시판 데이터 기반 질문 답변 | 구현 완료(최소) |
+| GET    | `/healthz`                      | 상태 확인(DB ping 포함) | 구현 완료 |
+| POST   | `/api/agent/run`                | 자연어 요청을 분류해 RAG/MCP 도구를 골라 실행하는 Agent | 구현 완료(8단계) |
+| POST   | `/api/agent/check-draft`        | 저장 전 초안 점검(글은 저장하지 않음) | 구현 완료(9단계) |

@@ -1,137 +1,156 @@
-# jungle-ai-board
+![오잉!? RAG이 생태가…!](docs/images/rag-evolution.png)
 
-## 프로젝트 목표
+# RAG 봇의 진화
+RAG를 기반으로 동작한 AI 봇은 게시판의 데이터를 가지고 검색하는 기능만 있었다.
 
-작은 게시판 웹 애플리케이션을 만들고, 그 위에 AI 도우미 기능을 붙입니다.
+![](https://velog.velcdn.com/images/iamodh/post/87c89d2a-f2f1-42e0-ac96-d373943231b5/image.png)
 
-게시판 자체는 복잡하지 않아도 됩니다. 중요한 것은 **게시글 데이터가 AI 검색, 도구 호출, 에이전트 판단에 어떻게 사용되는지** 이해하고 설명할 수 있는 것입니다.
+RAG 봇을 에이전트로 진화시켜 더 다양한 기능을 제공하게 해 보았다.
 
-## 기술 스택
+# 에이전트
 
-| 구분 | 선택 |
-| --- | --- |
-| Frontend | HTML + CSS + JavaScript |
-| API 호출 | fetch |
-| Backend | Flask (Python) |
-| Database | MongoDB (PyMongo) |
-| AI API | Gemini API (답변 생성, 임베딩) |
-| Vector Store | Chroma |
-| 구조 | `app.py`(JSON API 입구)와 `services`(순수 로직) 분리 |
+에이전트는 연결된 MCP 도구를 보고 사용자 질문에 대해 어떤 동작을 해야 할지 스스로 판단하고 응답한다.
 
-### 동작 방식 (CSR)
+에이전트는 Flask 서버 위에서 외부 AI 모델(Gemini) API를 호출하는 것이다.
 
-- 서버는 HTML을 만들지 않고 JSON API만 제공합니다.
-- 브라우저의 JavaScript가 `fetch`로 API를 호출하고, 받은 JSON으로 게시판 목록, 보기, 쓰기 화면과 AI 질문창을 그립니다.
+![](https://velog.velcdn.com/images/iamodh/post/cc9ce679-ed33-4198-91d5-d9514959b1f1/image.png)
 
-### 확장
+에이전트도 기존 RAG 봇의 동작을 할 수 있게 RAG를 MCP API로 감싸 MCP 도구로 만들었다.
 
-- 도구 호출(Tool calling), MCP 서버, Agent가 모두 `services` 함수를 재사용합니다.
-- 로직이 `services`에 모여 있어서, MCP와 Agent는 REST API를 거치지 않고도 같은 로직을 쓸 수 있습니다.
+![](https://velog.velcdn.com/images/iamodh/post/9af5dbef-f3e5-4780-bca0-944233952fb1/image.png)
 
-## 폴더 구조
+1. Flask 서버가 MCP 클라이언트로 MCP 서버를 띄우고, Gemini는 MCP 도구 목록 중 어떤 도구를 사용해야 할지 선택한다.
 
-```
-app/
-  app.py         # Flask 앱 진입점, JSON API 입구
-  db.py          # MongoDB 연결
-  seed.py        # 더미 게시글 추가 스크립트
-  index.py       # 게시글을 Chroma에 저장하는 스크립트
-  mcp_server.py  # 게시판 MCP 서버 (search_posts, semantic_search, get_post, summarize_thread, detect_duplicate, list_tags, most_commented_posts)
-  ask_agent.py   # 터미널에서 에이전트를 시험하는 스크립트
-  try_agent.py   # 도구를 한 번만 고르게 해 본 첫 실험 스크립트
-  services/      # 순수 로직
-    posts.py       # 게시글과 태그 조회, 조건 검색
-    rag.py         # 임베딩, 의미 검색, 중복 글 찾기
-    ai.py          # RAG 답변, 글 요약
-    agent.py       # 에이전트 (도구 고르기와 실행 반복)
-    mcp_client.py  # 에이전트가 MCP 서버에 연결하는 코드
-    gemini.py      # Gemini 재시도 설정
-  static/        # HTML, CSS, JS (화면)
-```
+2. MCP 서버가 도구 사용 결과를 응답하면, Gemini는 해당 응답을 다시 입력으로 가져와 사용자 요청을 처리할 수 있을지 판단한다.
 
-## 왜 이렇게 정했나
+3. MCP 도구 사용 결과가 실패하더라도 Gemini는 개발자가 지정한 최대 루프 횟수까지 다른 방법을 시도한다.
 
-- **HTML + CSS + JavaScript (CSR)**: 빌드 도구 없이 바로 시작할 수 있습니다. API가 처음부터 생겨서 화면, 도구 호출, MCP가 같은 API와 로직을 함께 쓸 수 있고, AI 답변처럼 화면 일부만 바뀌는 기능을 만들기 쉽습니다.
-- **fetch**: 브라우저 내장 기능이라 별도 라이브러리가 필요 없습니다.
-- **Flask**: 구조가 단순하고 코드량이 적어서 작은 게시판을 빠르게 만들고 AI 부분에 시간을 쓸 수 있습니다. Python이라 Gemini SDK와 Chroma를 바로 쓸 수 있습니다.
-- **MongoDB**: 게시글을 JSON과 비슷한 문서로 그대로 저장하므로, API 응답이나 LLM에 넘길 데이터로 바꾸기 쉽습니다. 스키마를 미리 고정하지 않아도 돼서 필드를 추가하기 편합니다.
-- **Gemini API**: 무료 등급이 있고, 텍스트 생성과 임베딩을 한 API로 해결할 수 있으며, 도구 호출을 지원합니다.
-- **Chroma**: Python에서 설치만 하면 로컬에서 바로 쓸 수 있는 벡터 DB라, 게시글 임베딩을 저장하고 비슷한 글을 찾는 RAG 검색을 간단히 구현할 수 있습니다.
+# 진화를 통해 얻은 것
 
-## 실행 방법
+## RAG 희소 검색어 이슈 해결
 
-```bash
-pip install -r requirements.txt
-python app/seed.py   # 더미 게시글 추가 (MongoDB가 켜져 있어야 합니다)
-python app/index.py  # 게시글을 임베딩해서 Chroma에 저장 (.env에 GEMINI_API_KEY가 있어야 합니다)
-python app/app.py
-```
+![](https://velog.velcdn.com/images/iamodh/post/ee1f7bef-fecd-42c0-b94f-9cba1158e392/image.png)
 
-브라우저에서 http://127.0.0.1:5001 을 열면 게시글 목록이 보입니다. 위쪽의 **실험실**에서 검색 결과와 Gemini가 참고한 청크를 확인할 수 있습니다.
-
-글과 댓글을 쓰거나 고치거나 지우면 서버가 검색 색인도 바로 고칩니다. 서버를 켠 채 `index.py`를 따로 실행했을 때만 서버를 다시 시작하세요. 켜져 있던 서버는 다른 프로세스가 바꾼 색인을 바로 알지 못합니다.
-
-## MCP 서버
-
-Claude 같은 MCP 클라이언트가 게시판을 직접 찾아 읽을 수 있게 도구 7개를 내줍니다. 모든 도구가 게시판을 바꾸지 않습니다.
-
-| 도구 | 하는 일 |
-|---|---|
-| `search_posts` | 키워드, 태그, 기간으로 글 찾기 (최신 글부터, 본문은 앞부분만) |
-| `semantic_search` | 질문과 뜻이 가까운 글 찾기 (본문과 댓글 포함, 관련 글이 없어도 가까운 순서로 돌려줌) |
-| `get_post` | 글 ID로 본문 전체와 댓글 읽기 |
-| `summarize_thread` | 글과 댓글을 서버에서 Gemini로 요약해 요약, 핵심 정보, 풀리지 않은 질문 돌려주기 |
-| `detect_duplicate` | 새로 쓰려는 글과 비슷한 기존 글 찾기 (임베딩 거리로 중복 판정) |
-| `list_tags` | 게시판에서 쓰는 태그와 글 수를 많이 쓴 것부터 돌려주기 |
-| `most_commented_posts` | 댓글이 많은 글부터 댓글 수와 함께 돌려주기 |
-
-클라이언트가 서버를 하위 프로세스로 띄우고 stdin/stdout으로 주고받습니다(stdio). Flask 서버를 켜지 않아도 되지만 MongoDB는 켜져 있어야 합니다. 프로젝트 폴더에서 실행하세요.
-
-```bash
-# Claude Code에 등록하기
-claude mcp add jungle-board -- .venv/bin/python app/mcp_server.py
-
-# MCP Inspector로 도구를 하나씩 불러 보기 (Node.js 필요)
-npx @modelcontextprotocol/inspector .venv/bin/python app/mcp_server.py
-```
-
-MCP 서버도 Flask 서버와 다른 프로세스입니다. MCP 서버를 켠 채 웹에서 글을 쓰면 `semantic_search`와 `detect_duplicate`가 그 글을 못 볼 수 있으니 MCP 서버를 다시 시작하세요.
-
-## 에이전트
-
-오른쪽 아래 채팅창에 물으면 에이전트가 답합니다. Gemini가 MCP 도구를 고르고, 코드가 실행한 결과를 보고 답하거나 다른 도구를 또 고릅니다.
+- 기존 RAG에서 query rewrite 또는 검색어 제외 방법을 고민했었음.
+- 에이전트가 MCP 도구를 찾는 과정에서 자동으로 query rewrite를 수행함.
 
 ```
-질문 → Gemini가 판단 → 도구가 필요하면 MCP로 실행하고 결과를 붙여 다시 판단 (최대 5번)
-                     → 필요 없으면 답변
+(.venv) (base) donghwan@donghwan-ui-MacBookPro w16-ai-board % .venv/bin/python app/ask_agent.py "크래프톤 정글 밥 어때?" 
+2026-12-16 20:27:07,082 [board-mcp] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-16 20:27:07,193 [board-mcp] semantic_search question=밥 어때 식단 맛 점심 저녁 밥플러스 found=5 (675ms)
+[1] semantic_search {'question': '밥 어때 식단 맛 점심 저녁 밥플러스'} -> ok (679ms)
+[끝] answered (4821ms, Gemini [1279, 1577]) 
+[요청 유형] question
+[사용한 도구] semantic_search
+[답변] 식당은 점심, 저녁을 운영하고 아침은 운영하지 않습니다. 가격은 한 끼에 6,000원이며 10장을 사면 1장을 더 줍니다. 주말에는 점심만 운영하며, 식단은 매주 월요일 아침에 올라옵니다.
+[출처] 캠퍼스 생활 안내서 (처음 온 사람용)
 ```
 
-채팅창은 화면에 따라 다른 정보를 함께 보냅니다.
+![](https://velog.velcdn.com/images/iamodh/post/a10b0b58-25ed-42e5-9a23-48bdb40e31a6/image.png)
 
-| 화면 | 함께 보내는 것 | 할 수 있는 요청의 예 |
+> 사용자의 질문을 일부 보충하여 풍부한 답변을 얻을 수 있음
+
+## MCP 도구 사용을 통해 다양한 기능 제공
+
+- 글 상세 페이지에서 글 내용 요약하기
+- 글 작성 페이지에서 제목, 내용, 또는 태그 추천 받기
+- 입력 중이던 인풋 값을 가져와 응답한다.
+
+![](https://velog.velcdn.com/images/iamodh/post/d99b29c4-3d43-4d40-9ee7-6aa4a2f834e8/image.png)
+
+> 어떤 페이지의 상태라도 입력으로 받아 AI 모델을 호출할 수 있음
+
+# 진화를 통해 잃은 것
+
+## 토큰 사용량
+
+도구를 쓰면 Gemini를 2번 이상 호출하므로 RAG보다 토큰 사용량이 많아진다.
+
+## 응답 시간
+
+| 질문 | RAG 중앙값 (범위) | 에이전트 중앙값 (범위) | 답변 |
+|---|---|---|---|
+| 코칭실 예약은 어떻게 해? | 5.2초 (2.2 ~ 5.8) | 5.8초 (5.3 ~ 6.3) | 둘 다 맞게 답함 |
+| 크래프톤 정글 밥 어때? | 2.8초 (1.6 ~ 3.2) | 9.8초 (5.4 ~ 17.4) | RAG는 3번 모두 못 찾음, 에이전트는 3번 모두 식당 정보를 찾음 |
+| 안녕 | 1.9초 (1.3 ~ 3.1) | 3.8초 (2.8 ~ 55.2) | 둘 다 인사함 |
+
+# 해결 방법
+
+## 토큰 사용량
+
+1. 사용자가 에이전트에 질문 시 이전 대화 내용을 컨텍스트로 전달하지 않고, 한 에이전트 루프에서만 전달되는 history로 입력 컨텍스트 관리.
+
+2. (앞으로 할 일) 단순 검색, 질문은 RAG 사용, MCP 도구 조합해야 하는 복잡한 기능에 에이전트 제공
+
+## 응답 속도 줄이기
+
+```python
+# 도구를 쓴 뒤에는 이 모양의 JSON으로 답하게 합니다. 코드가 출처와 요청 유형을 꺼내 쓰기 위해서입니다.
+ANSWER_FORMAT = {
+    "type": "text",
+    "mime_type": "application/json",
+    "schema": {
+        "type": "object",
+        "properties": {
+            "request_type": {"type": "string", "enum": ["question", "duplicate", "writing", "summary", "other"]},
+            "answer": {"type": "string"},
+            "source_ids": {"type": "array", "items": {"type": "string"}},
+        },
+        "required": ["request_type", "answer", "source_ids"],
+    },
+}
+```
+
+1. 도구를 쓰면 Gemini는 한 질문에 두 번 이상 호출됨
+2. Gemini 응답을 json으로 변환하여 코드에서 사용하기 위해 모든 호출에 형식화를 강제했음
+3. 첫 호출에만 형식 강제를 제거하자 불필요한 검색과 Gemini 호출이 줄었음
+
+도구 없이 바로 답하면 출처도 없으니 형식이 필요 없다. 도구를 쓰면 두 번째 호출부터 형식을 넣는다.
+
+| | 고치기 전 | 고친 뒤 |
 |---|---|---|
-| 목록 | 없음 | "코칭실 예약은 어떻게 해?", "코칭실 예약 글 요약해줘" |
-| 글 보기 | 보고 있는 글의 ID와 제목 | "이 글 요약해줘", "댓글 흐름을 정리해줘" |
-| 글쓰기, 수정 | 쓰고 있는 제목, 본문, 태그 | "제목과 태그를 추천해줘", "새 글로 올려도 될까?", "빠진 내용이 있어?" |
+| 인사와 가벼운 말에 검색 | 5번 중 4번 | 7번 중 0번 |
+| Gemini 호출 | 검색하면 2번 | 1번 |
+| 전체 시간 | 2.2 ~ 6.8초 | 2.3 ~ 5.3초 |
 
-답변 아래에 참고한 글과 사용한 도구가 나옵니다. 실행 과정은 MongoDB의 `agent_logs`에 남습니다.
+## 적절한 MCP 도구 만들기
 
-터미널에서도 시험할 수 있습니다.
+**이전**
 
-```bash
-python app/ask_agent.py "코칭실 예약은 어떻게 해?"
-python app/ask_agent.py "이 글 요약해줘" <글 ID>                        # 글 보기 화면처럼
-python app/ask_agent.py "제목과 태그를 추천해줘" --content "본문"         # 글쓰기 화면처럼
+```
+(.venv) (base) donghwan@donghwan-ui-MacBookPro w16-ai-board % .venv/bin/python app/ask_agent.py "댓글이 가장 많은 글 뭐야?"  
+2026-12-16 20:27:59,419 [board-mcp] search_posts keyword=None tags=[] start=None end=None found=10 (1ms)
+2026-12-16 20:28:01,450 [board-mcp] get_post post_id=6b194c20a7e57259596b1b86 comments=2 (3ms)
+2026-12-16 20:28:02,749 [board-mcp] get_post post_id=6b06ec38a7e57259596b1b85 comments=3 (2ms)
+2026-12-16 20:28:04,301 [board-mcp] search_posts keyword=None tags=[] start=2026-11-01 end=None found=5 (1ms)
+2026-12-16 20:28:05,570 [board-mcp] get_post post_id=6b154738a7e57259596b1b8e comments=2 (1ms)
+[1] search_posts {'limit': 10} -> ok (5ms)
+[2] get_post {'post_id': '6b194c20a7e57259596b1b86'} -> ok (7ms)
+[3] get_post {'post_id': '6b06ec38a7e57259596b1b85'} -> ok (6ms)
+[4] search_posts {'limit': 5, 'start_date': '2026-11-01'} -> ok (6ms)
+[5] get_post {'post_id': '6b154738a7e57259596b1b8e'} -> ok (4ms)
+[끝] max_steps (41565ms, Gemini [1284, 2015, 1279, 1532, 1250, 32791]) 
+[요청 유형] question
+[사용한 도구] search_posts, get_post
+[답변] 댓글이 가장 많은 글은 MNIST 학습하는데 loss가 2.3에서 안 내려가요와 번아웃이 왔을 때 도움이 된 것, 그리고 나만무 주제는 어떻게 정하는 게 좋을까요? 글들입니다.
+[출처] MNIST 학습하는데 loss가 2.3에서 안 내려가요, 번아웃이 왔을 때 도움이 된 것, 나만무 주제는 어떻게 정하는 게 좋을까요?
 ```
 
-### 한계
+**이후**
 
-- 질문마다 새로 시작합니다. 이전 대화를 기억하지 않으므로 이어지는 질문도 온전한 문장으로 써야 합니다.
-- 주간 리포트와 운영자 보조는 일부만 됩니다. 주제별로 글을 세는 도구와 게시판 전체의 댓글을 훑는 도구가 없습니다.
-- 질문 하나에 Gemini를 여러 번 불러 RAG보다 느립니다. 무료 등급에서는 분당 15번, 하루 500번 한도에도 걸릴 수 있고(2026-12-16 기준), 이때는 잠시 후 다시 물어보라는 안내가 나옵니다.
+```
+(.venv) (base) donghwan@donghwan-ui-MacBookPro w16-ai-board % .venv/bin/python app/ask_agent.py "댓글이 가장 많은 글이 뭐야?"
+2026-12-16 22:38:23,852 [board-mcp] most_commented_posts limit=5 found=5 (3ms)
+[1] most_commented_posts {'limit': 5} -> ok (8ms)
+[끝] answered (12803ms, Gemini [2088, 9509]) 
+[요청 유형] question
+[사용한 도구] most_commented_posts
+[답변] 댓글이 가장 많은 글은 MNIST 학습하는데 loss가 2.3에서 안 내려가요, M 시리즈 맥에서 malloc-lab 빌드가 안 돼요, 비전공자인데 알고리즘 주차를 못 따라가겠어요, 맥북인데 모니터가 연결이 안 돼요로 각각 3개의 댓글이 달렸습니다.
+[출처] MNIST 학습하는데 loss가 2.3에서 안 내려가요, M 시리즈 맥에서 malloc-lab 빌드가 안 돼요, 비전공자인데 알고리즘 주차를 못 따라가겠어요, 맥북인데 모니터가 연결이 안 돼요
+```
 
-### 관련 문서
+> 사용자 요구 분석을 철저히 하여 MCP 도구 생성, instruction, parameter info, error message 구체적으로 작성
 
-- [에이전트 실행 흐름](docs/agent-draft-flow.html) (브라우저로 열기)
-- [응답 시간 줄이기 실험](docs/agent-latency-experiment.md)
-- [지시문은 언제 먹히고 언제 안 먹히나](docs/instruction-experiment.md)
+---
+
+실행 방법, 폴더 구조, MCP 도구 목록은 [이전 README](docs/README-backup.md)에 있다.

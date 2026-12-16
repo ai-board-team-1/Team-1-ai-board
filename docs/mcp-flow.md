@@ -1,6 +1,6 @@
 # MCP 동작 흐름
 
-게시판 MCP 서버(`app/mcp_server.py`)가 클라이언트와 어떻게 주고받는지 정리합니다. 실행과 등록 방법은 [README](../README.md#mcp-서버)에 있습니다.
+게시판 MCP 서버(`app/mcp_server.py`)가 클라이언트와 어떻게 주고받는지 정리합니다. 실행과 등록 방법은 [이전 README](README-backup.md#mcp-서버)에 있습니다.
 
 ## 등장인물
 

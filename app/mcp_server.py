@@ -159,6 +159,7 @@ def detect_duplicate(
     title: Annotated[str, Field(min_length=1, description="새로 쓰려는 글의 제목")],
     content: Annotated[str, Field(min_length=1, description="새로 쓰려는 글의 본문")],
     count: Annotated[int, Field(ge=1, le=10, description="돌려받을 비슷한 글 개수")] = 3,
+    exclude_post_id: Annotated[str | None, Field(description="결과에서 뺄 글의 post_id. 이미 올린 글을 수정하는 중이면 그 글의 ID를 넣으세요.")] = None,
 ) -> dict:
     """새로 쓰려는 글과 뜻이 비슷한 기존 게시글을 찾아 중복인지 알려 줍니다.
 
@@ -169,7 +170,7 @@ def detect_duplicate(
     if not title.strip() or not content.strip():
         raise ToolError("title과 content에 공백이 아닌 글자를 넣어 주세요.")
     try:
-        similar = find_similar_posts(title.strip(), content.strip(), count)
+        similar = find_similar_posts(title.strip(), content.strip(), count, exclude_post_id)
     except Exception as error:
         # Gemini 임베딩 호출 실패(키 오류, 한도 초과 등)입니다. 자세한 내용은 서버 로그에만 남깁니다.
         log.exception("detect_duplicate 임베딩 실패")

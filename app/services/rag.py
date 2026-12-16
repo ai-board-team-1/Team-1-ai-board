@@ -102,12 +102,14 @@ def index_posts(posts):
     collection.add(ids=ids, embeddings=embeddings, documents=documents, metadatas=metadatas)
 
 
-def find_similar_posts(title, content, count=3):
+def find_similar_posts(title, content, count=3, exclude_post_id=None):
     # 새 글과 뜻이 가까운 기존 글을 가까운 순서대로 count개 찾습니다. 중복 글 탐지에 씁니다.
+    # exclude_post_id: 결과에서 뺄 글입니다. 이미 올린 글을 고칠 때 자기 자신이 중복으로 나오지 않게 합니다.
     # 새 글도 저장된 글과 같은 형식으로 임베딩해야 글끼리 공정하게 비교됩니다.
     vectors = embed([f"title: {title} | text: 제목: {title}\n본문: {content}"])
     # 청크를 나누면 한 글이 여러 번 나오므로 넉넉히 찾은 뒤 글마다 가장 가까운 청크 하나만 남깁니다.
-    result = collection.query(query_embeddings=vectors, n_results=min(count * 5, collection.count()) or 1)
+    where = {"post_id": {"$ne": exclude_post_id}} if exclude_post_id else None
+    result = collection.query(query_embeddings=vectors, n_results=min(count * 5, collection.count()) or 1, where=where)
     similar = {}
     for metadata, distance in zip(result["metadatas"][0], result["distances"][0]):
         if metadata["post_id"] not in similar:  # 가까운 순서로 오므로 처음 나온 청크가 가장 가깝습니다.

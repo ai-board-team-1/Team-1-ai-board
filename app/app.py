@@ -46,6 +46,20 @@ def read_post_input():
     return post, None
 
 
+def read_draft(data):
+    # 글쓰기 화면에 쓰고 있는 글을 꺼냅니다. 아직 다 쓰지 않았을 수 있어 빈 값도 받습니다.
+    # 글쓰기 화면이 아니면 None입니다. 모양이 틀리면 ValueError를 던집니다.
+    draft = data.get("draft")
+    if draft is None:
+        return None
+    if not isinstance(draft, dict):
+        raise ValueError
+    values = {field: draft.get(field) or "" for field in ("title", "content", "tags", "post_id")}
+    if not all(isinstance(value, str) for value in values.values()):
+        raise ValueError
+    return {field: value.strip() for field, value in values.items()}
+
+
 def update_index(post_id):
     # 글이나 댓글이 바뀌면 MongoDB의 글을 다시 읽어 Chroma를 맞춥니다. 글이 없으면 청크를 지웁니다.
     # 실패해도 게시판 기능은 성공으로 두고 서버 터미널에만 남깁니다. 빠진 글은 python app/index.py로 채웁니다.
@@ -173,8 +187,12 @@ def agent():
     if post_id and post is None:
         return jsonify({"error": NOT_FOUND}), 404
     try:
+        draft = read_draft(request.get_json())
+    except ValueError:
+        return jsonify({"error": "작성 중인 글의 형식이 올바르지 않습니다."}), 400
+    try:
         # {"request_type": 요청 유형, "answer": 답변, "sources": 참고한 글 목록, "used_tools": 사용한 도구 이름 목록}
-        reply = run_agent(data["question"], post)
+        reply = run_agent(data["question"], post, draft)
     except Exception as error:
         return gemini_error(error)
     return jsonify(reply)

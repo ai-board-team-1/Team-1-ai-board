@@ -102,6 +102,19 @@ function viewingPostId() {
   return location.pathname === "/post.html" ? new URLSearchParams(location.search).get("id") : null;
 }
 
+// 글쓰기 화면이면 지금까지 쓴 글을, 다른 화면이면 null을 돌려줍니다. 전송할 때마다 읽어서 고친 내용도 반영됩니다.
+// 작성자 이름은 추천이나 중복 확인에 필요 없어서 보내지 않습니다.
+function writingDraft() {
+  if (location.pathname !== "/write.html") return null;
+  const { title, content, tags } = document.querySelector("#post-form").elements;
+  return {
+    title: title.value,
+    content: content.value,
+    tags: tags.value,
+    post_id: new URLSearchParams(location.search).get("id"), // 글을 수정할 때만 있습니다.
+  };
+}
+
 document.querySelector("#chat-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const input = event.target.elements.question;
@@ -119,7 +132,7 @@ document.querySelector("#chat-form").addEventListener("submit", async (event) =>
     const response = await fetch("/api/agent", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, post_id: viewingPostId() }),
+      body: JSON.stringify({ question, post_id: viewingPostId(), draft: writingDraft() }),
     });
     const data = await response.json();
     answer.textContent = response.ok ? data.answer : data.error;

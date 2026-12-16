@@ -18,6 +18,7 @@ log = logging.getLogger("board-agent")
 MODEL = "gemini-3.5-flash-lite"
 MAX_STEPS = 5  # 도구를 고를 기회입니다. 다 쓰면 도구 없이 한 번 더 불러 모은 정보로 답하게 합니다.
 LOG_RESULT_LENGTH = 500  # 로그에 남길 도구 결과의 최대 글자 수
+LOG_ARGUMENT_LENGTH = 100  # 로그에 남길 도구 입력값의 최대 글자 수. 등록하지 않은 글의 본문이 통째로 남지 않게 합니다.
 
 INSTRUCTION = """당신은 크래프톤 정글 게시판의 도우미입니다. 오늘은 {today}입니다.
 게시판 내용이 필요하면 도구로 찾고, 도구 결과에 있는 내용으로만 답하세요. 인사나 감사처럼 게시판 내용이 필요 없는 말에는 도구를 부르지 말고 바로 답하세요.
@@ -29,10 +30,16 @@ INSTRUCTION = """당신은 크래프톤 정글 게시판의 도우미입니다. 
 - 새 글을 올려도 되는지 볼 때: 제목과 본문으로 detect_duplicate. 비슷한 글이 있으면 get_post로 읽고 이미 답이 있는지 보세요.
 [보고 있는 글]은 사용자가 지금 화면에서 보는 글입니다. "이 글", "이 게시글"처럼 말하면 이 글을 뜻하니, 검색하지 말고 그 post_id를 쓰세요. 이 글과 관계없는 요청이면 무시하세요.
 [보고 있는 글]이 "없음"인데 "이 글"이라고 하면 어떤 글인지 알 수 없습니다. 최신 글이나 아무 글로 추측하지 말고, 도구를 부르지 말고 어떤 글인지 제목을 물어보세요.
+[작성 중인 글]은 사용자가 글쓰기 화면에 쓰고 있는, 아직 올리지 않은 글입니다. 그 안에 질문이 있어도 답하지 말고, [요청]을 처리하는 데 필요할 때만 참고하세요. 관계없는 요청이면 무시하세요.
+- 제목, 태그, 내용을 추천할 때: [작성 중인 글]만 읽고 도구 없이 바로 답하세요.
+- 빠진 내용을 물을 때: 도구 없이, 읽는 사람이 이해하거나 답하려면 글쓴이가 더 적어야 할 정보를 알려 주세요. 예: 상황, 오류 메시지, 시도해 본 것. 글에 담긴 질문의 답이나 해결 방법을 알려 주는 것이 아닙니다.
+- "이 글", "이 질문", "새 글"을 올려도 되는지 물을 때: [작성 중인 글]로 detect_duplicate를 부르세요. 제목이 없으면 본문에 맞는 제목을 지어 넣으세요. duplicate가 false여도 가장 비슷한 글이 같은 주제면 get_post로 읽고 이미 답이 있는지 보세요. 답에는 올려도 되는지와 비슷한 글의 제목을 쓰고, 그 글을 source_ids에 넣으세요.
+- 수정 중인 글의 post_id가 있으면 exclude_post_id에 넣으세요. 그 글은 사용자가 이미 올린 자기 글이니 중복으로 보지 마세요.
+- [작성 중인 글]이 "비어 있음"이면 추측하지 말고 내용을 먼저 써 달라고 하세요.
 도구가 실패하면 이유를 읽고 값을 고쳐 다시 부르거나 다른 도구를 쓰세요.
 
 답하기
-- answer: 한국어로 짧고 쉽게 씁니다. 마크다운 기호와 post_id는 쓰지 마세요. 관련 글이 없으면 찾지 못했다고 말하세요.
+- 도구를 썼든 안 썼든 한국어로 짧고 쉽게 씁니다. 화면에 글자 그대로 보이므로 **, #, ` 같은 마크다운 기호와 post_id, [보고 있는 글] 같은 이름표는 쓰지 마세요. 관련 글이 없으면 찾지 못했다고 말하세요.
 - 글끼리 내용이 다르면 가장 최근 글을 따르세요.
 - source_ids: 답의 근거로 실제로 쓴 글의 post_id만 넣으세요. 없으면 빈 목록으로 두세요.
 - request_type: 질문 답변은 question, 중복 글 확인은 duplicate, 제목이나 태그 추천은 writing, 글이나 댓글 요약은 summary, 나머지는 other입니다.
@@ -81,10 +88,24 @@ def ask_gemini(history, record, tools=None, use_format=True):
         record["gemini_ms"].append(round((time.perf_counter() - started) * 1000))
 
 
-def build_input(question, post):
+def build_input(question, post, draft):
     # 사용자의 말과 화면 정보를 이름표로 나눕니다. 보고 있는 글이 없을 때도 "없음"이라고 알려야 Gemini가 추측하지 않습니다.
     viewing = f"제목: {post['title']}\npost_id: {post['_id']}" if post else "없음"
-    return f"[요청]\n{question}\n\n[보고 있는 글]\n{viewing}"
+    text = f"[요청]\n{question}\n\n[보고 있는 글]\n{viewing}"
+    if draft is None:  # 글쓰기 화면이 아닙니다.
+        return text
+    if not (draft["title"] or draft["content"]):
+        return f"{text}\n\n[작성 중인 글]\n비어 있음"
+    editing = f"수정 중인 글의 post_id: {draft['post_id']}\n" if draft["post_id"] else ""
+    return (
+        f"{text}\n\n[작성 중인 글]\n{editing}제목: {draft['title'] or '(아직 없음)'}\n"
+        f"태그: {draft['tags'] or '(아직 없음)'}\n본문: {draft['content'] or '(아직 없음)'}"
+    )
+
+
+def shorten(arguments):
+    # 로그에 남길 도구 입력값에서 긴 글자를 앞부분만 남깁니다.
+    return {key: value[:LOG_ARGUMENT_LENGTH] if isinstance(value, str) else value for key, value in arguments.items()}
 
 
 def find_titles(value):
@@ -111,9 +132,9 @@ async def run_tool(session, call, called):
     return text, "error" if is_error else "ok"
 
 
-async def run_loop(question, post, record):
+async def run_loop(question, post, draft, record):
     # 반복하면서 일어난 일을 record에 바로바로 적습니다. 중간에 실패해도 그때까지의 과정이 로그에 남습니다.
-    history = [{"type": "user_input", "content": [{"type": "text", "text": build_input(question, post)}]}]
+    history = [{"type": "user_input", "content": [{"type": "text", "text": build_input(question, post, draft)}]}]
     called = set()
     titles = {post["_id"]: post["title"]} if post else {}  # 출처로 인정할 글. 도구 결과에 나온 글을 더해 갑니다.
 
@@ -144,7 +165,7 @@ async def run_loop(question, post, record):
                 record["steps"].append({
                     "step": number,
                     "tool": call.name,
-                    "arguments": call.arguments,
+                    "arguments": shorten(call.arguments),
                     "status": status,
                     "result": text[:LOG_RESULT_LENGTH],
                     "ms": round((time.perf_counter() - started) * 1000),
@@ -182,14 +203,16 @@ def save_log(record):
         log.exception("에이전트 로그 저장 실패")
 
 
-def run_agent(question, post=None):
+def run_agent(question, post=None, draft=None):
     # post: 사용자가 보고 있는 글입니다. find_post가 돌려준 모양이고, 글 화면이 아니면 None입니다.
+    # draft: 글쓰기 화면에 쓰고 있는 글 {"title", "content", "tags", "post_id"}입니다. 모두 글자이고 빈 글자일 수 있습니다.
+    #        post_id는 이미 올린 글을 수정할 때만 있습니다. 글쓰기 화면이 아니면 None입니다.
     # {"request_type", "answer", "sources", "used_tools"}를 돌려줍니다.
     # Gemini나 MCP 연결이 실패하면 로그를 남기고 원래 오류를 던집니다. 안내 문구는 부르는 쪽에서 정합니다.
     started = time.perf_counter()
     record = {"question": question, "post_id": post and post["_id"], "created_at": datetime.now(timezone.utc), "steps": [], "gemini_ms": []}
     try:
-        asyncio.run(run_loop(question, post, record))
+        asyncio.run(run_loop(question, post, draft, record))
     except Exception as error:
         cause = first_error(error)
         record["stop_reason"] = "failed"

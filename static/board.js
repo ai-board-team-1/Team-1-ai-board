@@ -23,6 +23,8 @@ async function loadPosts() {
 
         container.appendChild(article);
     });
+    // 목록이 다 그려지면 미리 잡아 둔 자리를 푼다
+    container.classList.remove("loading");
 }
 
 // 페이지가 로드되면 게시글 목록 조회

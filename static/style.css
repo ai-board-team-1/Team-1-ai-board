@@ -279,3 +279,8 @@ button:disabled {
 .small-button.apply-all {
     margin: 10px 0 0;
 }
+
+/* 게시글 목록을 불러오는 동안 자리를 미리 잡아 둔다 (아래 AI 도우미 칸이 위로 튀었다가 밀려나지 않게) */
+#posts-container.loading {
+    min-height: 60vh;
+}

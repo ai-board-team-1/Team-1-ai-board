@@ -425,11 +425,18 @@ def rag_ask():
     }), 200
 
 # 게시글 목록 조회
+# 목록에 보여 줄 본문 길이 (전체 본문은 상세 화면에서)
+POST_LIST_PREVIEW_CHARS = 150
+
+
 @app.route("/api/posts", methods=["GET"])
 def get_posts():
     # posts 컬렉션에서 전체 게시글(document)을 조회하고 작성일 기준 최신순으로 정렬하여 리스트로 변환 
+    # 목록 화면용: 댓글은 빼고 목록에 필요한 필드만 가져온다 (DB 조회량·전송량 감소).
+    # 본문은 앞부분만 보낸다. 전체 본문과 댓글은 게시글 상세(/api/posts/<id>)에서 본다.
     posts = list(
-        posts_collection.find().sort("created_at", -1)
+        posts_collection.find({}, {"title": 1, "body": 1, "author": 1, "tags": 1, "created_at": 1})
+        .sort("created_at", -1)
     )
     # 전체 게시글(document)을 하나씩 조회힌다.  
     for post in posts:
@@ -437,6 +444,9 @@ def get_posts():
         post["id"] = str(post.pop("_id"))
         # 각 게시글을 담고 잇는 python dict에서 _seed_key 와 해당 값을 제거
         post.pop("_seed_key", None)
+        body = post.get("body") or ""
+        post["body"] = body[:POST_LIST_PREVIEW_CHARS] + ("…" if len(body) > POST_LIST_PREVIEW_CHARS else "")
+        post.setdefault("tags", [])
         # datetime 객체를 ISO 8601 날짜와 시간을 표현하는 국제 표준 형식으로 변환
         # created_at의 자료형이 datetime인지 확인하고, 맞으면
         if isinstance(post.get("created_at"), datetime):

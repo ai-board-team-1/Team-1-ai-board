@@ -121,11 +121,41 @@ def run_detail_page(run_id):
             "input_text": json.dumps(s.get("input"), ensure_ascii=False, default=str)[:300],
         })
 
+    gov = None
+    if doc.get("governance") or doc.get("intent") == "kpi":
+        import governance
+        gov = governance.analyze_runs([doc])["runs"][0]
+
     return render_template("run_detail.html", run=doc, run_id=run_id, steps=steps, logs=logs,
                            metrics=doc.get("metrics") or {},
                            failures=doc.get("failures") or [],
                            sources=doc.get("sources") or [],
-                           checks=suspicious_reasons(doc))
+                           checks=suspicious_reasons(doc), gov=gov)
+
+
+# --------------------------------------------------
+# 내부통제: 기준 이탈만 모아 보기 + 통계 (governance.py)
+# --------------------------------------------------
+@bp.route("/governance")
+def governance_page():
+    import governance
+    show = request.args.get("show", "issues")   # issues(기본) | deviation | blocked | approval | no_claims | all
+    docs = list(agent_runs_collection.find(
+        {"$or": [{"governance": {"$exists": True}}, {"intent": "kpi"}]},
+        {"request": 1, "intent": 1, "answer_text": 1, "answer": 1, "steps": 1, "governance": 1, "started_at": 1},
+    ).sort("started_at", -1).limit(500))
+    report = governance.analyze_runs(docs)
+    keep = {
+        "issues": lambda r: r["status"] == "deviation" or r["blocked"] or r["approval"],
+        "deviation": lambda r: r["status"] == "deviation",
+        "blocked": lambda r: r["blocked"],
+        "approval": lambda r: r["approval"],
+        "no_claims": lambda r: r["status"] == "no_claims",
+        "all": lambda r: True,
+    }.get(show, lambda r: True)
+    runs = [r for r in report["runs"] if keep(r)]
+    return render_template("governance.html", nav="governance", report=report, runs=runs, show=show,
+                           approvals=governance.pending_approvals(), rules=governance.RULES)
 
 
 # --------------------------------------------------

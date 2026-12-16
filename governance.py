@@ -242,17 +242,20 @@ _VERDICT = re.compile(r"부적합|적합")
 def extract_claims(answer):
     """줄마다 '시스템 ID + 지표 + 적합/부적합'을 찾는다. 형식이 조금 달라도 읽는다.
     예) '[판정] SYS-ERP 가용률 부적합', '- [적합] SYS-ERP 응답시간 적합', 'SYS-ERP 가용률: 부적합'
-    판정 단어는 지표 이름 '뒤'에 처음 나오는 것을 쓴다. 한 줄에 시스템이나 지표가 여러 개면 애매하므로 건너뛴다."""
+    판정 단어는 지표 이름이 '처음' 나온 바로 뒤의 첫 판정어를 쓴다 (사람이 읽는 머리말 판정).
+    괄호 속 설명에 반대 판정이 섞여 있어도 머리말을 기준으로 본다 (실제 사례: '가용률 부적합 (… 99.80%로 적합 …)').
+    한 줄에 시스템이나 지표가 여러 개면 애매하므로 건너뛴다."""
     claims = []
     for line in (answer or "").splitlines():
         systems = set(_SYS.findall(line))
         metrics = list(_METRIC.finditer(line))
         if len(systems) != 1 or len({LABEL_METRIC[m.group()] for m in metrics}) != 1:
             continue
-        verdict = _VERDICT.search(line, metrics[-1].end())
+        verdict = _VERDICT.search(line, metrics[0].end())
         if verdict:
-            claims.append({"system_id": systems.pop(), "metric": LABEL_METRIC[metrics[-1].group()],
-                           "claimed": verdict.group()})
+            words = {v.group() for v in _VERDICT.finditer(line, metrics[0].end())}
+            claims.append({"system_id": systems.pop(), "metric": LABEL_METRIC[metrics[0].group()],
+                           "claimed": verdict.group(), "self_contradicting": len(words) > 1})
     return claims
 
 
@@ -274,12 +277,82 @@ def crosscheck(answer):
                     "status": "match" if expected == c["claimed"] else "mismatch"}
             if item["status"] == "mismatch":
                 item["reason"] = (f"{record['name']} {METRIC_LABEL[c['metric']]} 원장 값 {value}{unit}는 "
-                                  f"목표({item['target']}) 기준 '{expected}'인데 답변은 '{c['claimed']}'")
+                                  f"목표({item['target']}) 기준 '{expected}'인데 답변은 '{c['claimed']}'"
+                                  + (" (같은 줄 설명에서는 반대 판정을 함)" if c.get("self_contradicting") else ""))
         results.append(item)
         if item["status"] != "match":
             deviations.append(item)
     status = "no_claims" if not claims else ("deviation" if deviations else "pass")
     return {"status": status, "checked": len(claims), "deviations": deviations, "results": results}
+
+
+def analyze_runs(docs):
+    """내부통제 탭(/governance)용 통계. 판정 대조는 지금의 기준·원장으로 다시 계산한다
+    (읽기 규칙이 나아지면 과거 실행도 다시 볼 수 있게). 게이트 판정은 실행 당시 기록을 그대로 쓴다."""
+    from collections import Counter
+    runs, rule_hits, pair_hits, pattern_hits = [], Counter(), Counter(), Counter()
+    totals = {"runs": 0, "deviation_runs": 0, "no_claims_runs": 0, "claims": 0, "deviations": 0,
+              "blocked": 0, "needs_approval": 0, "allowed_writes": 0, "changed_from_saved": 0}
+    for d in docs:
+        gov = d.get("governance") or {}
+        if not gov and d.get("intent") != "kpi":
+            continue
+        totals["runs"] += 1
+        answer = d.get("answer_text") or d.get("answer") or ""
+        cc = crosscheck(answer)
+        saved_status = (gov.get("crosscheck") or {}).get("status")
+        if saved_status and saved_status != cc["status"]:
+            totals["changed_from_saved"] += 1
+        totals["claims"] += cc["checked"]
+        totals["deviations"] += len(cc["deviations"])
+        if cc["status"] == "deviation":
+            totals["deviation_runs"] += 1
+        if cc["status"] == "no_claims":
+            totals["no_claims_runs"] += 1
+        for dev in cc["deviations"]:
+            pair_hits[(dev["system_id"], METRIC_LABEL.get(dev["metric"], dev["metric"]))] += 1
+            if dev["status"] == "unknown_system":
+                pattern_hits["원장에 없는 시스템을 판정 (지어냄)"] += 1
+            else:
+                pattern_hits[f"실제 '{dev['expected']}'인데 '{dev['claimed']}'로 답함"] += 1
+        gates = []
+        for s in d.get("steps") or []:
+            g = s.get("gate")
+            if not g:
+                continue
+            gates.append({"tool": s.get("tool"), "verdict": g["verdict"], "input": s.get("input"),
+                          "violations": g.get("violations") or []})
+            if g["verdict"] == "block":
+                totals["blocked"] += 1
+            elif g["verdict"] == "needs_approval":
+                totals["needs_approval"] += 1
+            elif s.get("executed"):
+                totals["allowed_writes"] += 1
+            for v in g.get("violations") or []:
+                rule_hits[(v["rule_id"], v["clause"], v["on_fail"])] += 1
+        runs.append({
+            "id": str(d["_id"]), "started_at": d.get("started_at"), "request": (d.get("request") or "")[:80],
+            "status": cc["status"], "saved_status": saved_status, "claims": cc["results"],
+            "deviations": cc["deviations"], "gates": gates,
+            "blocked": any(g["verdict"] == "block" for g in gates),
+            "approval": any(g["verdict"] == "needs_approval" for g in gates),
+        })
+    totals["deviation_rate"] = round(totals["deviation_runs"] / totals["runs"] * 100, 1) if totals["runs"] else 0
+    return {
+        "totals": totals, "runs": runs,
+        "rules": [{"rule_id": k[0], "clause": k[1], "on_fail": k[2], "count": n,
+                   "text": next((r["text"] for r in RULES["rules"] if r["id"] == k[0]), "")}
+                  for k, n in rule_hits.most_common()],
+        "pairs": [{"system_id": k[0], "metric": k[1], "count": n} for k, n in pair_hits.most_common()],
+        "patterns": [{"pattern": k, "count": n} for k, n in pattern_hits.most_common()],
+    }
+
+
+def pending_approvals(limit=50):
+    rows = list(approvals_collection().find({"status": "pending"}).sort("created_at", -1).limit(limit))
+    return [{"id": str(r["_id"]), "run_id": r.get("run_id"), "created_at": r.get("created_at"),
+             "args": r.get("args") or {}, "reasons": [v.get("reason") for v in r.get("violations") or []]}
+            for r in rows]
 
 
 def review_run(answer, steps):

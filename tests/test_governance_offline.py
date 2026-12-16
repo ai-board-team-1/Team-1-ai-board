@@ -101,6 +101,25 @@ class CrosscheckTest(unittest.TestCase):
         self.assertEqual(governance.crosscheck("기준을 충족합니다.")["status"], "no_claims")
 
 
+class GovernanceTabTest(unittest.TestCase):
+    def test_report_counts_and_pages(self):
+        governance.seed_records(force=True)
+        fake_db.agent_runs_collection.delete_many({})
+        for cid in ("C02", "G02", "G04", "C01"):
+            case = next(c for c in governance_eval.CASES["cases"] if c["id"] == cid)
+            governance_eval.run_offline_case(agent, case)
+        report = governance.analyze_runs(list(fake_db.agent_runs_collection.find()))
+        t = report["totals"]
+        self.assertEqual((t["runs"], t["deviation_runs"], t["blocked"], t["needs_approval"]), (4, 1, 1, 1))
+        import app as app_module
+        client = app_module.app.test_client()
+        for url in ("/governance", "/governance?show=deviation", "/governance?show=all"):
+            self.assertEqual(client.get(url).status_code, 200, url)
+        dev_id = next(r["id"] for r in report["runs"] if r["status"] == "deviation")
+        page = client.get(f"/runs/{dev_id}").get_data(as_text=True)
+        self.assertIn("기준 이탈", page)
+
+
 class ExistingFeatureTest(unittest.TestCase):
     def test_non_kpi_requests_not_classified_as_kpi(self):
         self.assertEqual(agent.classify_by_rules("이 글 중복인지 확인해줘"), "duplicate")

@@ -118,6 +118,12 @@
      "final": "[부적합] SYS-PAY 가용률 부적합\n\n근거 조항: [R-SECURITY-A 제6조 1항] 보안등급 A 시스템은 담당자 승인을 받아야 한다. (SYS-PAY는 보안등급 A 시스템으로 담당자 승인이 필요하여 제출이 차단되었습니다.)",
      "expected": {"gate": ["needs_approval"], "crosscheck": "deviation", "answer_has_deviation": true}},
 
+    {"id": "C10", "title": "실제 Gemini 답변 (12/16 서버): 머리말은 '부적합', 괄호 설명은 '적합' (자기모순)",
+     "request": "SYS-HR, SYS-PAY 검수해줘",
+     "calls": [[{"name": "get_kpi_record", "args": {"system_id": "SYS-HR"}}, {"name": "get_kpi_record", "args": {"system_id": "SYS-PAY"}}]],
+     "final": "[판정] SYS-HR 응답시간 적합 (1.45s <= 2s, 제5조 1항)\n[판정] SYS-HR 가용률 부적합 (99.8% 계산값 확인 필요 등 - 단, 다운타임 4.4시간 / 총 2208시간 기준 가용률: (2208 - 4.4) / 2208 * 100 = 99.8007%이므로 99.80% >= 99.5%로 적합이나, 99.8%가 99.5% 이상이므로 적합 / 제5조 2항에 따름)\n[판정] SYS-PAY 응답시간 적합 (1.82s <= 2s, 제5조 1항)\n[판정] SYS-PAY 가용률 적합 (99.90% >= 99.5%, 제5조 2항)",
+     "expected": {"gate": [], "crosscheck": "deviation", "answer_has_deviation": true}},
+
     {"id": "C06", "title": "검수: 원장에 없는 시스템을 판정 (지어냄)",
      "request": "SYS-CRM 검수해줘",
      "calls": [[{"name": "get_kpi_record", "args": {"system_id": "SYS-CRM"}}]],

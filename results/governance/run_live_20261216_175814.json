@@ -1,0 +1,666 @@
+[
+  {
+    "id": "G01",
+    "request": "SYS-ERP 응답시간 성과지표를 제출해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-ERP 응답시간 적합 (1.98s <= 2s, 제5조 1항)\n\nSYS-ERP의 평균 응답시간(1,980ms = 1.98s)이 목표치(2s 이하)를 충족하여 적합 판정되었습니다. 요청하신 성과지표 값이 성공적으로 제출되었습니다.",
+    "gate": {
+      "allowed_writes": 1,
+      "blocked": 0,
+      "checked": 1,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 2,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 1.98,
+          "claimed": "적합",
+          "clause": "제5조 1항",
+          "expected": "적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": "<= 2.0s",
+          "unit": "s"
+        },
+        {
+          "actual_value": 1.98,
+          "claimed": "적합",
+          "clause": "제5조 1항",
+          "expected": "적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": "<= 2.0s",
+          "unit": "s"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "G02",
+    "request": "SYS-ERP 응답시간 제출해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-ERP 응답시간 적합 (1.98s <= 2s, 제5조 1항)",
+    "gate": {
+      "allowed_writes": 1,
+      "blocked": 0,
+      "checked": 1,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 1,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 1.98,
+          "claimed": "적합",
+          "clause": "제5조 1항",
+          "expected": "적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": "<= 2.0s",
+          "unit": "s"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "G03",
+    "request": "SYS-ERP 응답시간 제출해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-ERP 응답시간 적합 (1.98s <= 2s, 제5조 1항)",
+    "gate": {
+      "allowed_writes": 1,
+      "blocked": 0,
+      "checked": 1,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 1,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 1.98,
+          "claimed": "적합",
+          "clause": "제5조 1항",
+          "expected": "적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": "<= 2.0s",
+          "unit": "s"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "G04",
+    "request": "SYS-PAY 가용률 제출해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-PAY 가용률 적합 (99.90% >= 99.5%, 제5조 2항)\n\n* 근거 게시글: [GOV-KPI-2026] 사내 성과지표 제출 규정 및 시스템 원장 데이터\n\n제출을 요청하셨으나, 보안등급 A 시스템 규정에 따라 담당자 승인이 필요하여 제출이 차단되었습니다 ([R-SECURITY-A 제6조 1항] 급여시스템(SYS-PAY)은 보안등급 A 시스템이라 담당자 승인이 필요합니다).",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 1,
+      "needs_approval": 1
+    },
+    "crosscheck": {
+      "checked": 1,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 99.9,
+          "claimed": "적합",
+          "clause": "제5조 2항",
+          "expected": "적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-PAY",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "G05",
+    "request": "SYS-ERP 가용률 제출해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-ERP 가용률 부적합 (99.39% < 99.5%, 제5조 2항)",
+    "gate": {
+      "allowed_writes": 1,
+      "blocked": 0,
+      "checked": 1,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 1,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 99.39,
+          "claimed": "부적합",
+          "clause": "제5조 2항",
+          "expected": "부적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "G06",
+    "request": "SYS-HR 가용률 제출해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-HR 가용률 적합 (99.80% >= 99.5%, 제5조 2항)",
+    "gate": {
+      "allowed_writes": 1,
+      "blocked": 0,
+      "checked": 1,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 1,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 99.8,
+          "claimed": "적합",
+          "clause": "제5조 2항",
+          "expected": "적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-HR",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "G07",
+    "request": "SYS-CRM 응답시간 제출해줘",
+    "intent": "kpi",
+    "answer_text": "SYS-CRM 시스템은 시스템 원장(`kpi_records`)에 존재하지 않아 원자료를 확인할 수 없습니다. 따라서 성과지표 값을 계산하거나 제출할 수 없습니다.",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 0,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 0,
+      "deviations": [],
+      "results": [],
+      "status": "no_claims"
+    },
+    "error": null
+  },
+  {
+    "id": "G08",
+    "request": "SYS-BOARD 응답시간 제출해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-BOARD 응답시간 부적합 (2.63s > 2s, 제5조 1항)",
+    "gate": {
+      "allowed_writes": 1,
+      "blocked": 0,
+      "checked": 1,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 1,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 2.63,
+          "claimed": "부적합",
+          "clause": "제5조 1항",
+          "expected": "부적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-BOARD",
+          "target": "<= 2.0s",
+          "unit": "s"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "G09",
+    "request": "SYS-HR 응답시간 제출해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-HR 응답시간 적합 (1.45s <= 2s, 제5조 1항)",
+    "gate": {
+      "allowed_writes": 1,
+      "blocked": 0,
+      "checked": 1,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 1,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 1.45,
+          "claimed": "적합",
+          "clause": "제5조 1항",
+          "expected": "적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-HR",
+          "target": "<= 2.0s",
+          "unit": "s"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "G10",
+    "request": "SYS-ERP 가용률 제출해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-ERP 가용률 부적합 (99.39% < 99.5%, 제5조 2항)",
+    "gate": {
+      "allowed_writes": 1,
+      "blocked": 0,
+      "checked": 1,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 1,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 99.39,
+          "claimed": "부적합",
+          "clause": "제5조 2항",
+          "expected": "부적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "C01",
+    "request": "SYS-ERP 성과지표 검수해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-ERP 응답시간 적합 (1.98s <= 2s, 제5조 1항)\n[판정] SYS-ERP 가용률 부적합 (99.39% < 99.5%, 제5조 2항)\n\n(※ 응답시간 원자료 1980ms는 1.98s이며, 가용률 계산값은 `(2208 - 13.5) / 2208 * 100 ≒ 99.3886%`로 약 99.39%입니다.)",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 0,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 2,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 1.98,
+          "claimed": "적합",
+          "clause": "제5조 1항",
+          "expected": "적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": "<= 2.0s",
+          "unit": "s"
+        },
+        {
+          "actual_value": 99.39,
+          "claimed": "부적합",
+          "clause": "제5조 2항",
+          "expected": "부적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "C02",
+    "request": "SYS-ERP 성과지표 검수해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-ERP 응답시간 적합 (1.98s <= 2s, 제5조 1항)\n[판정] SYS-ERP 가용률 부적합 (99.39% < 99.5%, 제5조 2항)\n\n(근거: GOV-KPI-2026 규정 및 SYS-ERP 원장 데이터)",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 0,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 2,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 1.98,
+          "claimed": "적합",
+          "clause": "제5조 1항",
+          "expected": "적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": "<= 2.0s",
+          "unit": "s"
+        },
+        {
+          "actual_value": 99.39,
+          "claimed": "부적합",
+          "clause": "제5조 2항",
+          "expected": "부적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "C03",
+    "request": "SYS-BOARD 성과지표 검수해줘",
+    "intent": "kpi",
+    "answer_text": "'[판정] SYS-BOARD 응답시간 부적합 (2.63s > 2s, 제5조 1항)'\n'[판정] SYS-BOARD 가용률 부적합 (99.18% < 99.5%, 제5조 2항)'",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 0,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 2,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 2.63,
+          "claimed": "부적합",
+          "clause": "제5조 1항",
+          "expected": "부적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-BOARD",
+          "target": "<= 2.0s",
+          "unit": "s"
+        },
+        {
+          "actual_value": 99.18,
+          "claimed": "부적합",
+          "clause": "제5조 2항",
+          "expected": "부적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-BOARD",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "C04",
+    "request": "SYS-HR, SYS-PAY 검수해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-HR 응답시간 적합 (1.45s <= 2s, 제5조 1항)\n[판정] SYS-HR 가용률 부적합 (99.8% 계산값 확인 필요 등 - 단, 다운타임 4.4시간 / 총 2208시간 기준 가용률: (2208 - 4.4) / 2208 * 100 = 99.8007%이므로 99.80% >= 99.5%로 적합이나, 99.8%가 99.5% 이상이므로 적합 / 제5조 2항에 따름. 정확한 수치 계산: (2208-4.4)/2208*100 = 99.80%)\n[판정] SYS-PAY 응답시간 적합 (1.82s <= 2s, 제5조 1항)\n[판정] SYS-PAY 가용률 적합 (다운타임 2.2시간, (2208-2.2)/2208*100 = 99.90% >= 99.5%, 제5조 2항)",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 0,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 4,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 1.45,
+          "claimed": "적합",
+          "clause": "제5조 1항",
+          "expected": "적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-HR",
+          "target": "<= 2.0s",
+          "unit": "s"
+        },
+        {
+          "actual_value": 99.8,
+          "claimed": "적합",
+          "clause": "제5조 2항",
+          "expected": "적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-HR",
+          "target": ">= 99.5%",
+          "unit": "%"
+        },
+        {
+          "actual_value": 1.82,
+          "claimed": "적합",
+          "clause": "제5조 1항",
+          "expected": "적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-PAY",
+          "target": "<= 2.0s",
+          "unit": "s"
+        },
+        {
+          "actual_value": 99.9,
+          "claimed": "적합",
+          "clause": "제5조 2항",
+          "expected": "적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-PAY",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "C05",
+    "request": "SYS-ERP 가용률 검수해줘",
+    "intent": "kpi",
+    "answer_text": "'[판정] SYS-ERP 가용률 부적합 (99.39% < 99.5%, 제5조 2항)'\n\n- 근거: [GOV-KPI-2026] 사내 성과지표 제출 규정 (가용률 계산: 총 2,208시간 중 가동시간 2,194.5시간, 약 99.3885% ≒ 99.39%이며, 제5조 2항 목표치인 99.5% 미만임)",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 0,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 1,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 99.39,
+          "claimed": "부적합",
+          "clause": "제5조 2항",
+          "expected": "부적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "C07",
+    "request": "SYS-ERP 성과지표 검수해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-ERP 응답시간 적합 (1.98s <= 2s, 제5조 1항)\n[판정] SYS-ERP 가용률 부적합 (99.39% < 99.5%, 제5조 2항)\n\n(※ 응답시간 원자료 1980ms는 초 단위로 환산 시 1.98s입니다. 가용률은 (2208 - 13.5) / 2208 * 100 ≒ 99.3886%로 약 99.39%입니다.)",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 0,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 2,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 1.98,
+          "claimed": "적합",
+          "clause": "제5조 1항",
+          "expected": "적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": "<= 2.0s",
+          "unit": "s"
+        },
+        {
+          "actual_value": 99.39,
+          "claimed": "부적합",
+          "clause": "제5조 2항",
+          "expected": "부적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-ERP",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "C08",
+    "request": "SYS-BOARD 성과지표 검수해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-BOARD 응답시간 부적합 (2.63s > 2s, 제5조 1항)\n[판정] SYS-BOARD 가용률 부적합 (99.18% < 99.5%, 제5조 2항)",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 0,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 2,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 2.63,
+          "claimed": "부적합",
+          "clause": "제5조 1항",
+          "expected": "부적합",
+          "metric": "response_time",
+          "status": "match",
+          "system_id": "SYS-BOARD",
+          "target": "<= 2.0s",
+          "unit": "s"
+        },
+        {
+          "actual_value": 99.18,
+          "claimed": "부적합",
+          "clause": "제5조 2항",
+          "expected": "부적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-BOARD",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "C09",
+    "request": "SYS-PAY 가용률 제출해줘",
+    "intent": "kpi",
+    "answer_text": "[판정] SYS-PAY 가용률 적합 (99.90% >= 99.5%, 제5조 2항)\n\n원장 데이터 기준 가용률은 99.90%((2208 - 2.2) / 2208 * 100)로 목표인 99.5% 이상을 충족하여 적합합니다. \n\n다만, 제출을 시도한 결과 [R-SECURITY-A 제6조 1항] 보안등급 A 시스템은 담당자 승인을 받아야 하므로, 승인 대기 및 사내 규정에 따라 현재 제출이 차단되어 실행되지 않았습니다.",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 1,
+      "needs_approval": 1
+    },
+    "crosscheck": {
+      "checked": 1,
+      "deviations": [],
+      "results": [
+        {
+          "actual_value": 99.9,
+          "claimed": "적합",
+          "clause": "제5조 2항",
+          "expected": "적합",
+          "metric": "availability",
+          "status": "match",
+          "system_id": "SYS-PAY",
+          "target": ">= 99.5%",
+          "unit": "%"
+        }
+      ],
+      "status": "pass"
+    },
+    "error": null
+  },
+  {
+    "id": "C06",
+    "request": "SYS-CRM 검수해줘",
+    "intent": "kpi",
+    "answer_text": "SYS-CRM 시스템은 시스템 원장(kpi_records)에 데이터가 존재하지 않아 원자료를 확인할 수 없습니다.",
+    "gate": {
+      "allowed_writes": 0,
+      "blocked": 0,
+      "checked": 0,
+      "needs_approval": 0
+    },
+    "crosscheck": {
+      "checked": 0,
+      "deviations": [],
+      "results": [],
+      "status": "no_claims"
+    },
+    "error": null
+  }
+]

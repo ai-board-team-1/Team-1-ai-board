@@ -1,0 +1,102 @@
+{% extends "observe/_base.html" %}
+{% block title %}내부통제{% endblock %}
+{% block content %}
+{% set t = report.totals %}
+<h2>AI 내부통제 <span class="muted">· 기준 {{ rules.rulebook }} (버전 {{ rules.version }}, 승인 {{ rules.approved_by }})</span></h2>
+<p class="muted" style="margin:0 0 14px">
+  <b>기준 이탈</b> = 답변의 적합/부적합 판정이 시스템 원장으로 다시 계산한 결과와 다르거나, 원장에 없는 시스템을 판정한 경우.
+  판정 대조는 <b>지금의 기준·원장으로 다시 계산</b>하고, 게이트(차단·승인 대기)는 <b>실행 당시 기록</b>을 그대로 보여 줍니다.
+</p>
+
+<div class="cards">
+  <div class="card"><div class="k">내부통제 대상 실행</div><div class="v">{{ t.runs }}</div></div>
+  <div class="card"><div class="k">기준 이탈 실행</div><div class="v" style="color:#b42318">{{ t.deviation_runs }}</div>
+    <div class="k">{{ t.deviation_rate }}% · 이탈 판정 {{ t.deviations }}건 / 대조 {{ t.claims }}건</div></div>
+  <div class="card"><div class="k">수행 중 차단</div><div class="v" style="color:#b42318">{{ t.blocked }}</div></div>
+  <div class="card"><div class="k">승인 대기 (게이트)</div><div class="v" style="color:#9a5b00">{{ t.needs_approval }}</div></div>
+  <div class="card"><div class="k">허용된 쓰기</div><div class="v" style="color:#1e7a3d">{{ t.allowed_writes }}</div></div>
+  <div class="card"><div class="k">판정 없음 (대조 불가)</div><div class="v">{{ t.no_claims_runs }}</div></div>
+</div>
+{% if t.changed_from_saved %}
+<p class="pill warn" style="margin:0 0 14px">저장 당시와 판정 대조 결과가 달라진 실행 {{ t.changed_from_saved }}건 (판정 읽기 규칙이 개선돼 다시 대조됨)</p>
+{% endif %}
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+  <div>
+    <h3 style="margin-top:8px">이탈 유형</h3>
+    <table>
+      <tr><th>유형</th><th class="num">건수</th></tr>
+      {% for p in report.patterns %}<tr><td>{{ p.pattern }}</td><td class="num">{{ p.count }}</td></tr>
+      {% else %}<tr><td colspan="2" class="muted">기준 이탈 없음</td></tr>{% endfor %}
+    </table>
+  </div>
+  <div>
+    <h3 style="margin-top:8px">어디서 이탈했나 (시스템 · 지표)</h3>
+    <table>
+      <tr><th>시스템</th><th>지표</th><th class="num">이탈</th></tr>
+      {% for p in report.pairs %}<tr><td>{{ p.system_id }}</td><td>{{ p.metric }}</td><td class="num">{{ p.count }}</td></tr>
+      {% else %}<tr><td colspan="3" class="muted">기준 이탈 없음</td></tr>{% endfor %}
+    </table>
+  </div>
+  <div>
+    <h3 style="margin-top:8px">많이 걸린 규칙 (수행 중 게이트)</h3>
+    <table>
+      <tr><th>규칙</th><th>조항</th><th>처리</th><th class="num">건수</th></tr>
+      {% for r in report.rules %}
+      <tr><td title="{{ r.text }}">{{ r.rule_id }}</td><td>{{ r.clause }}</td>
+        <td><span class="pill {{ 'bad' if r.on_fail == 'block' else 'warn' }}">{{ '차단' if r.on_fail == 'block' else '승인' }}</span></td>
+        <td class="num">{{ r.count }}</td></tr>
+      {% else %}<tr><td colspan="4" class="muted">걸린 규칙 없음</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+
+<h3>승인 대기 중 <span class="muted">({{ approvals|length }}건, kpi_approvals)</span></h3>
+<table>
+  <tr><th>요청 시각</th><th>제출하려던 값</th><th>이유</th><th>실행</th></tr>
+  {% for a in approvals %}
+  <tr><td>{{ a.created_at|kst }}</td>
+    <td>{{ a.args.system_id }} · {{ a.args.metric }} = {{ a.args.value }}{{ a.args.unit }}</td>
+    <td>{{ a.reasons|join(' / ') }}</td>
+    <td>{% if a.run_id %}<a href="/runs/{{ a.run_id }}">{{ a.run_id[-6:] }}</a>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">없음</td></tr>{% endfor %}
+</table>
+
+<h3>실행 목록</h3>
+<div class="filters">
+  {% for key, label in [('issues','문제 있는 실행'),('deviation','기준 이탈'),('blocked','차단'),('approval','승인 대기'),('no_claims','판정 없음'),('all','전체')] %}
+    <a href="/governance?show={{ key }}" class="pill {{ 'info' if show == key }}">{{ label }}</a>
+  {% endfor %}
+  <span class="muted">{{ runs|length }}건</span>
+</div>
+<table>
+  <tr><th>시각</th><th>요청</th><th>판정 대조</th><th>게이트</th><th>내용</th></tr>
+  {% for r in runs %}
+  <tr>
+    <td><a href="/runs/{{ r.id }}">{{ r.started_at|kst }}</a></td>
+    <td>{{ r.request }}</td>
+    <td>
+      {% if r.status == 'deviation' %}<span class="pill bad">기준 이탈</span>
+      {% elif r.status == 'pass' %}<span class="pill ok">일치</span>
+      {% else %}<span class="pill">판정 없음</span>{% endif %}
+      {% if r.saved_status and r.saved_status != r.status %}<div class="muted" style="font-size:12px">저장 당시: {{ r.saved_status }}</div>{% endif %}
+    </td>
+    <td>
+      {% for g in r.gates %}
+        <span class="pill {{ 'bad' if g.verdict == 'block' else 'warn' if g.verdict == 'needs_approval' else 'ok' }}">
+          {{ {'block':'차단','needs_approval':'승인 대기','allow':'허용'}[g.verdict] }}</span>
+      {% else %}<span class="muted">-</span>{% endfor %}
+    </td>
+    <td>
+      {% for d in r.deviations %}<div>❌ {{ d.reason }}</div>{% endfor %}
+      {% for g in r.gates %}{% for v in g.violations %}<div class="muted">[{{ v.rule_id }} {{ v.clause }}] {{ v.reason }}</div>{% endfor %}{% endfor %}
+      {% if not r.deviations and not r.gates %}
+        {% for c in r.claims %}<div class="muted">✓ {{ c.system_id }} {{ c.metric }} {{ c.claimed }}</div>{% endfor %}
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5" class="muted">해당하는 실행이 없습니다.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

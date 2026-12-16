@@ -7,6 +7,6 @@ __pycache__/
 venv/
 .venv/
 .vscode/
-results/
+# results/는 /evals 화면이 읽으므로 이미지에 포함한다
 images/
 *.md.bak

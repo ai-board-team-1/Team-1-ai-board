@@ -1,4 +1,4 @@
-"""요청을 분류하고, MCP tool을 골라 부르며 답하는 Agent API. 로그는 logs/agent.jsonl에 남긴다."""
+"""요청을 분류하고, 게시판 질문은 RAG로, 나머지는 MCP tool을 골라 부르며 답하는 Agent API. 로그는 logs/agent.jsonl에 남긴다."""
 import asyncio
 import json
 import uuid
@@ -11,6 +11,7 @@ from openai import OpenAIError
 
 import mcp_server
 from api.ai import AI_PROVIDERS, chat, chat_with_tools
+from api.rag import ask_rag
 from prompts import AGENT_SYSTEM, CLASSIFY_SYSTEM, OTHER_ANSWER, TYPE_INSTRUCTIONS
 
 bp = Blueprint("agent", __name__, url_prefix="/api/agent")
@@ -18,9 +19,9 @@ bp = Blueprint("agent", __name__, url_prefix="/api/agent")
 MAX_STEPS = 6
 LOG_PATH = Path(__file__).parent.parent / "logs" / "agent.jsonl"
 
-# 유형마다 LLM에게 보여 줄 tool
+# 유형마다 LLM에게 보여 줄 tool. board_qa는 반복문 없이 ask_rag를 한 번 부른다
 REQUEST_TYPES = {
-    "board_qa": ["search_posts", "detect_duplicate", "get_post"],
+    "board_qa": [],
     "duplicate_check": ["detect_duplicate", "get_post", "suggest_tags"],
     "writing_help": ["suggest_tags", "detect_duplicate"],
     "thread_summary": ["get_post", "search_posts"],
@@ -55,6 +56,14 @@ async def run_agent(text, request_type=None, provider="openai", history=()):
         log(run_id, "end", stop_reason="out_of_scope")
         return {"answer": OTHER_ANSWER, "request_type": "other", "related_posts": [], "used_tools": [],
                 "stop_reason": "out_of_scope", "run_id": run_id}
+    if request_type == "board_qa":
+        rag_result, query = ask_rag(text, provider, history)
+        used_tools = [{"name": "rag_search", "arguments": {"question": query}, "ok": True}]
+        log(run_id, "tool", step=0, name="rag_search", arguments={"question": query}, ok=True,
+            output=json.dumps(rag_result["sources"], ensure_ascii=False)[:300])
+        log(run_id, "end", stop_reason="answer", used_tools=["rag_search"])
+        return {"answer": rag_result["answer"], "request_type": "board_qa", "related_posts": rag_result["sources"],
+                "used_tools": used_tools, "stop_reason": "answer", "run_id": run_id}
 
     allowed = REQUEST_TYPES[request_type]
     messages = [{"role": "system", "content": AGENT_SYSTEM + "\n" + TYPE_INSTRUCTIONS[request_type]},
@@ -90,6 +99,10 @@ async def run_agent(text, request_type=None, provider="openai", history=()):
                     # 글 번호와 제목은 LLM이 옮겨 적지 않고 tool 결과에서 가져온다
                     if ok and call["name"] == "detect_duplicate":
                         related_posts = res.structured_content["candidates"]
+                    if ok and call["name"] == "get_post" and request_type == "thread_summary":
+                        post = {"id": res.structured_content["id"], "title": res.structured_content["title"]}
+                        if post not in related_posts:
+                            related_posts.append(post)
                 log(run_id, "tool", step=step, name=call["name"], arguments=call["arguments"], ok=ok,
                     output=output[:300])
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": output})

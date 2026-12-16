@@ -41,17 +41,23 @@ def ask():
     ):
         return jsonify(error="history 형식이 틀렸습니다"), 400
 
+    try:
+        result, _ = ask_rag(question, provider, history)
+    except OpenAIError:
+        return jsonify(error="AI 응답을 받지 못했습니다"), 502
+    return jsonify(result)
+
+
+def ask_rag(question, provider="openai", history=()):
+    """검색한 조각을 근거로 한 번 답한다. Agent의 board_qa도 이 함수를 쓴다. (답, 검색어)를 돌려준다."""
     # 이어지는 질문("그 글 댓글은?")도 검색되도록 직전 사용자 질문을 붙인다
     prev = next((m["content"] for m in reversed(history) if m["role"] == "user"), "")
-    hits = rag.retrieve((prev + "\n" + question).strip())
+    query = (prev + "\n" + question).strip()
+    hits = rag.retrieve(query)
     recent = [{"role": m["role"], "content": m["content"]} for m in history[-6:]]
     if not hits:
         messages = [{"role": "system", "content": NO_HIT_SYSTEM}] + recent + [{"role": "user", "content": question}]
-        try:
-            answer = chat(messages, provider)
-        except OpenAIError:
-            return jsonify(error="AI 응답을 받지 못했습니다"), 502
-        return jsonify(answer=answer, sources=[], grounded=False)
+        return {"answer": chat(messages, provider), "sources": [], "grounded": False}, query
 
     ids = list(dict.fromkeys(h["post_id"] for h in hits))
     titles = {p["_id"]: p["title"] for p in db.posts.find({"_id": {"$in": ids}}, {"title": 1})}
@@ -61,18 +67,15 @@ def ask():
         + recent
         + [{"role": "user", "content": context + "\n\n질문: " + question}]
     )
-    try:
-        content = chat(messages, provider, json_mode=True)
-    except OpenAIError:
-        return jsonify(error="AI 응답을 받지 못했습니다"), 502
+    content = chat(messages, provider, json_mode=True)
 
     try:
         result = json.loads(content)
     except (TypeError, json.JSONDecodeError):
         result = None
     if not isinstance(result, dict) or not isinstance(result.get("answer"), str):
-        return jsonify(answer=content, sources=[], grounded=False)
+        return {"answer": content, "sources": [], "grounded": False}, query
 
     used = set(result.get("used_ids") or [])
     sources = [{"id": i, "title": titles[i]} for i in ids if i in used]
-    return jsonify(answer=result["answer"], sources=sources, grounded=bool(sources))
+    return {"answer": result["answer"], "sources": sources, "grounded": bool(sources)}, query

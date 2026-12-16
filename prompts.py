@@ -18,7 +18,7 @@ CLASSIFY_SYSTEM = """사용자 요청을 아래 유형 중 하나로 분류하�
 board_qa: 게시판 글에서 답이나 관련 글을 찾는 질문
 duplicate_check: 이 질문이나 글을 새 글로 올려도 되는지, 비슷한 글이 있는지 확인
 writing_help: 초안의 제목이나 태그 추천
-thread_summary: 특정 글의 본문과 댓글 흐름 정리
+thread_summary: 글 번호나 제목으로 가리킨 특정 글의 본문·댓글을 보여 주거나 흐름 정리
 other: 게시판과 관계없는 요청
 반드시 JSON 하나로만 답하라: {"type": "유형"}"""
 
@@ -29,8 +29,6 @@ tool 결과가 "오류:"로 시작하면 그 이유를 보고 다른 방법을 �
 tool이 더 필요 없으면 아래 형식의 JSON 하나로만 최종 답을 하라."""
 
 TYPE_INSTRUCTIONS = {
-    "board_qa": 'search_posts나 detect_duplicate로 관련 글을 찾고, 필요하면 get_post로 읽어라. '
-                '형식: {"answer": "답변. 참고한 글 번호와 제목을 함께 적는다"}',
     "duplicate_check": 'detect_duplicate로 비슷한 글을 찾고, 점수가 높은 글은 get_post로 읽어 정말 같은 질문인지 판단하라. '
                        '낱말이 달라도 묻는 내용이 같으면 중복이다. 기존 글의 답이나 댓글로 해결되는 질문이면 comment를 권한다. '
                        'suggest_tags로 태그 후보를 받아라. '

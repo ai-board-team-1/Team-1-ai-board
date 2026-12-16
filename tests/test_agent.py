@@ -106,3 +106,26 @@ def test_history_reaches_classify_and_loop(board_db, monkeypatch):
 def test_bad_history_is_400():
     res = app.test_client().post("/api/agent/run", json={"request": "q", "history": [{"role": "system", "content": "x"}]})
     assert res.status_code == 400
+
+
+def test_board_qa_uses_rag_once(monkeypatch, agent_log):
+    calls = []
+
+    def fake_ask_rag(question, provider="openai", history=()):
+        calls.append(question)
+        return {"answer": "근거 답", "sources": [{"id": 18, "title": "t"}], "grounded": True}, question
+
+    monkeypatch.setattr(agent, "ask_rag", fake_ask_rag)
+    received = make_fake_llm(monkeypatch, [])
+    result = run("문맥 교환 비용은?", "board_qa")
+    assert calls == ["문맥 교환 비용은?"] and received == []
+    assert result["answer"] == "근거 답"
+    assert result["related_posts"] == [{"id": 18, "title": "t"}]
+    assert result["used_tools"] == [{"name": "rag_search", "arguments": {"question": "문맥 교환 비용은?"}, "ok": True}]
+    events = [json.loads(line)["event"] for line in agent_log.read_text(encoding="utf-8").splitlines()]
+    assert events == ["start", "classified", "tool", "end"]
+
+
+def test_thread_summary_links_read_post(board_db, monkeypatch):
+    make_fake_llm(monkeypatch, [call("get_post", {"post_id": 1}), answer("요약")])
+    assert run()["related_posts"] == [{"id": 1, "title": "첫 글"}]

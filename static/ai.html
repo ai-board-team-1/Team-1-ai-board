@@ -65,7 +65,8 @@ document.getElementById("ask-form").onsubmit = async e => {
     li.append(a);
     refs.append(li);
   }
-  history.push({role: "user", content: question}, {role: "assistant", content: data.answer});
+  const refsLine = data.related_posts.length ? "\n참고 게시글: " + data.related_posts.map(p => "#" + p.id + " " + p.title).join(", ") : "";
+  history.push({role: "user", content: question}, {role: "assistant", content: data.answer + refsLine});
 };
 </script>
 </body>

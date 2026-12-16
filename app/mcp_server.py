@@ -29,7 +29,8 @@ mcp = MCPServer(
     "jungle-board",
     instructions=(
         "크래프톤 정글 생활을 다루는 게시판입니다. "
-        "글을 찾을 때는 search_posts, 글 전체와 댓글을 읽을 때는 get_post, "
+        "글자, 태그, 기간으로 글을 찾을 때는 search_posts, 궁금한 내용을 뜻으로 찾을 때는 semantic_search, "
+        "글 전체와 댓글을 읽을 때는 get_post, "
         "댓글이 많은 글의 결론만 알고 싶을 때는 summarize_thread, "
         "새 글을 쓰기 전에 비슷한 글이 있는지 볼 때는 detect_duplicate를 쓰세요."
     ),
@@ -90,8 +91,35 @@ def search_posts(
 
 
 @mcp.tool(annotations=READ_ONLY)
+def semantic_search(
+    question: Annotated[str, Field(min_length=1, description="찾고 싶은 내용을 쓴 질문. 예: 코칭실은 어떻게 예약해?")],
+    count: Annotated[int, Field(ge=1, le=10, description="돌려받을 최대 결과 개수")] = 5,
+) -> dict:
+    """질문과 뜻이 가까운 게시글을 찾아 본문과 댓글까지 돌려줍니다. 같은 단어가 없어도 찾습니다.
+
+    distance는 0에 가까울수록 비슷합니다. 관련 글이 없어도 항상 결과가 나오니,
+    document를 읽고 질문과 관련 있는지 판단하세요. 관련 글이 없으면 찾지 못했다고 답하세요.
+    """
+    started = time.perf_counter()
+    if not question.strip():
+        raise ToolError("question에 공백이 아닌 글자를 넣어 주세요.")
+    try:
+        # 웹 채팅의 기본 설정처럼 질문을 고치지 않고 검색합니다. 검색어는 모델이 바꿔서 다시 부를 수 있습니다.
+        chunks, _ = ai.find_chunks(question.strip(), count, rewrite=False, strip=False)
+    except Exception as error:
+        # Gemini 임베딩 호출이나 Chroma 검색 실패입니다. 자세한 내용은 서버 로그에만 남깁니다.
+        log.exception("semantic_search 검색 실패")
+        raise ToolError("지금은 뜻으로 검색할 수 없습니다. 잠시 후 다시 시도하거나 search_posts로 찾으세요.") from error
+    log_call("semantic_search", started, question=question[:30], found=len(chunks))
+    return {
+        "count": len(chunks),
+        "results": [{**chunk, "distance": round(chunk["distance"], 3)} for chunk in chunks],
+    }
+
+
+@mcp.tool(annotations=READ_ONLY)
 def get_post(
-    post_id: Annotated[str, Field(description="search_posts나 detect_duplicate 결과에 있는 post_id (24자리)")],
+    post_id: Annotated[str, Field(description="search_posts, semantic_search, detect_duplicate 결과에 있는 post_id (24자리)")],
 ) -> dict:
     """게시글 ID로 글의 본문 전체와 댓글을 돌려줍니다. 댓글은 먼저 쓴 것부터 옵니다."""
     started = time.perf_counter()
@@ -103,7 +131,7 @@ def get_post(
 
 @mcp.tool(annotations=READ_ONLY)
 def summarize_thread(
-    post_id: Annotated[str, Field(description="search_posts나 detect_duplicate 결과에 있는 post_id (24자리)")],
+    post_id: Annotated[str, Field(description="search_posts, semantic_search, detect_duplicate 결과에 있는 post_id (24자리)")],
 ) -> dict:
     """글과 댓글 전체를 읽고 요약, 핵심 정보, 아직 풀리지 않은 질문을 돌려줍니다.
 

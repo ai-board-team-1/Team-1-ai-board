@@ -29,6 +29,8 @@ RAG 봇을 에이전트로 진화시켜 더 다양한 기능을 제공하게 해
 
 ## RAG 희소 검색어 이슈 해결
 
+> 질문 : 크래프톤 정글 밥 어때? (tok-k = 5)
+
 <img width="700px" src="https://velog.velcdn.com/images/iamodh/post/ee1f7bef-fecd-42c0-b94f-9cba1158e392/image.png"/>
 
 - 기존 RAG에서 query rewrite 또는 검색어 제외 방법을 고민했었음.

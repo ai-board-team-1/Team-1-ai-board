@@ -2,8 +2,8 @@ import json
 import re
 
 from dotenv import load_dotenv
-from google import genai
 
+from services.gemini import make_client
 from services.rag import search_posts
 
 load_dotenv()  # .env 파일의 GEMINI_API_KEY를 환경 변수로 읽어 옵니다.
@@ -88,7 +88,7 @@ def build_thread_text(post):
 def summarize_thread(post):
     # 글과 댓글을 Gemini에 보내 {"summary", "key_points", "open_questions"}를 받습니다.
     # 같은 글은 매번 비슷하게 요약되도록 temperature를 낮춥니다.
-    client = genai.Client(http_options={"timeout": 30_000})
+    client = make_client(30_000)
     result = client.interactions.create(
         model=MODEL,
         system_instruction=SUMMARY_INSTRUCTION,
@@ -110,7 +110,7 @@ def build_prompt(question, chunks):
 
 def rewrite_query(question):
     # 질문을 검색어 한 줄로 바꿉니다. 매번 같은 검색어가 나오도록 temperature를 0으로 둡니다.
-    client = genai.Client(http_options={"timeout": 30_000})
+    client = make_client(30_000)
     result = client.interactions.create(
         model=MODEL,
         system_instruction=REWRITE_INSTRUCTION,
@@ -139,7 +139,7 @@ def find_chunks(question, count, rewrite, strip):
 
 def generate_answer(question, chunks):
     # 청크와 질문을 Gemini에 보내 {"answer": 답변, "sources": [참고한 청크 번호]}를 받습니다.
-    client = genai.Client(http_options={"timeout": 30_000})  # 최대 30초 기다립니다. 키는 환경 변수에서 찾습니다.
+    client = make_client(30_000)  # 최대 30초 기다립니다.
     result = client.interactions.create(
         model=MODEL,
         system_instruction=INSTRUCTION,

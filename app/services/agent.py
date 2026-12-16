@@ -7,10 +7,10 @@ import time
 from datetime import date, datetime, timezone
 
 from dotenv import load_dotenv
-from google import genai
 
 from db import db
 from services import mcp_client
+from services.gemini import make_client
 
 load_dotenv()  # .env 파일의 GEMINI_API_KEY를 환경 변수로 읽어 옵니다.
 log = logging.getLogger("board-agent")
@@ -68,7 +68,7 @@ def to_gemini_tool(tool):
 
 def ask_gemini(history, record, tools=None, use_format=True):
     # store=False라 Gemini가 대화를 기억하지 않으므로 매번 history 전체를 보냅니다.
-    client = genai.Client(http_options={"timeout": 20_000})  # 최대 20초 기다립니다. 넘으면 SDK가 다시 시도합니다.
+    client = make_client(20_000)  # 최대 20초 기다립니다. 넘으면 SDK가 다시 시도합니다.
     options = {}
     if tools:
         options["tools"] = tools
@@ -84,7 +84,7 @@ def ask_gemini(history, record, tools=None, use_format=True):
             **options,
         )
     finally:
-        # 느리거나 실패한 호출도 남깁니다. SDK가 429나 서버 오류를 스스로 재시도한 시간도 들어 있습니다.
+        # 느리거나 실패한 호출도 남깁니다. SDK가 시간 초과나 서버 오류를 스스로 재시도한 시간도 들어 있습니다.
         record["gemini_ms"].append(round((time.perf_counter() - started) * 1000))
 
 

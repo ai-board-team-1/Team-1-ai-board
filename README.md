@@ -2,82 +2,85 @@
 
 크래프톤 정글 개인 과제: Flask + Gemini로 게시판에 RAG, MCP, Agent 기능을 붙이는 프로젝트입니다.
 
-## 전체 구조 한눈에
+## 핵심 개념
 
-### 요청할 때마다 도는 흐름
+- **RAG**: 질문의 의미를 임베딩으로 바꿔 문서 조각과 비슷한 것을 찾고, 그 근거를 넣어 답한다. 검색과 답변을 나눠서 본다. 검색은 `search.py`가 맡고, 답변은 근거를 프롬프트에 넣어 만든다.
+- **Agent**: LLM이 매번 다음 도구 호출과 종료를 고른다. 정해진 순서가 아니라 반복 루프다. 최대 반복, 같은 호출 중복 차단, 실패 기록이 안전장치다.
+- **Tool**: 에이전트가 호출하는 기능. 여기서는 게시판 검색·조회·요약·태그·중복 확인이다. MCP는 도구를 표준 방식으로 노출하는 규격이고, 이 프로젝트의 Agent 루프는 같은 프로세스 안에서 `mcp_tools.py` 함수를 직접 호출한다. MCP client/server 왕복은 없다.
+- **실행 기록**: 실행마다 요청, 도구 호출, 성공/실패, 근거, 시간/토큰을 남긴다. 나중에 실행 후 점검의 재료가 된다.
+- **조용한 실패 탐지**: 에러 없이 못 맞춘 실행을 찾는 것. 예를 들어 검색 없이 답함, 근거는 찾았는데 인용이 없음, 검색 결과가 약한데 답함, 실패한 도구가 있는 채로 답함. 사용자 좌절은 직접 피드백이 없으면 “재질문 가능성”처럼 낮은 확신으로만 표시한다.
 
-왼쪽 화면에서 오른쪽 저장소로 요청이 흘러간다. 실선은 실제 호출, 점선은 같은 함수를 다른 곳에서 재사용한다는 뜻이다.
+## 전체 구조
+
+요청이 화면 → Flask → 처리 방식 → LLM/도구 → MongoDB로 흐르는 기본 경로다. 끝난 뒤 기록은 실시간 요청에 끼어들지 않고, 읽기 전용으로 점검·알림에 쓰인다.
 
 ```mermaid
-flowchart LR
-    subgraph UI["① 화면 (브라우저)"]
+flowchart TB
+    subgraph UI["① 화면"]
         U1["게시판 목록·상세·글쓰기"]
         U2["AI 도우미 질문창"]
-        U3["글쓰기 화면의<br/>'AI로 점검' 버튼"]
+        U3["글쓰기 화면의 'AI로 점검' 버튼"]
     end
-    subgraph API["② Flask 라우트 (app.py)"]
+
+    subgraph API["② Flask 라우트"]
         A1["/api/posts<br/>조회·작성·삭제·댓글"]
         A2["/api/rag/ask"]
         A3["/api/agent/run"]
         A4["/api/agent/check-draft"]
     end
-    subgraph LOGIC["③ 처리 방식"]
-        RAG["<b>RAG</b><br/>검색 → rerank → 점수 확인 → 답변<br/>코드가 정한 순서로 한 번"]
-        AG["<b>Agent</b> · run_agent<br/>요청 분류 → tool 선택 반복<br/>LLM이 다음 행동을 고름 · 최대 5번"]
-        CD["<b>AI로 점검</b> · check_draft<br/>중복 → 비슷한 글 → 상세 → 태그 → 판단<br/>코드가 정한 순서"]
+
+    subgraph CORE["③ 요청 처리 — 다음 단계를 누가 정하나"]
+        RAGQA["RAG 질의응답<br/>검색 → 점수 확인 → 답변<br/>순서: 코드 · 한 번"]
+        AG["Agent<br/>요청 분류 → tool 선택 반복<br/>순서: LLM · 최대 5회"]
+        CD["AI로 점검<br/>중복 → 비슷한 글 → 상세 → 태그 → 판단<br/>순서: 코드"]
     end
-    LLM(["Gemini (LLM)"])
-    subgraph TOOLS["④ tool (mcp_tools.py)"]
-        T["search_posts · get_post · rag_search<br/>suggest_tags · detect_duplicate<br/>summarize_thread"]
+
+    LLM["Gemini<br/>답변 생성 · tool 선택 · 판단"]
+
+    subgraph TOOLS["④ tool"]
+        RS["rag_search<br/>RAG 검색 부분만"]
+        T["search_posts · get_post<br/>suggest_tags · detect_duplicate<br/>summarize_thread"]
         MS["mcp_server.py<br/>외부 MCP 클라이언트용 공개"]
     end
-    DB[("⑤ MongoDB<br/>posts · chunks<br/>agent_runs · tool_logs")]
 
-    U1 -->|글 조회·작성| A1
-    U2 -->|질문| A2
-    U2 -->|질문| A3
-    U3 -->|제목·본문| A4
-    A2 --> RAG
+    SE["RAG 검색 엔진 (search.py)<br/>임베딩 → 코사인 유사도 → top-k<br/>여러 기능이 같은 함수를 씀"]
+    DB[("⑤ MongoDB<br/>posts · chunks<br/>agent_runs · tool_logs")]
+    AFTER["⑥ 끝난 뒤 — 기록을 읽기만 함<br/>실행 점검/의심 실행 찾기 → 선택적 관찰·알림"]
+    ALERT["알림/리뷰 (선택)"]
+
+    U1 --> A1
+    U2 --> A2
+    U2 --> A3
+    U3 --> A4
+    A2 --> RAGQA
     A3 --> AG
     A4 --> CD
-    RAG -->|근거 넣고 답변 요청| LLM
-    AG <-->|"tool 목록 ↔ tool 선택·최종 답변"| LLM
-    CD -->|중복·제목 판단| LLM
-    AG -->|tool 호출| T
-    CD -->|tool 호출| T
-    T -.->|같은 함수| MS
-    A1 -->|읽기·쓰기| DB
-    RAG -->|벡터 검색| DB
-    T -->|조회·검색| DB
-    AG -->|실행 기록 저장| DB
-    CD -->|실행 기록 저장| DB
+
+    RAGQA -->|"검색"| SE
+    RAGQA -->|"근거 넣고 답변"| LLM
+    CD -->|"판단"| LLM
+    AG <-->|"tool 목록 ↔ 선택/최종 답변"| LLM
+
+    AG -->|"tool 호출"| RS
+    AG -->|"tool 호출"| T
+    CD -->|"tool 호출"| RS
+    CD -->|"tool 호출"| T
+
+    RS -->|"같은 검색 함수"| SE
+    T -.->|"같은 함수"| MS
+    SE -->|"chunks 읽기"| DB
+    T -->|"조회·검색"| DB
+    A1 -->|"읽기·쓰기"| DB
+    AG -->|"실행 기록"| DB
+    CD -->|"실행 기록"| DB
+
+    AG -.->|"종료 시"| AFTER
+    CD -.->|"종료 시"| AFTER
+    DB -->|"기록 읽기"| AFTER
+    AFTER -.-> ALERT
 ```
 
-### 끝난 뒤 들여다보는 흐름
-
-Agent가 끝나면 기록이 MongoDB와 관측 도구에 남는다. 이쪽 도구들은 실행에 끼어들지 않고, 남은 기록을 읽기만 한다.
-
-```mermaid
-flowchart LR
-    AG["Agent 실행<br/>(run_agent)"]
-    LLM(["Gemini 호출"])
-    DB[("MongoDB<br/>agent_runs · tool_logs")]
-    subgraph AFTER["⑥ 끝난 뒤 들여다보기 — 실시간 흐름에 끼어들지 않음"]
-        LF["Langfuse<br/>Agent 실행 trace"]
-        PX["Phoenix<br/>LLM·임베딩 호출 trace"]
-        RC["run_checks.py<br/>의심스러운 실행 골라내기"]
-        AU["audit_runs.py<br/>터미널로 전체 훑기"]
-        RU["/runs 화면<br/>하나씩 ⚠️ 표시"]
-        RD["Raindrop<br/>조용한 실패 알림 (연동 예정)"]
-    end
-    AG -.->|trace| LF
-    LLM -.->|trace| PX
-    AG -.->|이벤트 전송 예정| RD
-    AG -->|실행 기록 저장| DB
-    DB -->|저장된 기록 읽기만| RC
-    RC --> AU
-    RC --> RU
-```
+**RAG가 두 군데 나오는 이유:** RAG = 검색(5단계) + 근거를 넣은 답변(6단계)이다. `/api/rag/ask`는 이 둘을 코드가 정한 순서로 한 번에 하는 기능이고, `rag_search`는 그중 검색 부분만 tool로 꺼내 Agent·AI 점검이 골라 쓰게 한 것이다. 둘 다 같은 검색 엔진(`search.py`)을 쓴다. ③의 세 개는 검색 방법이 아니라 요청 하나를 끝까지 처리하는 방식이고, 차이는 다음 단계를 코드가 정하나(RAG 질의응답·AI로 점검), LLM이 고르나(Agent) 하나뿐이다. RAG 검색 자체는 셋이 함께 쓰는 재료다.
 
 ### RAG와 Agent는 무엇이 다른가
 
@@ -89,45 +92,37 @@ flowchart LR
 | 할 수 있는 일 | 질문에 근거 있는 답 | 질문 답변, 중복 확인, 글쓰기 보조, 댓글 요약 |
 | 필요한 안전장치 | 점수가 기준 미만이면 답하지 않음 | 최대 반복 횟수, 같은 호출 반복 차단, 실패 기록 |
 
-한 줄로: **RAG는 정해진 길을 한 번 가고, Agent는 RAG를 도구로 들고 다니며 어떤 길로 갈지 LLM이 고른다.**
-"AI로 점검"은 Agent와 같은 tool을 쓰지만 순서는 코드가 정한다.
+한 줄로: **RAG는 정해진 길을 한 번 가고, Agent는 RAG를 도구로 들고 다니며 어떤 길로 갈지 LLM이 고른다.** “AI로 점검”은 Agent와 같은 tool을 쓰지만 순서는 코드가 정한다.
+
+## 끝난 뒤 들여다보는 흐름
+
+Agent와 AI로 점검이 끝나면 실행 기록(`agent_runs`)과 도구 호출 기록(`tool_logs`)이 MongoDB에 남는다. 끝난 뒤의 계층은 이 기록을 읽기만 한다.
+
+- **실행 점검**: 상태, 종료 이유, 도구 실패, 검색/인용 여부를 보고 다시 볼 만한 실행을 고른다. 에러 없이 못 맞춘 실행이 여기 걸릴 수 있다.
+- **기록 조회**: 실행 하나를 요청 → 도구 호출 → 답변/근거 순서로 보거나, 전체 실행을 통계로 훑는다.
+- **선택적 관찰/알림**: 실행 종료 시 신호를 보내 외부 관찰/알림 도구에 연결하거나 내부에서 알림/리뷰로 보낼 수 있다. 요청 응답에는 영향을 주지 않게 설정으로 켜고 끈다.
+
+이 계층은 실행에 끼어들지 않고 남은 기록을 읽기만 한다. 알림은 실제 사용 전에 오탐을 보면서 기준을 조정한다.
 
 ## Agent 루프 상세
 
-지금 실제로 돌아가는 흐름 (agent.py, 별도 MCP client/server 왕복 없음)
+`agent.py`는 같은 프로세스에서 `mcp_tools.py` 함수를 직접 호출한다. MCP는 tool을 표준 규격으로 정의하고 외부 클라이언트가 쓰게 하는 인터페이스이고, 이 루프의 통신은 없다.
 
-같은 프로세스 안에서 `agent.py`가 `mcp_tools.py` 함수를 바로 호출한다. "MCP"는 tool을 표준 규격으로
-정의해 둔 것일 뿐, 이 루프 안에서는 client/server 통신이 없다.
+1. `POST /api/agent/run` → `run_agent(request_text)`.
+2. 요청 분류로 intent를 정한다.
+3. 최대 5회 루프: LLM에 지금까지의 대화와 사용 가능한 tool 목록을 준다. LLM은 tool 호출 또는 최종 답변을 낸다.
+4. tool 호출이면 허용 목록/중복 확인 후 실행하고, 결과를 LLM에 다시 보내 다음 판단을 받는다.
+5. 최종 답변이면 종료한다. tool 없이 끝내면 그 답변을 쓴다. 시간 제한/최대 반복/LLM 실패가 나면 마무리 답변이나 대체 답변을 만든다.
+6. `agent_runs`/`tool_logs`를 저장하고, 답변과 사용한 tool/근거를 반환한다.
 
-```mermaid
-sequenceDiagram
-    participant User as 사용자(브라우저)
-    participant Flask as Flask (app.py)
-    participant Orc as agent.py (오케스트레이터)
-    participant LLM as Gemini (LLM)
-    participant Tool as mcp_tools.py (tool 함수)
-    participant DB as MongoDB
+`/api/agent/check-draft`는 다른 경로다. 중복 확인 → 비슷한 글 검색 → 후보 상세 → 태그 추천 → LLM 판단 순서로 코드가 정한다. LLM이 실패해도 tool 결과로 채울 수 있다.
 
-    User->>Flask: POST /api/agent/run
-    Flask->>Orc: run_agent(request_text)
-    Orc->>LLM: classify() 로 요청 유형 분류
-    LLM-->>Orc: intent (qa / writing / ...)
+## 조용한 실패 신호
 
-    loop 최대 MAX_STEPS(5)회
-        Orc->>LLM: 지금까지 대화 + 호출 가능한 tool 목록
-        LLM-->>Orc: tool 호출 요청 "또는" 최종 답변
-        alt tool을 요청함
-            Orc->>Tool: execute_tool_call(name, args)
-            Tool->>DB: 검색/조회 (rag_search 등)
-            DB-->>Tool: 결과
-            Tool-->>Orc: result (성공/실패 + 근거)
-            Orc->>LLM: tool 결과를 다시 전달 (다음 판단 요청)
-        else tool 필요 없음 (판단 종료)
-            Note over Orc,LLM: LLM이 "더 안 불러도 됨"을 응답으로 표현
-        end
-    end
+실행 기록에서 다음 신호를 만들 수 있다. 아직 전부 자동 알림은 아니고, 먼저 저장하고 표시해서 오탐을 보는 단계다.
 
-    Orc->>DB: agent_runs / tool_logs 저장
-    Orc-->>Flask: 답변 + 사용한 tool + 근거
-    Flask-->>User: JSON 응답
-```
+- **작업 실패**: 실행 오류, LLM 실패, 시간 초과, 빈 답변, 최대 반복으로 억지 마무리.
+- **맥락 누락**: 검색 없이 답함, 근거는 있는데 인용이 없음, 검색 결과가 기준 미만인데 답함.
+- **사용자 좌절**: 명시적 피드백이 없으면 직접 측정할 수 없다. 같은 짧은 시간 안의 비슷한 재질문 같은 간접 신호는 “가능성”으로만 표시하고, 알림은 묶어서 본다.
+
+신호에는 왜 그런지 근거(종료 이유, 도구 이름/실패 코드, 인용 수, 검색 점수)를 함께 남긴다.

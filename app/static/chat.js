@@ -67,6 +67,36 @@ function addSources(answer, sources) {
   answer.append(box);
 }
 
+// 도구 이름을 사용자가 알아볼 수 있는 말로 바꿉니다. 여기에 없는 도구는 이름 그대로 보여줍니다.
+const TOOL_NAMES = {
+  search_posts: "조건 검색",
+  semantic_search: "의미 검색",
+  get_post: "글 읽기",
+  summarize_thread: "댓글 요약",
+  detect_duplicate: "중복 확인",
+};
+
+// 에이전트가 답을 찾으며 쓴 도구를 부른 순서대로 보여줍니다.
+function addTools(answer, tools) {
+  if (!tools || tools.length === 0) return;
+  const box = document.createElement("span");
+  box.className = "tools";
+  box.textContent = `사용한 도구: ${tools.map((name) => TOOL_NAMES[name] ?? name).join(" → ")}`;
+  answer.append(box);
+}
+
+// 기다리는 동안 몇 초 지났는지 보여줍니다. 돌려주는 함수를 부르면 멈춥니다.
+function showSeconds(answer) {
+  const seconds = document.createElement("span");
+  seconds.setAttribute("aria-hidden", "true"); // 화면 낭독기가 1초마다 읽지 않게 합니다.
+  answer.append(seconds);
+  const started = Date.now();
+  const timer = setInterval(() => {
+    seconds.textContent = ` ${Math.floor((Date.now() - started) / 1000)}초`;
+  }, 1000);
+  return () => clearInterval(timer);
+}
+
 document.querySelector("#chat-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const input = event.target.elements.question;
@@ -79,18 +109,23 @@ document.querySelector("#chat-form").addEventListener("submit", async (event) =>
   // 답변이 올 때까지 안내 문구를 보여주고, 같은 자리에 답변을 넣습니다.
   button.disabled = true;
   const answer = addMessage("answer", "답변을 쓰고 있어요…");
+  const stopSeconds = showSeconds(answer);
   try {
-    const response = await fetch("/api/ask", {
+    const response = await fetch("/api/agent", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
     });
     const data = await response.json();
     answer.textContent = response.ok ? data.answer : data.error;
-    if (response.ok) addSources(answer, data.sources);
+    if (response.ok) {
+      addSources(answer, data.sources);
+      addTools(answer, data.used_tools);
+    }
   } catch {
     answer.textContent = "서버에 연결할 수 없습니다.";
   }
+  stopSeconds();
   button.disabled = false;
   chatMessages.scrollTop = chatMessages.scrollHeight;
 });

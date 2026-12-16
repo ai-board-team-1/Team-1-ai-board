@@ -1,6 +1,7 @@
 from flask import Flask, jsonify, request
 
 from db import db
+from services.agent import run_agent
 from services.ai import ask_ai, inspect_question
 from services.posts import comment_to_json, find_comments, find_post, to_json, to_object_id
 from services.rag import delete_post_chunks, index_posts
@@ -155,6 +156,20 @@ def ask():
         return jsonify({"error": "질문을 입력해 주세요."}), 400
     try:
         reply = ask_ai(data["question"])  # {"answer": 답변, "sources": 참고한 글 목록}
+    except Exception as error:
+        return gemini_error(error)
+    return jsonify(reply)
+
+
+@app.route("/api/agent", methods=["POST"])
+def agent():
+    # 채팅창이 씁니다. /api/ask는 항상 검색 한 번으로 답하고, 여기서는 에이전트가 도구를 골라 답합니다.
+    data = read_text_fields(request.get_json(), ("question",))
+    if data is None:
+        return jsonify({"error": "질문을 입력해 주세요."}), 400
+    try:
+        # {"request_type": 요청 유형, "answer": 답변, "sources": 참고한 글 목록, "used_tools": 사용한 도구 이름 목록}
+        reply = run_agent(data["question"])
     except Exception as error:
         return gemini_error(error)
     return jsonify(reply)

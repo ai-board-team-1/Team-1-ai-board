@@ -212,6 +212,7 @@ input:focus, textarea:focus { outline: none; border-bottom-color: var(--accent);
 #chat-messages .answer { background: #f4f4f4; }
 #chat-messages .sources { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e2e2e2; color: var(--gray); font-size: 13px; white-space: normal; }
 #chat-messages .sources a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+#chat-messages .tools { display: block; margin-top: 8px; color: var(--gray); font-size: 13px; white-space: normal; }
 #chat-messages .question { align-self: flex-end; background: #d5ede9; }
 #chat-form { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 20px; border-top: 1px solid var(--line); }
 #chat-form input { flex: 1; min-width: 0; padding: 10px 0; }

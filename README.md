@@ -1,9 +1,9 @@
-![오잉!? RAG이 생태가…!](docs/images/rag-evolution.png)
+<img width="500px" src="docs/images/rag-evolution.png" />
 
 # RAG 봇의 진화
 RAG를 기반으로 동작한 AI 봇은 게시판의 데이터를 가지고 검색하는 기능만 있었다.
 
-![](https://velog.velcdn.com/images/iamodh/post/87c89d2a-f2f1-42e0-ac96-d373943231b5/image.png)
+<img width="800px" src="https://velog.velcdn.com/images/iamodh/post/87c89d2a-f2f1-42e0-ac96-d373943231b5/image.png" />
 
 RAG 봇을 에이전트로 진화시켜 더 다양한 기능을 제공하게 해 보았다.
 
@@ -13,11 +13,11 @@ RAG 봇을 에이전트로 진화시켜 더 다양한 기능을 제공하게 해
 
 에이전트는 Flask 서버 위에서 외부 AI 모델(Gemini) API를 호출하는 것이다.
 
-![](https://velog.velcdn.com/images/iamodh/post/cc9ce679-ed33-4198-91d5-d9514959b1f1/image.png)
+<img width="800px" src="https://velog.velcdn.com/images/iamodh/post/cc9ce679-ed33-4198-91d5-d9514959b1f1/image.png"/>
 
 에이전트도 기존 RAG 봇의 동작을 할 수 있게 RAG를 MCP API로 감싸 MCP 도구로 만들었다.
 
-![](https://velog.velcdn.com/images/iamodh/post/9af5dbef-f3e5-4780-bca0-944233952fb1/image.png)
+<img width="400px" src="https://velog.velcdn.com/images/iamodh/post/9af5dbef-f3e5-4780-bca0-944233952fb1/image.png"/>
 
 1. Flask 서버가 MCP 클라이언트로 MCP 서버를 띄우고, Gemini는 MCP 도구 목록 중 어떤 도구를 사용해야 할지 선택한다.
 
@@ -29,7 +29,7 @@ RAG 봇을 에이전트로 진화시켜 더 다양한 기능을 제공하게 해
 
 ## RAG 희소 검색어 이슈 해결
 
-![](https://velog.velcdn.com/images/iamodh/post/ee1f7bef-fecd-42c0-b94f-9cba1158e392/image.png)
+<img width="700px" src="https://velog.velcdn.com/images/iamodh/post/ee1f7bef-fecd-42c0-b94f-9cba1158e392/image.png"/>
 
 - 기존 RAG에서 query rewrite 또는 검색어 제외 방법을 고민했었음.
 - 에이전트가 MCP 도구를 찾는 과정에서 자동으로 query rewrite를 수행함.
@@ -46,7 +46,7 @@ RAG 봇을 에이전트로 진화시켜 더 다양한 기능을 제공하게 해
 [출처] 캠퍼스 생활 안내서 (처음 온 사람용)
 ```
 
-![](https://velog.velcdn.com/images/iamodh/post/a10b0b58-25ed-42e5-9a23-48bdb40e31a6/image.png)
+<img width="500px" src="https://velog.velcdn.com/images/iamodh/post/a10b0b58-25ed-42e5-9a23-48bdb40e31a6/image.png" />
 
 > 사용자의 질문을 일부 보충하여 풍부한 답변을 얻을 수 있음
 
@@ -56,7 +56,7 @@ RAG 봇을 에이전트로 진화시켜 더 다양한 기능을 제공하게 해
 - 글 작성 페이지에서 제목, 내용, 또는 태그 추천 받기
 - 입력 중이던 인풋 값을 가져와 응답한다.
 
-![](https://velog.velcdn.com/images/iamodh/post/d99b29c4-3d43-4d40-9ee7-6aa4a2f834e8/image.png)
+<img width="500px" src="https://velog.velcdn.com/images/iamodh/post/d99b29c4-3d43-4d40-9ee7-6aa4a2f834e8/image.png" />
 
 > 어떤 페이지의 상태라도 입력으로 받아 AI 모델을 호출할 수 있음
 

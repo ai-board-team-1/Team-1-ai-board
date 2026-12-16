@@ -284,3 +284,47 @@ button:disabled {
 #posts-container.loading {
     min-height: 60vh;
 }
+
+/* 메인 화면: 왼쪽 게시글 목록 + 오른쪽 AI 도우미 (스크롤해도 도우미가 따라옴) */
+main.board-layout {
+    max-width: 1280px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 24px;
+    align-items: start;
+}
+
+.board-layout .board-list > h2 {
+    margin-top: 0;
+}
+
+.board-layout #assistant-section {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    margin-bottom: 0;
+}
+
+.board-layout #assistant-section h2 {
+    margin-top: 0;
+}
+
+.board-layout #ask-question {
+    width: 100%;
+    min-height: 90px;
+}
+
+/* 좁은 화면에서는 다시 위아래로 쌓는다 (도우미가 목록 위) */
+@media (max-width: 900px) {
+    main.board-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .board-layout #assistant-section {
+        position: static;
+        max-height: none;
+        order: -1;
+        margin-bottom: 20px;
+    }
+}

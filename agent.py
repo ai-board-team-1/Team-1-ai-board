@@ -28,6 +28,7 @@ from datetime import datetime, timezone
 from google.genai import types
 
 from database import agent_runs_collection
+import raindrop_alert
 from mcp_tools import (TOOL_SPECS, CURRENT_RUN_ID, CURRENT_USAGE, CURRENT_DEADLINE, new_usage, time_left,
                        call_tool, gemini_generate, describe_llm_error)
 
@@ -449,6 +450,9 @@ def _save(run_id, started, fields):
         }})
     except Exception as exc:
         print(f"Agent 로그 저장 실패: {exc}")
+        return
+    # Raindrop: RAINDROP_ENABLED=1 일 때만, 백그라운드로 이 실행 1건을 보낸다 (raindrop_alert.py)
+    raindrop_alert.send_run(run_id)
 
 
 def _emit_log(run_id, fields):

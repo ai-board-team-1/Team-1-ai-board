@@ -16,7 +16,7 @@
 | Database | MongoDB (PyMongo) |
 | AI API | Gemini API (답변 생성, 임베딩) |
 | Vector Store | Chroma |
-| 구조 | `routes`(JSON API 입구)와 `services`(순수 로직) 분리 |
+| 구조 | `app.py`(JSON API 입구)와 `services`(순수 로직) 분리 |
 
 ### 동작 방식 (CSR)
 
@@ -32,13 +32,20 @@
 
 ```
 app/
-  app.py         # Flask 앱 진입점
+  app.py         # Flask 앱 진입점, JSON API 입구
   db.py          # MongoDB 연결
   seed.py        # 더미 게시글 추가 스크립트
   index.py       # 게시글을 Chroma에 저장하는 스크립트
   mcp_server.py  # 게시판 MCP 서버 (search_posts, semantic_search, get_post, summarize_thread, detect_duplicate, list_tags)
-  services/      # 순수 로직 (게시글 CRUD, 검색, AI 질문 등)
-  routes/        # JSON API 입구
+  ask_agent.py   # 터미널에서 에이전트를 시험하는 스크립트
+  try_agent.py   # 도구를 한 번만 고르게 해 본 첫 실험 스크립트
+  services/      # 순수 로직
+    posts.py       # 게시글과 태그 조회, 조건 검색
+    rag.py         # 임베딩, 의미 검색, 중복 글 찾기
+    ai.py          # RAG 답변, 글 요약
+    agent.py       # 에이전트 (도구 고르기와 실행 반복)
+    mcp_client.py  # 에이전트가 MCP 서버에 연결하는 코드
+    gemini.py      # Gemini 재시도 설정
   static/        # HTML, CSS, JS (화면)
 ```
 
@@ -88,3 +95,42 @@ npx @modelcontextprotocol/inspector .venv/bin/python app/mcp_server.py
 ```
 
 MCP 서버도 Flask 서버와 다른 프로세스입니다. MCP 서버를 켠 채 웹에서 글을 쓰면 `semantic_search`와 `detect_duplicate`가 그 글을 못 볼 수 있으니 MCP 서버를 다시 시작하세요.
+
+## 에이전트
+
+오른쪽 아래 채팅창에 물으면 에이전트가 답합니다. Gemini가 MCP 도구를 고르고, 코드가 실행한 결과를 보고 답하거나 다른 도구를 또 고릅니다.
+
+```
+질문 → Gemini가 판단 → 도구가 필요하면 MCP로 실행하고 결과를 붙여 다시 판단 (최대 5번)
+                     → 필요 없으면 답변
+```
+
+채팅창은 화면에 따라 다른 정보를 함께 보냅니다.
+
+| 화면 | 함께 보내는 것 | 할 수 있는 요청의 예 |
+|---|---|---|
+| 목록 | 없음 | "코칭실 예약은 어떻게 해?", "코칭실 예약 글 요약해줘" |
+| 글 보기 | 보고 있는 글의 ID와 제목 | "이 글 요약해줘", "댓글 흐름을 정리해줘" |
+| 글쓰기, 수정 | 쓰고 있는 제목, 본문, 태그 | "제목과 태그를 추천해줘", "새 글로 올려도 될까?", "빠진 내용이 있어?" |
+
+답변 아래에 참고한 글과 사용한 도구가 나옵니다. 실행 과정은 MongoDB의 `agent_logs`에 남습니다.
+
+터미널에서도 시험할 수 있습니다.
+
+```bash
+python app/ask_agent.py "코칭실 예약은 어떻게 해?"
+python app/ask_agent.py "이 글 요약해줘" <글 ID>                        # 글 보기 화면처럼
+python app/ask_agent.py "제목과 태그를 추천해줘" --content "본문"         # 글쓰기 화면처럼
+```
+
+### 한계
+
+- 질문마다 새로 시작합니다. 이전 대화를 기억하지 않으므로 이어지는 질문도 온전한 문장으로 써야 합니다.
+- 주간 리포트와 운영자 보조는 일부만 됩니다. 주제별로 글을 세는 도구와 게시판 전체의 댓글을 훑는 도구가 없습니다.
+- 질문 하나에 Gemini를 여러 번 불러 RAG보다 느립니다. 무료 등급에서는 분당 15번, 하루 500번 한도에도 걸릴 수 있고(2026-12-16 기준), 이때는 잠시 후 다시 물어보라는 안내가 나옵니다.
+
+### 관련 문서
+
+- [에이전트 실행 흐름](docs/agent-draft-flow.html) (브라우저로 열기)
+- [응답 시간 줄이기 실험](docs/agent-latency-experiment.md)
+- [지시문은 언제 먹히고 언제 안 먹히나](docs/instruction-experiment.md)

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게시판 에이전트 실행 흐름</title>
+<meta name="claude:search" content="게시판의 홈, 글 보기, 글쓰기 화면에서 에이전트에게 질문했을 때의 실행 흐름을 그린 시퀀스 다이어그램입니다. 요청 종류를 고르면 브라우저, Flask, 에이전트, Gemini, MCP 서버가 주고받는 순서가 바뀝니다. 흰 바탕에 청록색 강조를 쓴 흐름도입니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111716);--ink:light-dark(#222,#e8eeec);--gray:light-dark(#666,#a3b0ad);--line:light-dark(#d5dbda,#3a4745);--accent:light-dark(#00766f,#4fd0c5);--loop:light-dark(#e6f3f1,#17302d);--on:light-dark(#fff,#0b1f1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1240px;margin:auto;padding:40px 20px 64px}
+h1{margin:0 0 10px;font:700 clamp(30px,5vw,44px)/1.2 "Nanum Myeongjo",serif;letter-spacing:-.03em}
+h2{margin:44px 0 12px;font:700 24px/1.35 "Nanum Myeongjo",serif}
+p{margin:0;max-width:44em}
+#pick{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 12px}
+button{min-height:44px;padding:8px 18px;border:1px solid var(--accent);border-radius:22px;background:none;color:var(--accent);font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+figure{margin:0}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:960px;height:auto;font-family:"Noto Sans KR",sans-serif}
+figcaption{margin-top:12px;color:var(--gray)}
+code{font:.9em ui-monospace,Menlo,monospace}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;margin:0}
+dt{font-weight:700}dd{margin:2px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>게시판에서 에이전트를 부르면</h1>
+<p>어느 화면이든 채팅은 같은 API로 가고, 화면에 따라 함께 보내는 정보가 다릅니다. 그다음부터는 Gemini가 도구를 쓸지 정합니다. 요청을 골라 흐름을 비교해 보세요.</p>
+<div id="pick" role="group" aria-label="요청 종류"></div>
+<figure>
+<div class="scroll" tabindex="0" aria-label="흐름도, 좌우로 스크롤할 수 있습니다"><svg id="flow" role="img"></svg></div>
+<figcaption id="note" aria-live="polite"></figcaption>
+</figure>
+<h2>화면에 따라 달라지는 입력</h2>
+<dl>
+<div><dt>홈</dt><dd>질문만 보냅니다. <code>post_id</code>와 <code>draft</code>는 모두 <code>null</code>입니다.</dd></div>
+<div><dt>새 글 쓰기</dt><dd><code>draft</code>에 제목, 본문, 태그가 들어갑니다. 아직 저장 전이라 <code>draft.post_id</code>는 <code>null</code>입니다.</dd></div>
+<div><dt>글 수정</dt><dd><code>draft.post_id</code>에 글 ID가 들어갑니다. 중복 확인에서 자기 글을 빼는 데 씁니다.</dd></div>
+<div><dt>글 보기</dt><dd><code>draft</code>는 <code>null</code>이고, 바깥 <code>post_id</code>에 보고 있는 글의 ID가 들어갑니다.</dd></div>
+</dl>
+<h2>실패하거나 멈추는 경우</h2>
+<dl>
+<div><dt>도구 실패</dt><dd>실패 이유를 Gemini에게 돌려줍니다. Gemini가 값을 고치거나 다른 도구를 고릅니다.</dd></div>
+<div><dt>도구 선택 5번을 모두 사용</dt><dd>도구 없이 Gemini를 한 번 더 불러, 모은 정보로 답하게 합니다.</dd></div>
+<div><dt>Gemini나 MCP 연결 실패</dt><dd>과정을 로그에 남기고, 채팅창에 오류 안내를 보여 줍니다.</dd></div>
+</dl>
+</main>
+<script>
+{
+// [보내는 곳, 받는 곳, 설명, 코드]. 0 브라우저, 1 Flask, 2 에이전트, 3 Gemini, 4 MCP 서버
+const start = (read, send, check) => [
+  ...read,
+  [0,1,send,"POST /api/agent"],
+  [1,1,...check],
+  [1,2,"에이전트 실행","run_agent()"],
+  [2,2,"이름표를 붙여 입력 조립","build_input()"],
+  [2,4,"서버를 띄우고 도구 목록 받기","connect(), list_tools()"],
+];
+const home = start([], "질문만 전송", ["질문 검사","read_text_fields()"]);
+const view = start([[0,0,"주소에서 글 ID 읽기","viewingPostId()"]], "질문과 글 ID 전송", ["보고 있는 글 찾기","find_post()"]);
+const write = start([[0,0,"폼에서 초안 읽기","writingDraft()"]], "질문과 초안 전송", ["초안 형식 검사","read_draft()"]);
+const after = [
+  [2,2,"답변 정리, 로그 저장","agent_logs"],
+  [2,1,"답변, 출처, 쓴 도구","dict"],
+  [1,0,"말풍선에 표시","JSON"],
+];
+const ask = [2,3,"입력과 도구 목록 전달","ask_gemini()"];
+const again = [2,3,"도구 결과를 붙여 다시 질문","history"];
+const done = [3,2,"최종 답변","answer, source_ids"];
+const flows = [
+  {screen:"홈", name:"코칭실은 어떻게 예약해?", before:home, note:"RAG는 semantic_search 도구 안에서 검색하고, 에이전트가 그 결과로 답을 쓰는 방식입니다. 결과가 맞지 않으면 다른 표현으로 다시 검색할 수 있습니다. 항상 한 번 검색하는 /api/ask도 서버에 있지만 지금 화면에서는 부르지 않습니다.",
+   loop:[ask,[3,2,"도구 선택","semantic_search"],[2,4,"질문으로 검색 실행","call_tool()"],[4,3,"질문 임베딩 요청","embedding"],[3,4,"질문 벡터","vector"],[4,4,"가까운 청크 최대 5개 찾기","Chroma"],[4,2,"청크 본문과 거리","function_result"],again,done]},
+  {screen:"글 보기", name:"이 글 요약해줘", before:view, note:"글 ID를 이미 알고 있어 검색하지 않습니다. 요약은 도구 안에서 Gemini를 따로 불러 만들기 때문에, 이 흐름에서는 Gemini를 모두 세 번 부릅니다.",
+   loop:[ask,[3,2,"도구 선택","summarize_thread"],[2,4,"글 ID로 실행","call_tool()"],[4,4,"글과 댓글 전체 읽기","MongoDB"],[4,3,"글과 댓글 요약 요청","summarize_thread()"],[3,4,"요약, 핵심, 남은 질문","JSON"],[4,2,"요약 결과","function_result"],again,done]},
+  {screen:"글쓰기", name:"태그 추천해줘", before:write, note:"기존 태그를 먼저 확인하고, 목록에 있는 글자 그대로 2~4개를 고르도록 지시합니다.",
+   loop:[ask,[3,2,"도구 선택","list_tags"],[2,4,"도구 실행","call_tool()"],[4,4,"태그별 글 수 집계","MongoDB"],[4,2,"태그와 글 수","function_result"],again,done]},
+  {screen:"글쓰기", name:"이 글 올려도 돼?", before:write, note:"비슷한 글이 같은 주제일 때의 예입니다. 그렇지 않으면 get_post 없이 바로 답할 수 있습니다.",
+   loop:[ask,[3,2,"도구 선택","detect_duplicate"],[2,4,"제목과 본문으로 실행","call_tool()"],[4,4,"임베딩으로 비슷한 글 찾기","Chroma"],[4,2,"비슷한 글과 거리","function_result"],again,[3,2,"도구 선택","get_post"],[2,4,"비슷한 글 읽기","call_tool()"],[4,2,"본문과 댓글","function_result"],again,done]},
+  {screen:"글쓰기", name:"제목 추천해줘", before:write, note:"초안만으로 답할 수 있어 도구를 쓰지 않고 한 번에 끝납니다. 빠진 내용을 묻거나 초안이 비어 있을 때도 같은 흐름입니다.",
+   loop:[ask,[3,2,"도구 없이 바로 답변","output_text"]]},
+];
+const lanes = [["브라우저","chat.js"],["Flask","app.py"],["에이전트","agent.py"],["Gemini","외부 API"],["MCP 서버","mcp_server.py"]];
+const X = i => 110 + i*225, H = 56, TOP = 92;
+const halo = 'paint-order="stroke" stroke-linejoin="round" stroke-width="5"';
+
+function draw(n){
+  const f = flows[n], rows = [...f.before, ...f.loop, ...after];
+  const a = f.before.length, b = a + f.loop.length;
+  const y = i => TOP + 44 + i*H + (i>=a ? 34 : 0) + (i>=b ? 18 : 0);
+  const end = y(rows.length-1) + 40;
+  const boxY = y(a) - 58, boxH = y(b-1) + 30 - boxY;
+  let s = `<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>`;
+  s += `<rect x="${X(2)-62}" y="${boxY}" width="${X(4)-X(2)+154}" height="${boxH}" rx="10" fill="var(--loop)"/><text x="${X(2)-48}" y="${boxY+22}" font-size="13" font-weight="700" fill="var(--accent)">에이전트 반복, 도구 선택은 최대 5번</text>`;
+  lanes.forEach(([t,c],i)=>{
+    s += `<line x1="${X(i)}" x2="${X(i)}" y1="62" y2="${end}" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="${X(i)-82}" y="8" width="164" height="54" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="${X(i)}" y="31" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${t}</text>
+    <text x="${X(i)}" y="50" text-anchor="middle" font-size="12" fill="var(--gray)">${c}</text>`;
+  });
+  rows.forEach(([p,q,t,c],i)=>{
+    const Y = y(i), bg = i>=a && i<b ? "var(--loop)" : "var(--bg)";
+    let tx, anchor;
+    if(p===q){
+      const d = p===4 ? -1 : 1;
+      s += `<path d="M${X(p)} ${Y-12}h${d*24}v22h${-d*22}" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow)"/>`;
+      tx = X(p)+d*34; anchor = d>0 ? "start" : "end";
+    } else {
+      const d = q>p ? 1 : -1;
+      s += `<line x1="${X(p)}" y1="${Y}" x2="${X(q)-d*2}" y2="${Y}" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow)"/>`;
+      // 두 칸을 건너는 화살표는 가운데 세로줄을 피해 MCP 쪽 칸에 글자를 둡니다.
+      tx = Math.abs(p-q)===2 ? X(3)+112 : (X(p)+X(q))/2; anchor = "middle";
+    }
+    const self = p===q;
+    s += `<text x="${tx}" y="${Y-(self?3:8)}" text-anchor="${anchor}" font-size="13" font-weight="500" fill="var(--ink)" stroke="${bg}" ${halo}>${t}</text>
+    <text x="${tx}" y="${Y+(self?14:17)}" text-anchor="${anchor}" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="var(--gray)" stroke="${bg}" ${halo}>${c}</text>`;
+  });
+  const svg = document.querySelector("#flow");
+  svg.setAttribute("viewBox",`0 0 1120 ${end+8}`);
+  svg.setAttribute("aria-label",`${f.screen} 화면에서 "${f.name}" 요청의 흐름: ` + rows.map(r=>`${lanes[r[0]][0]}에서 ${lanes[r[1]][0]}: ${r[2]}`).join(", "));
+  svg.innerHTML = s;
+  document.querySelector("#note").textContent = f.note;
+  document.querySelectorAll("#pick button").forEach((e,i)=>e.setAttribute("aria-pressed", i===n));
+}
+document.querySelector("#pick").innerHTML = flows.map((f,i)=>`<button type="button" id="flow-${i}"><b>${f.screen}</b> ${f.name}</button>`).join("");
+document.querySelectorAll("#pick button").forEach((e,i)=>e.addEventListener("click",()=>draw(i)));
+draw(0);
+}
+</script>
+</body>
+</html>

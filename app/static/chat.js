@@ -75,6 +75,7 @@ const TOOL_NAMES = {
   summarize_thread: "댓글 요약",
   detect_duplicate: "중복 확인",
   list_tags: "태그 목록",
+  most_commented_posts: "댓글 많은 글",
 };
 
 // 에이전트가 답을 찾으며 쓴 도구를 부른 순서대로 보여줍니다.

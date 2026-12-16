@@ -94,3 +94,16 @@ def list_tags():
         {"$sort": {"count": -1, "_id": 1}},
     ])
     return [{"tag": row["_id"], "count": row["count"]} for row in rows]
+
+
+def most_commented_posts(limit=5):
+    # 댓글이 많은 글부터 limit개를 comment_count와 함께 돌려줍니다. 댓글 수가 같으면 최신 글이 먼저입니다.
+    # 댓글이 없는 글은 나오지 않습니다.
+    rows = db.comments.aggregate([
+        {"$group": {"_id": "$post_id", "comment_count": {"$sum": 1}}},
+        {"$sort": {"comment_count": -1, "_id": -1}},
+        {"$lookup": {"from": "posts", "localField": "_id", "foreignField": "_id", "as": "post"}},
+        {"$unwind": "$post"},  # 글이 지워지고 댓글만 남은 경우는 여기서 빠집니다.
+        {"$limit": limit},
+    ])
+    return [{**to_json(row["post"]), "comment_count": row["comment_count"]} for row in rows]

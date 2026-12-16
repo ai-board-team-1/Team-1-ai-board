@@ -33,7 +33,8 @@ mcp = MCPServer(
         "글 전체와 댓글을 읽을 때는 get_post, "
         "글을 요약하거나 댓글을 정리할 때는 summarize_thread, "
         "새 글을 쓰기 전에 비슷한 글이 있는지 볼 때는 detect_duplicate, "
-        "글에 붙일 태그를 고를 때는 list_tags를 쓰세요."
+        "글에 붙일 태그를 고를 때는 list_tags, "
+        "댓글이 많은 글을 찾을 때는 most_commented_posts를 쓰세요."
     ),
 )
 
@@ -195,6 +196,33 @@ def list_tags() -> dict:
     tags = posts.list_tags()
     log_call("list_tags", started, found=len(tags))
     return {"count": len(tags), "tags": tags}
+
+
+@mcp.tool(annotations=READ_ONLY)
+def most_commented_posts(
+    limit: Annotated[int, Field(ge=1, le=posts.SEARCH_LIMIT, description="돌려받을 최대 글 개수")] = 5,
+) -> dict:
+    """게시판 전체에서 댓글이 많은 글부터 댓글 수와 함께 돌려줍니다.
+
+    댓글 수가 같으면 최신 글이 먼저 옵니다. 1위와 comment_count가 같은 글은 모두 공동 1위입니다.
+    댓글을 직접 세려고 글마다 get_post를 부를 필요가 없습니다.
+    """
+    started = time.perf_counter()
+    found = posts.most_commented_posts(limit)
+    log_call("most_commented_posts", started, limit=limit, found=len(found))
+    return {
+        "count": len(found),
+        "posts": [
+            {
+                "post_id": post["_id"],
+                "title": post["title"],
+                "author": post["author"],
+                "created_at": post["created_at"],
+                "comment_count": post["comment_count"],
+            }
+            for post in found
+        ],
+    }
 
 
 if __name__ == "__main__":

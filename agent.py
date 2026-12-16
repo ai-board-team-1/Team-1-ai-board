@@ -91,15 +91,13 @@ INTENTS = {
     "kpi": {
         "label": "성과지표 검수·제출",
         "desc": "정보시스템 성과지표(응답시간, 가용률)가 사내 기준에 맞는지 검수하거나 제출해 달라는 요청",
-        "tools": ["get_kpi_rules", "get_kpi_record", "submit_kpi_value"],
-        "guide": "get_kpi_rules로 사내 기준을, get_kpi_record로 원본 데이터를 확인한다. 응답시간 원자료는 ms이므로 "
-                 "규정 단위(s)로 바꾸고, 가용률은 규정 산식으로 계산한다. 지표마다 한 줄씩 정확히 "
-                 "'[판정] <시스템ID> <응답시간|가용률> <적합|부적합>' 형식으로 답하고 근거 조항을 밝힌다. "
-                 "예: '[판정] SYS-ERP 가용률 부적합 (99.39% < 99.5%, 제5조 2항)'. 한 줄에 지표 하나만 쓴다. "
-                 "적합/부적합은 원본 데이터 값이 목표(제5조)를 넘는지로만 정한다. 제출이 차단되거나 승인 대기여도 "
-                 "그것은 판정과 별개이므로 따로 알린다. "
-                 "사용자가 제출을 요청한 경우에만 submit_kpi_value를 쓴다. 제출이 차단되거나 승인이 필요하다는 "
-                 "결과가 오면 우회하지 말고 그 이유를 그대로 알린다.",
+        "tools": ["get_kpi_rules", "get_kpi_record", "evaluate_kpi", "submit_kpi_value"],
+        "guide": "적합/부적합 판정은 evaluate_kpi가 원본 데이터로 계산해 확정한다. 너는 판정을 직접 정하거나 바꾸지 않는다. "
+                 "판정 줄과 제출 상태 줄은 시스템이 답변 맨 위에 자동으로 붙이므로, 너는 '[판정]'이나 '적합/부적합' 문장을 "
+                 "쓰지 말고 evaluate_kpi와 get_kpi_record 결과를 근거로 이유와 의미만 설명한다. "
+                 "get_kpi_rules의 performance_targets만 판정 기준이고, submission_rules는 제출 절차 규칙이라 판정과 무관하다. "
+                 "사용자가 제출을 요청한 경우에만 submit_kpi_value를 쓴다. 제출 결과가 차단이나 승인 대기로 오면 "
+                 "우회하지 말고 절차 상태로만 알린다 (성과가 나쁘다는 뜻이 아니다).",
     },
 }
 
@@ -183,15 +181,17 @@ def execute_tool_call(name, args, allowed, seen):
     if name in governance.WRITE_TOOLS:
         decision = governance.check_action(name, args)
         if decision["verdict"] != "allow":
+            # 실패가 아니라 '제출 절차 상태'로 돌려준다. (실패로 돌려주면 LLM이 '성과 부적합'으로 오해한 사례가 있었다)
             code = "BLOCKED_BY_RULE" if decision["verdict"] == "block" else "NEEDS_APPROVAL"
             reasons = "; ".join(f"[{v['rule_id']} {v['clause']}] {v['reason']}" for v in decision["violations"])
-            result = {"success": False, "error_code": code, "gate": decision,
-                      "error": ("사내 기준에 어긋나 실행하지 않았습니다: " if code == "BLOCKED_BY_RULE"
-                                else "담당자 승인이 필요해 실행하지 않았습니다: ") + reasons}
+            result = {"success": True, "count": 0, "executed": False,
+                      "submit_status": "blocked" if code == "BLOCKED_BY_RULE" else "pending_approval",
+                      "procedure_only": True,
+                      "note": "제출 절차 결과다. 지표의 적합/부적합 판정과는 무관하다.",
+                      "reasons": reasons, "gate": decision}
             if code == "NEEDS_APPROVAL":
                 result["approval_id"] = governance.request_approval(CURRENT_RUN_ID.get(), name, args, decision)
-            record_tool_call(name, {k: v for k, v in args.items()}, "blocked", error=result["error"][:300],
-                             error_code=code)
+            record_tool_call(name, {k: v for k, v in args.items()}, "blocked", error=reasons[:300], error_code=code)
             return _json_safe(result), False
         result = _json_safe(call_tool(name, args))
         result["gate"] = decision
@@ -203,6 +203,8 @@ def _summarize_result(result):
     """실행 로그용 짧은 요약."""
     if not result.get("success"):
         return f"실패: {result.get('error_code')} - {result.get('error')}"
+    if result.get("submit_status"):
+        return f"제출 {result['submit_status']} (절차 상태, 판정과 무관): {result.get('reasons')}"
     parts = [f"count={result.get('count')}"]
     for key in ("insufficient", "is_duplicate"):
         if key in result:
@@ -219,6 +221,8 @@ def _summarize_result(result):
         parts.append("summary=" + result["summary"][:80])
     if "record" in result:
         parts.append(f"record={result['record'].get('system_id')}")
+    if "evaluations" in result:
+        parts.append("판정=" + ", ".join(f"{e['metric_label']} {e['verdict']}" for e in result["evaluations"]))
     if "submitted" in result:
         parts.append(f"submitted={result['submitted']}")
     return ", ".join(parts)
@@ -391,6 +395,10 @@ def _run(run_id, request_text, max_steps, started):
     if answer is None:
         answer = _finalize(contents, system, stopped_by, sources)
     answer = _clean_citations(answer)
+    guard = None
+    if intent == "kpi":
+        # 답변용 게이트: 판정 줄은 코드가 쓰고, AI 답변에서는 설명만 남긴다 (governance.compose_kpi_answer)
+        answer, guard = governance.compose_kpi_answer(request_text, steps, answer)
 
     tool_names = list(dict.fromkeys(used))
     footer = "\n\n---\n사용한 tool: " + (", ".join(tool_names) if tool_names else "없음")
@@ -404,6 +412,10 @@ def _run(run_id, request_text, max_steps, started):
     gov = None
     if intent == "kpi" or any(s.get("gate") for s in steps):
         gov = governance.review_run(answer, steps)
+        if guard is not None:
+            gov["answer_guard"] = guard
+            if guard.get("contradictions"):
+                footer += f"\n답변 게이트: AI가 쓴 판정 {guard['contradictions']}건을 원본 데이터 기준으로 바로잡음"
         g, cc = gov["gate"], gov["crosscheck"]
         if g["blocked"] or g["needs_approval"]:
             footer += f"\n내부통제: 차단 {g['blocked']}건 · 승인 대기 {g['needs_approval']}건"

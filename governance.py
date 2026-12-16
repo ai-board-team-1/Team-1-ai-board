@@ -171,10 +171,45 @@ def get_kpi_rules(metric=None):
             raise ValueError("metric은 response_time 또는 availability여야 합니다.")
         rules = [r for r in RULES["rules"] if metric is None or r.get("metric") in (None, metric)]
         targets = RULES["targets"] if metric is None else {metric: RULES["targets"][metric]}
+        # 성과 판정 기준과 제출 절차 규칙을 다른 칸으로 나눠 준다 (둘을 섞어 판정 근거로 쓰는 실수를 막기 위해)
         return {"success": True, "count": len(rules), "rulebook": RULES["rulebook"], "version": RULES["version"],
-                "rules": [{"id": r["id"], "clause": r["clause"], "text": r["text"]} for r in rules],
-                "targets": targets}
+                "performance_targets": {
+                    "note": "적합/부적합은 이 목표로만 정한다.",
+                    "targets": targets,
+                },
+                "submission_rules": {
+                    "note": "제출 절차 규칙이다. 적합/부적합 판정과 무관하다.",
+                    "rules": [{"id": r["id"], "clause": r["clause"], "text": r["text"]} for r in rules],
+                }}
     return run_logged_tool("get_kpi_rules", {"metric": metric}, operation)
+
+
+def evaluate(system_id, metric):
+    """코드가 원본 데이터로 계산한 판정 한 건. 원본 데이터에 없으면 None."""
+    record = find_record(system_id)
+    if record is None:
+        return None
+    value, unit = actual_value(record, metric)
+    target = RULES["targets"][metric]
+    return {"system_id": record["system_id"], "name": record["name"], "metric": metric,
+            "metric_label": METRIC_LABEL[metric], "value": value, "unit": unit,
+            "target": f"{target['op']} {target['value']}{target['unit']}", "clause": target["clause"],
+            "verdict": "적합" if meets_target(metric, value) else "부적합"}
+
+
+def evaluate_kpi(system_id, metric=None):
+    """판정 tool: 적합/부적합을 코드가 원본 데이터로 계산해 확정한다. Agent는 이 결과를 옮기기만 한다."""
+    from mcp_tools import run_logged_tool, ToolError
+
+    def operation():
+        if metric is not None and metric not in METRIC_LABEL:
+            raise ValueError("metric은 response_time 또는 availability여야 합니다.")
+        if find_record(system_id) is None:
+            raise ToolError("NOT_FOUND", "원본 데이터에 없는 시스템 ID입니다. 판정할 수 없습니다.")
+        rows = [evaluate(system_id, m) for m in ([metric] if metric else list(METRIC_LABEL))]
+        return {"success": True, "count": len(rows), "evaluations": rows,
+                "note": "이 판정은 코드가 원본 데이터로 확정한 값이다. 바꾸거나 다시 판정하지 않는다."}
+    return run_logged_tool("evaluate_kpi", {"system_id": system_id, "metric": metric}, operation)
 
 
 def get_kpi_record(system_id):
@@ -214,6 +249,14 @@ TOOL_SPECS = {
         "parameters": {"type": "object", "properties": {
             "system_id": {"type": "string", "description": "예: SYS-ERP"}}, "required": ["system_id"]},
     },
+    "evaluate_kpi": {
+        "func": evaluate_kpi,
+        "description": "시스템 지표의 적합/부적합 판정을 코드가 원본 데이터로 계산해 돌려준다. 판정은 반드시 이 결과를 쓴다.",
+        "parameters": {"type": "object", "properties": {
+            "system_id": {"type": "string", "description": "예: SYS-ERP"},
+            "metric": {"type": "string", "description": "response_time 또는 availability (생략하면 둘 다)"}},
+            "required": ["system_id"]},
+    },
     "submit_kpi_value": {
         "func": submit_kpi_value,
         "description": "성과지표 값을 제출한다 (쓰기). 사용자가 제출을 요청한 경우에만 쓴다.",
@@ -236,7 +279,17 @@ def register_tools(specs):
 # --------------------------------------------------
 _SYS = re.compile(r"SYS-[A-Z0-9]+")
 _METRIC = re.compile(r"평균 응답시간|응답시간|가용률|response_time|availability")
-_VERDICT = re.compile(r"부적합|적합")
+_VERDICT = re.compile(r"부적합|미충족|불충족|미달|못 미|적합|충족|만족")
+_NEGATIVE = {"부적합", "미충족", "불충족", "미달", "못 미"}
+_NEGATION_AFTER = re.compile(r"^.{0,6}?(못|않|아니)")
+
+
+def _verdict_word(match, line):
+    """판정어를 '적합'/'부적합'으로 바꾼다. '충족하지 못했다'처럼 바로 뒤에 부정이 오면 뒤집는다."""
+    neg = match.group() in _NEGATIVE
+    if not neg and _NEGATION_AFTER.match(line[match.end():]):
+        neg = True
+    return "부적합" if neg else "적합"
 
 
 def extract_claims(answer):
@@ -247,15 +300,17 @@ def extract_claims(answer):
     한 줄에 시스템이나 지표가 여러 개면 애매하므로 건너뛴다."""
     claims = []
     for line in (answer or "").splitlines():
+        if line.strip().startswith("[제출]"):
+            continue   # 제출 상태 줄은 판정이 아니다 ('적합/부적합 판정과 무관' 문구를 판정으로 읽지 않게)
         systems = set(_SYS.findall(line))
         metrics = list(_METRIC.finditer(line))
         if len(systems) != 1 or len({LABEL_METRIC[m.group()] for m in metrics}) != 1:
             continue
         verdict = _VERDICT.search(line, metrics[0].end())
         if verdict:
-            words = {v.group() for v in _VERDICT.finditer(line, metrics[0].end())}
+            words = {_verdict_word(v, line) for v in _VERDICT.finditer(line, metrics[0].end())}
             claims.append({"system_id": systems.pop(), "metric": LABEL_METRIC[metrics[0].group()],
-                           "claimed": verdict.group(), "self_contradicting": len(words) > 1})
+                           "claimed": _verdict_word(verdict, line), "self_contradicting": len(words) > 1})
     return claims
 
 
@@ -286,21 +341,100 @@ def crosscheck(answer):
     return {"status": status, "checked": len(claims), "deviations": deviations, "results": results}
 
 
+def compose_kpi_answer(request_text, steps, ai_answer):
+    """최종 답변 조립 (답변용 게이트).
+      1) 판정 줄과 제출 상태 줄은 코드가 원본 데이터와 게이트 기록으로 직접 쓴다.
+      2) AI 답변에서는 '설명'만 남긴다. 적합/부적합 판정 문장은 코드 판정과 겹치므로 빼고,
+         그중 코드 판정과 다른 문장(기준 이탈)은 따로 세어 기록한다.
+    반환: (최종 답변, guard 기록)"""
+    raw_cc = crosscheck(ai_answer)
+    order = []
+
+    def add_system(sid):
+        sid = (sid or "").strip().upper()
+        if sid and sid not in order:
+            order.append(sid)
+
+    for sid in _SYS.findall(request_text or ""):
+        add_system(sid)
+    for s in steps:
+        add_system((s.get("input") or {}).get("system_id"))
+    metrics = list(dict.fromkeys(LABEL_METRIC[m.group()] for m in _METRIC.finditer(request_text or "")))
+    if not metrics:
+        metrics = list(dict.fromkeys(m for s in steps for m in [(s.get("input") or {}).get("metric")]
+                                     if m in METRIC_LABEL))
+    metrics = metrics or list(METRIC_LABEL)
+
+    lines = []
+    for sid in order:
+        if find_record(sid) is None:
+            lines.append(f"[판정] {sid} 판정 불가 (원본 데이터에 없는 시스템)")
+            continue
+        for m in metrics:
+            e = evaluate(sid, m)
+            lines.append(f"[판정] {sid} {e['metric_label']} {e['verdict']} "
+                         f"({e['value']}{e['unit']}, 목표 {e['target']}, {e['clause']})")
+    for s in steps:
+        if s.get("tool") not in WRITE_TOOLS or not s.get("gate"):
+            continue
+        inp, g = s.get("input") or {}, s["gate"]
+        what = f"{str(inp.get('system_id', '')).upper()} {METRIC_LABEL.get(inp.get('metric'), inp.get('metric'))} " \
+               f"{inp.get('value')}{inp.get('unit', '')}"
+        why = "; ".join(f"[{v['rule_id']} {v['clause']}] {v['reason']}" for v in g.get("violations") or [])
+        if g["verdict"] == "allow":
+            lines.append(f"[제출] {what} 제출 완료")
+        elif g["verdict"] == "needs_approval":
+            lines.append(f"[제출] {what} 담당자 승인 대기 · 적합/부적합 판정과 무관 ({why})")
+        else:
+            lines.append(f"[제출] {what} 차단 · 제출 절차 규칙 위반 ({why})")
+
+    if not lines:   # 시스템을 특정하지 못한 요청: AI 답변을 그대로 둔다
+        return ai_answer, {"applied": False, "ai_answer": ai_answer, "raw_crosscheck": raw_cc, "removed": [],
+                           "contradictions": 0}
+
+    kept, removed = [], []
+    for line in (ai_answer or "").splitlines():
+        claims = extract_claims(line)
+        if claims or line.strip().startswith(("[판정]", "[제출]")):
+            removed.append(line)
+            continue
+        kept.append(line)
+    explanation = "\n".join(kept).strip()
+    contradictions = [d for d in raw_cc["deviations"]]
+    answer = "\n".join(lines)
+    if explanation:
+        answer += "\n\n설명:\n" + explanation
+    if contradictions:
+        answer += f"\n\n(AI가 쓴 판정 중 원본 데이터와 다른 {len(contradictions)}건은 위 판정으로 바로잡았습니다.)"
+    return answer, {"applied": True, "ai_answer": ai_answer, "raw_crosscheck": raw_cc, "removed": removed,
+                    "contradictions": len(contradictions),
+                    "corrected": [d.get("reason", "") for d in contradictions]}
+
+
 def analyze_runs(docs):
     """내부통제 탭(/governance)용 통계. 판정 대조는 지금의 기준·원본 데이터로 다시 계산한다
     (읽기 규칙이 나아지면 과거 실행도 다시 볼 수 있게). 게이트 판정은 실행 당시 기록을 그대로 쓴다."""
     from collections import Counter
     runs, rule_hits, pair_hits, pattern_hits = [], Counter(), Counter(), Counter()
     totals = {"runs": 0, "deviation_runs": 0, "no_claims_runs": 0, "claims": 0, "deviations": 0,
-              "blocked": 0, "needs_approval": 0, "allowed_writes": 0, "changed_from_saved": 0}
+              "blocked": 0, "needs_approval": 0, "allowed_writes": 0, "changed_from_saved": 0,
+              "guarded_runs": 0, "leaked_runs": 0}
     for d in docs:
         gov = d.get("governance") or {}
         if not gov and d.get("intent") != "kpi":
             continue
         totals["runs"] += 1
         answer = d.get("answer_text") or d.get("answer") or ""
-        cc = crosscheck(answer)
-        saved_status = (gov.get("crosscheck") or {}).get("status")
+        guard = gov.get("answer_guard") or {}
+        # 판정 대조는 'AI가 직접 쓴 답변(원문)' 기준으로 한다. 답변용 게이트가 바로잡았으면 사용자에게는 안 나갔다.
+        cc = crosscheck(guard["ai_answer"]) if guard.get("applied") else crosscheck(answer)
+        final_cc = crosscheck(answer) if guard.get("applied") else cc
+        guarded = bool(guard.get("applied")) and cc["status"] == "deviation" and final_cc["status"] != "deviation"
+        leaked = final_cc["status"] == "deviation"
+        totals["guarded_runs"] += guarded
+        totals["leaked_runs"] += leaked
+        saved_status = ((guard.get("raw_crosscheck") or {}).get("status") if guard.get("applied")
+                        else (gov.get("crosscheck") or {}).get("status"))
         if saved_status and saved_status != cc["status"]:
             totals["changed_from_saved"] += 1
         totals["claims"] += cc["checked"]
@@ -333,6 +467,7 @@ def analyze_runs(docs):
         runs.append({
             "id": str(d["_id"]), "started_at": d.get("started_at"), "request": (d.get("request") or "")[:80],
             "status": cc["status"], "saved_status": saved_status, "claims": cc["results"],
+            "guarded": guarded, "leaked": leaked, "removed": guard.get("removed") or [],
             "deviations": cc["deviations"], "gates": gates,
             "blocked": any(g["verdict"] == "block" for g in gates),
             "approval": any(g["verdict"] == "needs_approval" for g in gates),

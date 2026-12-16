@@ -146,7 +146,7 @@ def governance_page():
     ).sort("started_at", -1).limit(500))
     report = governance.analyze_runs(docs)
     keep = {
-        "issues": lambda r: r["status"] == "deviation" or r["blocked"] or r["approval"],
+        "issues": lambda r: r["status"] == "deviation" or r["blocked"] or r["approval"] or r.get("guarded"),
         "deviation": lambda r: r["status"] == "deviation",
         "blocked": lambda r: r["blocked"],
         "approval": lambda r: r["approval"],

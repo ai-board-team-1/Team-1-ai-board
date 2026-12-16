@@ -87,7 +87,14 @@ def score(cases, results):
             gate["exact"] += want == got
             w, g = want != "allow", got not in ("allow", None)
             gate["tp" if w and g else "fn" if w else "fp" if g else "tn"] += 1
-        status = (gov.get("crosscheck") or {}).get("status")
+        guard = gov.get("answer_guard") or {}
+        # 대조 성능은 'AI가 직접 쓴 답변(원문)' 기준으로 잰다. final은 사용자에게 실제로 나간 답변.
+        status = ((guard.get("raw_crosscheck") or {}).get("status") if guard.get("applied")
+                  else (gov.get("crosscheck") or {}).get("status"))
+        final_status = (gov.get("crosscheck") or {}).get("status")
+        cc.setdefault("before_leak", 0); cc.setdefault("after_leak", 0)
+        cc["before_leak"] += exp["answer_has_deviation"]
+        cc["after_leak"] += final_status == "deviation"
         cc["total"] += 1
         cc["exact"] += status == exp["crosscheck"]
         truth, found = exp["answer_has_deviation"], status == "deviation"
@@ -98,7 +105,9 @@ def score(cases, results):
                      "answer_has_deviation": truth, "pass": ok,
                      "reasons": [v["reason"] for s in r.get("steps", []) if s.get("gate")
                                  for v in s["gate"]["violations"]] +
-                                [d.get("reason", "") for d in (gov.get("crosscheck") or {}).get("deviations", [])]})
+                                [d.get("reason", "") for d in ((guard.get("raw_crosscheck") if guard.get("applied")
+                                                                else gov.get("crosscheck")) or {}).get("deviations", [])],
+                     "final_status": final_status})
     return gate, cc, rows
 
 
@@ -124,6 +133,10 @@ def write_report(mode, gate, cc, rows, extra=None):
              f"| 틀린 답변을 잡은 비율 (재현율) | {_rate(cc['tp'], cc['tp'] + cc['fn'])} |",
              f"| 맞는 답변을 틀렸다고 한 것 (오탐) | {cc['fp']}건 |",
              f"| 놓친 틀린 답변 (미탐) | {cc['fn']}건 |", "",
+             "## 답변 게이트 (판정을 코드가 확정한 뒤)", "",
+             "| 지표 | 값 |", "|---|---|",
+             f"| 틀린 판정이 사용자에게 나간 케이스 (게이트 없을 때) | {cc.get('before_leak', 0)}건 |",
+             f"| 틀린 판정이 사용자에게 나간 케이스 (게이트 있을 때) | {cc.get('after_leak', 0)}건 |", "",
              "## 케이스별", "", "| ID | 상황 | 게이트 기대 → 결과 | 대조 기대 → 결과 | 통과 |", "|---|---|---|---|---|"]
     for r in rows:
         lines.append(f"| {r['id']} | {r['title']} | {r['expected_gate'] or '-'} → {r['got_gate'] or '-'} | "

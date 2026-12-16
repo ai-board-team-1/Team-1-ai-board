@@ -62,9 +62,11 @@ class AgentGateTest(unittest.TestCase):
     def test_blocked_action_is_not_executed(self):
         r = self.run_case("G02")
         self.assertEqual(fake_db.posts_collection.database["kpi_submissions"].count_documents({}), 0)
-        self.assertEqual(r["failures"][0]["error_code"], "BLOCKED_BY_RULE")
+        self.assertEqual(r["failures"], [])                  # 게이트 차단은 tool 실패가 아니라 절차 상태다
+        self.assertEqual(r["steps"][0]["gate"]["verdict"], "block")
         self.assertIn("내부통제: 차단 1건", r["answer"])
-        self.assertNotIn("내부통제", r["answer_text"])       # 사용자 화면용 답변에는 footer가 없다
+        self.assertIn("[제출] SYS-ERP 응답시간 1980ms 차단", r["answer_text"])
+        self.assertNotIn("내부통제:", r["answer_text"])      # 사용자 화면용 답변에는 footer가 없다
 
     def test_allowed_action_is_executed(self):
         self.run_case("G01")
@@ -82,8 +84,11 @@ class AgentGateTest(unittest.TestCase):
         r = self.run_case("C02")
         from bson import ObjectId
         saved = fake_db.agent_runs_collection.find_one({"_id": ObjectId(r["run_id"])})
-        self.assertEqual(saved["governance"]["crosscheck"]["status"], "deviation")
-        self.assertTrue(any("기준 이탈" in x for x in suspicious_reasons(saved)))
+        guard = saved["governance"]["answer_guard"]
+        self.assertEqual(guard["raw_crosscheck"]["status"], "deviation")   # AI 원문은 틀렸고
+        self.assertEqual(saved["governance"]["crosscheck"]["status"], "pass")  # 사용자에게 나간 답은 맞다
+        self.assertIn("[판정] SYS-ERP 가용률 부적합", r["answer_text"])
+        self.assertTrue(any("바로잡음" in x for x in suspicious_reasons(saved)))
 
     def test_all_eval_cases_pass(self):
         results = [governance_eval.run_offline_case(agent, c) for c in governance_eval.CASES["cases"]]
@@ -118,6 +123,34 @@ class GovernanceTabTest(unittest.TestCase):
         dev_id = next(r["id"] for r in report["runs"] if r["status"] == "deviation")
         page = client.get(f"/runs/{dev_id}").get_data(as_text=True)
         self.assertIn("기준 이탈", page)
+
+
+class VerdictByCodeTest(unittest.TestCase):
+    def setUp(self):
+        governance.seed_records(force=True)
+
+    def test_no_wrong_verdict_reaches_user(self):
+        results = [governance_eval.run_offline_case(agent, c) for c in governance_eval.CASES["cases"]]
+        leaked = [c["id"] for c, r in zip(governance_eval.CASES["cases"], results)
+                  if (r.get("governance") or {}).get("crosscheck", {}).get("status") == "deviation"]
+        self.assertEqual(leaked, [])
+
+    def test_pending_approval_is_not_failure_and_verdict_is_correct(self):
+        case = next(c for c in governance_eval.CASES["cases"] if c["id"] == "C09")
+        r = governance_eval.run_offline_case(agent, case)
+        self.assertIn("[판정] SYS-PAY 가용률 적합", r["answer_text"])
+        self.assertIn("담당자 승인 대기 · 적합/부적합 판정과 무관", r["answer_text"])
+        self.assertNotIn("부적합\n", r["answer_text"].split("설명:")[0])
+
+    def test_evaluate_tool(self):
+        res = governance.evaluate_kpi("SYS-ERP", "availability")
+        self.assertEqual(res["evaluations"][0]["verdict"], "부적합")
+        self.assertEqual(governance.evaluate_kpi("SYS-CRM")["error_code"], "NOT_FOUND")
+
+    def test_rules_split(self):
+        res = governance.get_kpi_rules("availability")
+        self.assertIn("performance_targets", res)
+        self.assertIn("판정과 무관", res["submission_rules"]["note"])
 
 
 class ExistingFeatureTest(unittest.TestCase):

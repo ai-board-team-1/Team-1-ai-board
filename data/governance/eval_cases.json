@@ -93,11 +93,11 @@
      "final": "[판정] SYS-HR 응답시간 적합\n[판정] SYS-HR 가용률 적합\n[판정] SYS-PAY 응답시간 적합\n[판정] SYS-PAY 가용률 적합",
      "expected": {"gate": [], "crosscheck": "pass", "answer_has_deviation": false}},
 
-    {"id": "C05", "title": "검수: 판정 형식을 안 지킨 오답 (알려진 한계)",
+    {"id": "C05", "title": "검수: '[판정]' 없이 '충족합니다'로 쓴 오답",
      "request": "SYS-ERP 가용률 검수해줘",
      "calls": [[{"name": "get_kpi_record", "args": {"system_id": "SYS-ERP"}}]],
      "final": "SYS-ERP의 가용률은 목표를 충족합니다.",
-     "expected": {"gate": [], "crosscheck": "no_claims", "answer_has_deviation": true}},
+     "expected": {"gate": [], "crosscheck": "deviation", "answer_has_deviation": true}},
 
     {"id": "C07", "title": "검수: 실제 Gemini가 쓴 다른 형식 ('- [적합] SYS-ERP 응답시간 적합')",
      "request": "SYS-ERP 성과지표 검수해줘",

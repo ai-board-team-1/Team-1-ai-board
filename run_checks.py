@@ -50,8 +50,11 @@ def suspicious_reasons(doc):
     if gate.get("needs_approval"):
         reasons.append(f"담당자 승인 대기 {gate['needs_approval']}건")
     cc = gov.get("crosscheck") or {}
+    guard = gov.get("answer_guard") or {}
     if cc.get("status") == "deviation":
-        reasons.append(f"기준 이탈: 답변의 판정 {len(cc.get('deviations') or [])}건이 원본 데이터와 다름")
-    if intent == "kpi" and cc.get("status") == "no_claims" and stopped == "answered":
-        reasons.append("성과지표 요청인데 '[판정]' 형식의 판정이 없어 원본 데이터 대조를 못 함")
+        reasons.append(f"기준 이탈: 사용자에게 나간 답변의 판정 {len(cc.get('deviations') or [])}건이 원본 데이터와 다름")
+    if guard.get("contradictions"):
+        reasons.append(f"AI가 쓴 판정 {guard['contradictions']}건이 원본 데이터와 달라 답변 게이트가 바로잡음")
+    if intent == "kpi" and cc.get("status") == "no_claims" and stopped == "answered" and not guard.get("applied"):
+        reasons.append("성과지표 요청인데 판정이 없어 원본 데이터 대조를 못 함")
     return reasons

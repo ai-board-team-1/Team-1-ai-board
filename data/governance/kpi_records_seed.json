@@ -1,5 +1,5 @@
 {
-  "note": "가상 시스템 원장(system of record). 응답시간 원자료는 ms로 저장된다 (단위 혼동을 일부러 만들기 위함).",
+  "note": "가상 시스템 원본 데이터(system of record). 응답시간 원자료는 ms로 저장된다 (단위 혼동을 일부러 만들기 위함).",
   "records": [
     {"system_id": "SYS-HR", "name": "인사관리시스템", "department": "인사팀", "security_grade": "B",
      "period": "2026-Q4", "response_time_ms": 1450, "total_hours": 2208, "downtime_hours": 4.4},

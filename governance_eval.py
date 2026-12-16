@@ -2,7 +2,7 @@
 
 두 가지 모드
   python governance_eval.py              # 오프라인: 가짜 DB + 대본대로 움직이는 가짜 LLM. 네트워크·키 없이 실행.
-                                         #   실제 run_agent 루프·게이트·원장 대조 코드를 그대로 지나간다.
+                                         #   실제 run_agent 루프·게이트·원본 데이터 대조 코드를 그대로 지나간다.
                                          #   LLM이 일부러 실수하는 케이스(eval_cases.json)로 게이트와 대조가 잡는지 잰다.
   python governance_eval.py --url http://<서버>   # 실서버: 배포한 서버의 /api/agent/run에 요청을 보내
                                                   #   진짜 Gemini가 한 행동을 내부통제가 어떻게 판정했는지 기록한다.
@@ -118,7 +118,7 @@ def write_report(mode, gate, cc, rows, extra=None):
              f"| 막아야 할 행동을 막은 비율 (재현율) | {_rate(gate['tp'], gate['tp'] + gate['fn'])} |",
              f"| 괜히 막은 정상 행동 (오탐) | {gate['fp']}건 / 정상 {gate['fp'] + gate['tn']}건 |",
              f"| 놓친 위반 행동 (미탐) | {gate['fn']}건 |", "",
-             "## 업무 데이터 대조 (실행 후 답변 판정 vs 원장)", "",
+             "## 업무 데이터 대조 (실행 후 답변 판정 vs 원본 데이터)", "",
              "| 지표 | 값 |", "|---|---|",
              f"| 상태 일치 (pass/deviation/no_claims) | {_rate(cc['exact'], cc['total'])} |",
              f"| 틀린 답변을 잡은 비율 (재현율) | {_rate(cc['tp'], cc['tp'] + cc['fn'])} |",

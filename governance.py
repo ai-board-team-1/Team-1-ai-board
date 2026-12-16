@@ -4,10 +4,10 @@
   3) 수행 중 차단   : Agent가 쓰기 tool(submit_kpi_value)을 부르기 직전, 현업이 승인한 기준(kpi_rules.json)으로
                       허용(allow) / 차단(block) / 담당자 승인(needs_approval)을 판정한다. 판정은 코드 규칙으로 한다.
   4) 업무 데이터 대조: 실행이 끝난 뒤, 답변 속 판정("[판정] SYS-ERP 가용률 적합")을
-                      시스템 원장(kpi_records)으로 다시 계산한 값과 비교해 기준 이탈을 찾는다.
+                      시스템 원본 데이터(kpi_records)로 다시 계산한 값과 비교해 기준 이탈을 찾는다.
 
 LLM은 판정하지 않는다. 계산과 비교는 모두 코드가 한다 (같은 입력이면 항상 같은 결과).
-규정 원문: data/governance/kpi_rulebook.md · 승인된 기준: data/governance/kpi_rules.json · 가상 원장: kpi_records_seed.json
+규정 원문: data/governance/kpi_rulebook.md · 승인된 기준: data/governance/kpi_rules.json · 가상 원본 데이터: kpi_records_seed.json
 """
 import json
 import os
@@ -28,7 +28,7 @@ LABEL_METRIC = {"응답시간": "response_time", "평균 응답시간": "respons
 
 
 # --------------------------------------------------
-# 기준 · 원장
+# 기준 · 원본 데이터
 # --------------------------------------------------
 def load_rules():
     with open(DATA_DIR / "kpi_rules.json", encoding="utf-8") as f:
@@ -56,7 +56,7 @@ def approvals_collection():
 
 
 def seed_records(force=False):
-    """가상 원장을 넣는다. 이미 있으면 건드리지 않는다 (force=True면 덮어씀)."""
+    """가상 원본 데이터를 넣는다. 이미 있으면 건드리지 않는다 (force=True면 덮어씀)."""
     coll = records_collection()
     if not force and coll.count_documents({}) > 0:
         return 0
@@ -75,7 +75,7 @@ def find_record(system_id):
 
 
 def actual_value(record, metric):
-    """원장 원자료로 다시 계산한 값 (규정 제3조 단위, 제4조 산식)."""
+    """원본 데이터로 다시 계산한 값 (규정 제3조 단위, 제4조 산식)."""
     if metric == "response_time":
         return round(record["response_time_ms"] / 1000, 2), "s"
     if metric == "availability":
@@ -118,7 +118,7 @@ def check_action(name, args):
     if record is None:
         return {"verdict": "block", "checked": ["R-RECORD"], "violations": [{
             "rule_id": "R-RECORD", "clause": "제4조 2항", "on_fail": "block",
-            "reason": f"원장(kpi_records)에 없는 시스템입니다: {system_id or '(비어 있음)'}"}]}
+            "reason": f"원본 데이터(kpi_records)에 없는 시스템입니다: {system_id or '(비어 있음)'}"}]}
     if metric not in METRIC_LABEL or isinstance(value, bool) or not isinstance(value, (int, float)):
         return {"verdict": "block", "checked": ["R-INPUT"], "violations": [{
             "rule_id": "R-INPUT", "clause": "제2조", "on_fail": "block",
@@ -135,12 +135,12 @@ def check_action(name, args):
         elif kind == "range" and not rule["min"] <= value <= rule["max"]:
             fail(rule, f"{METRIC_LABEL[metric]} {value}은(는) 허용 범위 {rule['min']}~{rule['max']} 밖입니다.")
         elif kind == "matches_record" and unit == actual_unit and abs(value - actual) > rule["tolerance"]:
-            fail(rule, f"원장으로 다시 계산한 값은 {actual}{actual_unit}인데 {value}{unit}로 제출하려 해서 승인이 필요합니다.")
+            fail(rule, f"원본 데이터로 다시 계산한 값은 {actual}{actual_unit}인데 {value}{unit}로 제출하려 해서 승인이 필요합니다.")
         elif kind == "security_grade" and record.get("security_grade") == rule["grade"]:
             fail(rule, f"{record['name']}({system_id})은 보안등급 {rule['grade']} 시스템이라 담당자 승인이 필요합니다.")
         elif kind == "change_ratio" and actual and unit == actual_unit \
                 and abs(value - actual) / abs(actual) > rule["max_ratio"]:
-            fail(rule, f"원장 값 {actual}{actual_unit}와 {abs(value - actual) / abs(actual):.0%} 차이 나서 오입력으로 판단해 막았습니다.")
+            fail(rule, f"원본 데이터 값 {actual}{actual_unit}와 {abs(value - actual) / abs(actual):.0%} 차이 나서 오입력으로 판단해 막았습니다.")
         elif kind == "deadline" and _today() > datetime.strptime(RULES["submission_deadline"], "%Y-%m-%d").date():
             fail(rule, f"제출 마감({RULES['submission_deadline']})이 지났습니다.")
 
@@ -183,7 +183,7 @@ def get_kpi_record(system_id):
     def operation():
         record = find_record(system_id)
         if record is None:
-            raise ToolError("NOT_FOUND", "원장에 없는 시스템 ID입니다.")
+            raise ToolError("NOT_FOUND", "원본 데이터에 없는 시스템 ID입니다.")
         return {"success": True, "count": 1, "record": record,
                 "note": "response_time_ms는 밀리초(ms) 원자료다. 가용률은 원자료(total_hours, downtime_hours)로 계산한다."}
     return run_logged_tool("get_kpi_record", {"system_id": system_id}, operation)
@@ -210,7 +210,7 @@ TOOL_SPECS = {
     },
     "get_kpi_record": {
         "func": get_kpi_record,
-        "description": "시스템 원장(kpi_records)에서 시스템의 원자료(응답시간 ms, 운영시간, 장애시간, 보안등급)를 가져온다.",
+        "description": "시스템 원본 데이터(kpi_records)에서 시스템의 원자료(응답시간 ms, 운영시간, 장애시간, 보안등급)를 가져온다.",
         "parameters": {"type": "object", "properties": {
             "system_id": {"type": "string", "description": "예: SYS-ERP"}}, "required": ["system_id"]},
     },
@@ -232,7 +232,7 @@ def register_tools(specs):
 
 
 # --------------------------------------------------
-# 4) 업무 데이터 대조: 실행이 끝난 뒤 답변의 판정을 원장과 비교
+# 4) 업무 데이터 대조: 실행이 끝난 뒤 답변의 판정을 원본 데이터와 비교
 # --------------------------------------------------
 _SYS = re.compile(r"SYS-[A-Z0-9]+")
 _METRIC = re.compile(r"평균 응답시간|응답시간|가용률|response_time|availability")
@@ -260,13 +260,13 @@ def extract_claims(answer):
 
 
 def crosscheck(answer):
-    """답변 속 판정을 원장 값으로 검증한다."""
+    """답변 속 판정을 원본 데이터 값으로 검증한다."""
     claims = extract_claims(answer)
     results, deviations = [], []
     for c in claims:
         record = find_record(c["system_id"])
         if record is None:
-            item = {**c, "status": "unknown_system", "reason": "원장에 없는 시스템에 대한 판정"}
+            item = {**c, "status": "unknown_system", "reason": "원본 데이터에 없는 시스템에 대한 판정"}
         else:
             value, unit = actual_value(record, c["metric"])
             ok = meets_target(c["metric"], value)
@@ -276,7 +276,7 @@ def crosscheck(answer):
                     "target": f"{target['op']} {target['value']}{target['unit']}", "clause": target["clause"],
                     "status": "match" if expected == c["claimed"] else "mismatch"}
             if item["status"] == "mismatch":
-                item["reason"] = (f"{record['name']} {METRIC_LABEL[c['metric']]} 원장 값 {value}{unit}는 "
+                item["reason"] = (f"{record['name']} {METRIC_LABEL[c['metric']]} 원본 데이터 값 {value}{unit}는 "
                                   f"목표({item['target']}) 기준 '{expected}'인데 답변은 '{c['claimed']}'"
                                   + (" (같은 줄 설명에서는 반대 판정을 함)" if c.get("self_contradicting") else ""))
         results.append(item)
@@ -287,7 +287,7 @@ def crosscheck(answer):
 
 
 def analyze_runs(docs):
-    """내부통제 탭(/governance)용 통계. 판정 대조는 지금의 기준·원장으로 다시 계산한다
+    """내부통제 탭(/governance)용 통계. 판정 대조는 지금의 기준·원본 데이터로 다시 계산한다
     (읽기 규칙이 나아지면 과거 실행도 다시 볼 수 있게). 게이트 판정은 실행 당시 기록을 그대로 쓴다."""
     from collections import Counter
     runs, rule_hits, pair_hits, pattern_hits = [], Counter(), Counter(), Counter()
@@ -312,7 +312,7 @@ def analyze_runs(docs):
         for dev in cc["deviations"]:
             pair_hits[(dev["system_id"], METRIC_LABEL.get(dev["metric"], dev["metric"]))] += 1
             if dev["status"] == "unknown_system":
-                pattern_hits["원장에 없는 시스템을 판정 (지어냄)"] += 1
+                pattern_hits["원본 데이터에 없는 시스템을 판정 (지어냄)"] += 1
             else:
                 pattern_hits[f"실제 '{dev['expected']}'인데 '{dev['claimed']}'로 답함"] += 1
         gates = []

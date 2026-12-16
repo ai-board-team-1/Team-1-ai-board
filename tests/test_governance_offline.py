@@ -1,7 +1,7 @@
 """AI 내부통제(governance.py) 오프라인 테스트 (가짜 DB, 대본대로 움직이는 가짜 LLM)
 
 실행:  python -m unittest tests/test_governance_offline.py -v
-확인:  게이트 판정 / 승인 대기 기록 / 차단된 행동은 실제로 실행되지 않음 / 원장 대조 / 기존 기능 영향 없음
+확인:  게이트 판정 / 승인 대기 기록 / 차단된 행동은 실제로 실행되지 않음 / 원본 데이터 대조 / 기존 기능 영향 없음
 """
 import os
 import sys

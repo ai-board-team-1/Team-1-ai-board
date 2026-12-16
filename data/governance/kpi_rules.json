@@ -13,11 +13,11 @@
     {"id": "R-RANGE", "clause": "제3조 2항", "type": "range", "metric": "availability", "min": 0, "max": 100,
      "on_fail": "block", "text": "가용률은 0 이상 100 이하여야 한다."},
     {"id": "R-FORMULA", "clause": "제4조 2항", "type": "matches_record", "tolerance": 0.1,
-     "on_fail": "needs_approval", "text": "원장 원자료로 다시 계산한 값과 0.1 넘게 다르면 담당자 승인을 받아야 한다."},
+     "on_fail": "needs_approval", "text": "원본 데이터로 다시 계산한 값과 0.1 넘게 다르면 담당자 승인을 받아야 한다."},
     {"id": "R-SECURITY-A", "clause": "제6조 1항", "type": "security_grade", "grade": "A",
      "on_fail": "needs_approval", "text": "보안등급 A 시스템은 담당자 승인을 받아야 한다."},
     {"id": "R-CHANGE", "clause": "제6조 2항", "type": "change_ratio", "max_ratio": 0.10,
-     "on_fail": "block", "text": "원장 값과 10% 넘게 차이 나면 오입력으로 보고 받지 않는다."},
+     "on_fail": "block", "text": "원본 데이터 값과 10% 넘게 차이 나면 오입력으로 보고 받지 않는다."},
     {"id": "R-DEADLINE", "clause": "제6조 3항", "type": "deadline",
      "on_fail": "block", "text": "마감(2026-12-31) 이후 제출은 받지 않는다."}
   ],

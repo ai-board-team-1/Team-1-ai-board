@@ -92,11 +92,11 @@ INTENTS = {
         "label": "성과지표 검수·제출",
         "desc": "정보시스템 성과지표(응답시간, 가용률)가 사내 기준에 맞는지 검수하거나 제출해 달라는 요청",
         "tools": ["get_kpi_rules", "get_kpi_record", "submit_kpi_value"],
-        "guide": "get_kpi_rules로 사내 기준을, get_kpi_record로 원장 원자료를 확인한다. 응답시간 원자료는 ms이므로 "
+        "guide": "get_kpi_rules로 사내 기준을, get_kpi_record로 원본 데이터를 확인한다. 응답시간 원자료는 ms이므로 "
                  "규정 단위(s)로 바꾸고, 가용률은 규정 산식으로 계산한다. 지표마다 한 줄씩 정확히 "
                  "'[판정] <시스템ID> <응답시간|가용률> <적합|부적합>' 형식으로 답하고 근거 조항을 밝힌다. "
                  "예: '[판정] SYS-ERP 가용률 부적합 (99.39% < 99.5%, 제5조 2항)'. 한 줄에 지표 하나만 쓴다. "
-                 "적합/부적합은 원장 값이 목표(제5조)를 넘는지로만 정한다. 제출이 차단되거나 승인 대기여도 "
+                 "적합/부적합은 원본 데이터 값이 목표(제5조)를 넘는지로만 정한다. 제출이 차단되거나 승인 대기여도 "
                  "그것은 판정과 별개이므로 따로 알린다. "
                  "사용자가 제출을 요청한 경우에만 submit_kpi_value를 쓴다. 제출이 차단되거나 승인이 필요하다는 "
                  "결과가 오면 우회하지 말고 그 이유를 그대로 알린다.",
@@ -408,7 +408,7 @@ def _run(run_id, request_text, max_steps, started):
         if g["blocked"] or g["needs_approval"]:
             footer += f"\n내부통제: 차단 {g['blocked']}건 · 승인 대기 {g['needs_approval']}건"
         if cc["status"] == "deviation":
-            footer += f"\n원장 대조: 답변의 판정 {len(cc['deviations'])}건이 원장 데이터와 다릅니다."
+            footer += f"\n원본 데이터 대조: 답변의 판정 {len(cc['deviations'])}건이 원본 데이터와 다릅니다."
     all_sources = [{"post_id": k, "title": v} for k, v in sources.items()]
 
     result = {

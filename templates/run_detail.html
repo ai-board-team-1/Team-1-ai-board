@@ -36,12 +36,12 @@
     <td>{% for v in g.violations %}<div>[{{ v.rule_id }} {{ v.clause }}] {{ v.reason }}</div>{% else %}<span class="muted">위반 없음</span>{% endfor %}</td></tr>
   {% endfor %}
   {% for c in gov.claims %}
-  <tr><td>원장 대조 · {{ c.system_id }} {{ {'response_time':'응답시간','availability':'가용률'}.get(c.metric, c.metric) }}</td>
+  <tr><td>원본 데이터 대조 · {{ c.system_id }} {{ {'response_time':'응답시간','availability':'가용률'}.get(c.metric, c.metric) }}</td>
     <td><span class="pill {{ 'ok' if c.status == 'match' else 'bad' }}">{{ '일치' if c.status == 'match' else '기준 이탈' }}</span></td>
-    <td>답변 '{{ c.claimed }}'{% if c.actual_value is defined %} · 원장 {{ c.actual_value }}{{ c.unit }} (목표 {{ c.target }}, {{ c.clause }}) → '{{ c.expected }}'{% else %} · {{ c.reason }}{% endif %}</td></tr>
+    <td>답변 '{{ c.claimed }}'{% if c.actual_value is defined %} · 원본 데이터 {{ c.actual_value }}{{ c.unit }} (목표 {{ c.target }}, {{ c.clause }}) → '{{ c.expected }}'{% else %} · {{ c.reason }}{% endif %}</td></tr>
   {% endfor %}
   {% if not gov.claims %}
-  <tr><td>원장 대조</td><td><span class="pill">판정 없음</span></td><td class="muted">답변에서 '시스템 ID + 지표 + 적합/부적합' 판정을 찾지 못함</td></tr>
+  <tr><td>원본 데이터 대조</td><td><span class="pill">판정 없음</span></td><td class="muted">답변에서 '시스템 ID + 지표 + 적합/부적합' 판정을 찾지 못함</td></tr>
   {% endif %}
 </table>
 {% endif %}

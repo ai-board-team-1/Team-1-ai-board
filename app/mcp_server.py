@@ -15,7 +15,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from services import posts
+from services import ai, posts
 from services.rag import DUPLICATE_DISTANCE, find_similar_posts
 
 # logging은 기본으로 stderr에 씁니다. 클라이언트가 이 로그를 따로 보여 주거나 파일로 남깁니다.
@@ -23,13 +23,14 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [board-mcp] %(messag
 log = logging.getLogger("board-mcp")
 
 PREVIEW_LENGTH = 200  # 검색 결과에 보여 줄 본문 앞부분 글자 수. 전체 본문은 get_post로 읽습니다.
-READ_ONLY = ToolAnnotations(readOnlyHint=True)  # 세 도구 모두 게시판을 바꾸지 않는다고 클라이언트에 알립니다.
+READ_ONLY = ToolAnnotations(readOnlyHint=True)  # 모든 도구가 게시판을 바꾸지 않는다고 클라이언트에 알립니다.
 
 mcp = MCPServer(
     "jungle-board",
     instructions=(
         "크래프톤 정글 생활을 다루는 게시판입니다. "
         "글을 찾을 때는 search_posts, 글 전체와 댓글을 읽을 때는 get_post, "
+        "댓글이 많은 글의 결론만 알고 싶을 때는 summarize_thread, "
         "새 글을 쓰기 전에 비슷한 글이 있는지 볼 때는 detect_duplicate를 쓰세요."
     ),
 )
@@ -39,6 +40,16 @@ def log_call(name, started, **details):
     # 어떤 도구를 어떤 값으로 불렀고 얼마나 걸렸는지 남깁니다.
     values = " ".join(f"{key}={value}" for key, value in details.items())
     log.info("%s %s (%.0fms)", name, values, (time.perf_counter() - started) * 1000)
+
+
+def load_post(post_id):
+    # get_post와 summarize_thread가 같이 씁니다. 모델이 고칠 수 있도록 무엇이 틀렸는지 알려 줍니다.
+    if posts.to_object_id(post_id) is None:
+        raise ToolError(f"post_id '{post_id}'는 형식이 틀렸습니다. search_posts 결과의 post_id(24자리 16진수)를 그대로 넣으세요.")
+    post = posts.get_post(post_id)
+    if post is None:
+        raise ToolError(f"post_id '{post_id}'인 글이 없습니다. 지워졌을 수 있으니 search_posts로 다시 찾으세요.")
+    return post
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -84,14 +95,35 @@ def get_post(
 ) -> dict:
     """게시글 ID로 글의 본문 전체와 댓글을 돌려줍니다. 댓글은 먼저 쓴 것부터 옵니다."""
     started = time.perf_counter()
-    if posts.to_object_id(post_id) is None:
-        raise ToolError(f"post_id '{post_id}'는 형식이 틀렸습니다. search_posts 결과의 post_id(24자리 16진수)를 그대로 넣으세요.")
-    post = posts.get_post(post_id)
-    if post is None:
-        raise ToolError(f"post_id '{post_id}'인 글이 없습니다. 지워졌을 수 있으니 search_posts로 다시 찾으세요.")
+    post = load_post(post_id)
     log_call("get_post", started, post_id=post_id, comments=len(post["comments"]))
     post["post_id"] = post.pop("_id")  # 다른 도구와 같은 이름으로 맞춥니다.
     return post
+
+
+@mcp.tool(annotations=READ_ONLY)
+def summarize_thread(
+    post_id: Annotated[str, Field(description="search_posts나 detect_duplicate 결과에 있는 post_id (24자리)")],
+) -> dict:
+    """글과 댓글 전체를 읽고 요약, 핵심 정보, 아직 풀리지 않은 질문을 돌려줍니다.
+
+    요약은 서버가 따로 AI로 만듭니다. 원문 표현이나 세부 내용이 필요하면 get_post로 읽으세요.
+    """
+    started = time.perf_counter()
+    post = load_post(post_id)
+    try:
+        summary = ai.summarize_thread(post)
+    except Exception as error:
+        # Gemini 호출 실패(키 오류, 한도 초과, 시간 초과 등)입니다. 자세한 내용은 서버 로그에만 남깁니다.
+        log.exception("summarize_thread 요약 실패")
+        raise ToolError("지금은 글을 요약할 수 없습니다(AI API 오류). 잠시 후 다시 시도하거나 get_post로 원문을 읽으세요.") from error
+    log_call("summarize_thread", started, post_id=post_id, comments=len(post["comments"]))
+    return {
+        "post_id": post_id,
+        "title": post["title"],
+        "comment_count": len(post["comments"]),
+        **summary,
+    }
 
 
 @mcp.tool(annotations=READ_ONLY)

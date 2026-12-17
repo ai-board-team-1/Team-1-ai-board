@@ -80,6 +80,27 @@ RAG 봇을 에이전트로 진화시켜 더 다양한 기능을 제공하게 해
 
 ## 토큰 사용량
 
+```python3
+def run_loop():
+
+    # ...
+    history += [step.model_dump(exclude_none=True) for step in reply.steps]
+
+    # ...
+
+    history.append({
+        "type": "function_result",
+        "call_id": call.id,
+        "name": call.name,
+        "result": text,
+        "is_error": status != "ok",  # 실패한 이유도 Gemini가 읽고 다음 행동을 정합니다.
+    })
+
+    # ...
+
+    return
+```
+
 1. 사용자가 에이전트에 질문 시 이전 대화 내용을 컨텍스트로 전달하지 않고, 한 에이전트 루프에서만 전달되는 history로 입력 컨텍스트 관리.
 
 2. 단순 검색, 질문은 RAG 사용, MCP 도구 조합해야 하는 복잡한 기능에 에이전트 제공

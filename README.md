@@ -21,9 +21,9 @@ RAG 봇을 에이전트로 진화시켜 더 다양한 기능을 제공하게 해
 
 3. MCP 도구 사용 결과가 실패하더라도 Gemini는 개발자가 지정한 최대 루프 횟수까지 다른 방법을 시도한다.
 
-에이전트도 기존 RAG 봇의 동작을 할 수 있게 RAG를 MCP API로 감싸 MCP 도구로 만들었다.
-
 <img width="400px" src="https://velog.velcdn.com/images/iamodh/post/9af5dbef-f3e5-4780-bca0-944233952fb1/image.png"/>
+
+에이전트도 기존 RAG 봇의 동작을 할 수 있게 RAG를 MCP API로 감싸 MCP 도구로 만들었다.
 
 # 진화를 통해 얻은 것
 

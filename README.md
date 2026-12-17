@@ -15,15 +15,15 @@ RAG 봇을 에이전트로 진화시켜 더 다양한 기능을 제공하게 해
 
 <img width="800px" src="https://velog.velcdn.com/images/iamodh/post/cc9ce679-ed33-4198-91d5-d9514959b1f1/image.png"/>
 
-에이전트도 기존 RAG 봇의 동작을 할 수 있게 RAG를 MCP API로 감싸 MCP 도구로 만들었다.
-
-<img width="400px" src="https://velog.velcdn.com/images/iamodh/post/9af5dbef-f3e5-4780-bca0-944233952fb1/image.png"/>
-
 1. Flask 서버가 MCP 클라이언트로 MCP 서버를 띄우고, Gemini는 MCP 도구 목록 중 어떤 도구를 사용해야 할지 선택한다.
 
 2. MCP 서버가 도구 사용 결과를 응답하면, Gemini는 해당 응답을 다시 입력으로 가져와 사용자 요청을 처리할 수 있을지 판단한다.
 
 3. MCP 도구 사용 결과가 실패하더라도 Gemini는 개발자가 지정한 최대 루프 횟수까지 다른 방법을 시도한다.
+
+에이전트도 기존 RAG 봇의 동작을 할 수 있게 RAG를 MCP API로 감싸 MCP 도구로 만들었다.
+
+<img width="400px" src="https://velog.velcdn.com/images/iamodh/post/9af5dbef-f3e5-4780-bca0-944233952fb1/image.png"/>
 
 # 진화를 통해 얻은 것
 
